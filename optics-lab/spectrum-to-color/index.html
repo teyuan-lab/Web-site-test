@@ -41,6 +41,8 @@
 </section>
 <footer>Optics Lab · Files are processed on this device in your browser; they are not uploaded.</footer>
 </main><script>
+(() => {
+'use strict';
 /* CIE 1931 2 degree observer, 360–830 nm.
 Source: https://github.com/colour-science/colour/blob/v0.4.6/colour/colorimetry/datasets/cmfs.py
 
@@ -811,4 +813,5 @@ $('file').addEventListener('change',async e=>{
 $('sample').href='data:text/csv;charset=utf-8,'+encodeURIComponent('wavelength_nm,power\n380,0\n440,0.1\n450,1\n460,0.1\n500,0\n590,0.1\n620,0.7\n650,0.4\n700,0\n780,0\n');
 usePreset();
 
+})();
 </script></body></html>
