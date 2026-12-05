@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spectrum to Color · Optics Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0a111c;--panel:#111c2b;--line:#2a3b50;--text:#f2f7ff;--muted:#b4c3d7;--aqua:#71eee0;--amber:#ffda95;color:var(--text);background:var(--bg);font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}a{color:var(--aqua);text-underline-offset:.22em}button,select,input{font:inherit}button,select,.file{color:var(--text);border:1px solid var(--line);background:#1b2b41;border-radius:.5rem;padding:.57rem .75rem;min-height:44px}button,.file,select{cursor:pointer}button:hover,.file:hover{border-color:var(--aqua)}:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}main{max-width:1200px;padding:1.2rem clamp(1rem,4vw,2.6rem) 2.8rem;margin:auto}header{margin:1.65rem 0 1.65rem}.kicker{font-size:.75rem;font-weight:740;letter-spacing:.15em;text-transform:uppercase;color:var(--aqua)}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.15rem,6vw,3.8rem);line-height:1.05;letter-spacing:-.045em;margin:.3rem 0 .6rem}h2{font-size:1.24rem}h3{font-size:1rem}.lede,.hint,figcaption,.method p{color:var(--muted)}.lede{max-width:66ch}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;align-items:start}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,2vw,1.25rem)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.75rem 0}.row select{flex:1;min-width:0;max-width:100%;text-overflow:ellipsis}.pill{font-size:.76rem;letter-spacing:.02em;color:var(--aqua)}.hint,figcaption{font-size:.84rem}.status{font-size:.86rem;overflow-wrap:anywhere;color:var(--aqua);margin:.45rem 0;min-height:1.33em}.warn,.status[data-error]{color:var(--amber)}.plot{display:block;width:100%;height:auto;overflow:visible}.draw #spd{touch-action:none;cursor:crosshair}.hidden,[hidden]{display:none!important}figure{margin:.5rem 0}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem;margin:.45rem 0 .85rem;font-variant-numeric:tabular-nums}.metric{padding:.55rem .75rem;border:1px solid var(--line);border-radius:.6rem;color:var(--muted)}.metric output{margin-left:.4rem;color:var(--text);font-size:1.18rem;font-weight:700}.screen{border:.42rem solid #243247;background:#101010;border-radius:.8rem;min-height:6.4rem;box-shadow:inset 0 0 0 1px #0007}.labelrow{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin-bottom:.35rem}#rgb{font: .83rem ui-monospace,monospace;color:var(--muted)}.method{margin-top:1rem}.method details{margin-top:.8rem}.formula{display:block;overflow:auto;margin:.5rem 0;padding:.6rem;background:#0c1522;border-radius:.4rem;color:var(--text);white-space:nowrap}.meter input[type=range]{width:min(100%,19rem);accent-color:var(--aqua)}.file{position:relative;display:inline-flex;align-items:center;overflow:hidden}.file input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}.file:focus-within{outline:2px solid var(--aqua);outline-offset:3px}.table{background:#0c1522;border-radius:.6rem;padding:.35rem .6rem;margin-top:.7rem}.table code{white-space:nowrap}.prompts{padding-left:1.25rem;margin:.4rem 0}.prompts li+li{margin-top:.25rem}footer{margin-top:1rem;font-size:.8rem;color:var(--muted)}@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:.85rem}header{margin:1.3rem 0}.metrics{margin:.3rem 0 .65rem}}
+</style></head>
+<body><main>
+<a href="../#fundamental">← Optics Lab</a>
+<header><p class="kicker">Fundamental and geometrical optics · Colorimetry</p><h1>Spectrum to Color</h1><p class="lede">Change the distribution of light across wavelengths. Watch where it lands on the CIE 1931 chromaticity diagram, then see what an sRGB screen can show.</p></header>
+<div class="layout">
+<section class="panel" id="input-panel" aria-labelledby="input-title">
+<p class="pill">01 · INPUT</p><h2 id="input-title">Spectral power distribution</h2>
+<div class="row"><label for="preset">Preset</label><select id="preset">
+<option value="mono">Narrow green band · 530 nm</option><option value="450">Narrow blue band · 450 nm</option><option value="630">Narrow red band · 630 nm</option><option value="bb2700">Blackbody · 2700 K</option><option value="bb6500">Blackbody · 6500 K (not D65)</option><option value="equal">Equal-energy spectrum</option><option value="mix">Red + blue mixture</option><option value="whiteled">Warm white LED · illustrative</option><option value="custom" disabled>Custom spectrum</option>
+</select></div>
+<div id="tune" class="row meter"><label for="center">Band center <output id="center-value">530 nm</output></label><input type="range" id="center" min="380" max="780" value="530"></div>
+<figure>
+<svg class="plot" id="spd" viewBox="0 0 620 290" role="img" aria-label="Spectrum graph with wavelength in nanometers and relative spectral power" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption id="graph-note">Spectral power is shown relative to its peak. The CIE calculation uses 360–830 nm.</figcaption>
+</figure>
+<div class="row">
+<button id="draw" type="button" aria-pressed="false">Draw / edit</button><button id="undo" type="button" disabled>Undo stroke</button><button id="clear" type="button">Clear</button>
+<label class="file">Import CSV / XLSX<input id="file" aria-label="Import CSV or XLSX spectrum" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+</div>
+<p class="hint">To draw, turn on Draw / edit, then drag with a mouse or finger. Clear starts a blank spectrum. You can also import a measured spectrum.</p>
+<p id="status" class="status" role="status">Narrow green band · 530 nm</p>
+<details class="table"><summary>Import format &amp; sample</summary><p class="hint">First two columns: wavelength in nm, then nonnegative spectral power per unit wavelength (arbitrary units are fine). One optional header row. For Excel, use the first worksheet and put data in columns A and B. At least two distinct wavelengths are needed. Between samples the app interpolates linearly; outside the measured span it assumes zero. A wide sample gap will therefore create a wide ramp.</p><p><a id="sample" download="spectrum-example.csv">Download sample CSV</a></p></details>
+</section>
+<section class="panel" aria-labelledby="results-title">
+<p class="pill">02 · OUTPUT</p><h2 id="results-title">CIE 1931 chromaticity</h2>
+<div class="metrics"><div class="metric">x <output id="cx">—</output></div><div class="metric">y <output id="cy">—</output></div></div>
+<figure><svg id="xy" class="plot" viewBox="0 0 380 370" role="img" aria-label="CIE 1931 chromaticity diagram with the spectral locus, sRGB gamut triangle, and measured chromaticity"><defs><linearGradient id="locus-fill" x2="66%" y2="100%"><stop stop-color="#007c5f"/><stop offset=".37" stop-color="#42653b"/><stop offset=".67" stop-color="#714d60"/><stop offset="1" stop-color="#43379a"/></linearGradient></defs></svg><figcaption>Solid outline: spectral locus and line of purples. Dashed triangle: sRGB gamut. Diagram colors are approximate, especially outside sRGB.</figcaption></figure>
+<div class="labelrow"><h3>sRGB preview</h3><output id="rgb">—</output></div><div id="swatch" class="screen" role="img" aria-label="sRGB color preview"></div>
+<p id="gamut" class="hint"></p>
+</section>
+</div>
+<section class="panel method" aria-labelledby="explore"><h2 id="explore">Try this</h2><ol class="prompts"><li>Move the narrow band from blue to red. Why does the marker follow the outer edge?</li><li>Select Red + blue mixture. Why does it move toward the line of purples instead of the green region?</li><li>Compare the 6500 K blackbody with the equal-energy spectrum. Do they have the same chromaticity?</li></ol>
+<details><summary>How the color is calculated</summary><p class="formula">X = Σ P(λ) x̄(λ) Δλ &nbsp; · &nbsp; Y = Σ P(λ) ȳ(λ) Δλ &nbsp; · &nbsp; Z = Σ P(λ) z̄(λ) Δλ</p><p class="formula">x = X / (X + Y + Z) &nbsp; · &nbsp; y = Y / (X + Y + Z)</p><p>Uses the <a href="https://www.cie.co.at/datatable/cie-1931-colour-matching-functions-2-degree-observer">CIE 1931 2° standard observer</a> at 1 nm from 360–830 nm (tabulated values via <a href="https://github.com/colour-science/colour/blob/v0.4.6/colour/colorimetry/datasets/cmfs.py">Colour 0.4.6</a>). A zero spectrum has no chromaticity. The preview converts XYZ to <a href="https://www.w3.org/Graphics/Color/srgb">sRGB</a> without white-point adaptation, clips negative channels when needed, scales the brightest channel to 1, and applies the sRGB transfer curve. It shows approximate hue and saturation, not absolute brightness or adaptation. Multiply all spectral powers by a constant and x, y will not change.</p></details>
+</section>
+<footer>Optics Lab · Files are processed on this device in your browser; they are not uploaded.</footer>
+</main><script>
+/* CIE 1931 2 degree observer, 360–830 nm.
+Source: https://github.com/colour-science/colour/blob/v0.4.6/colour/colorimetry/datasets/cmfs.py
+
+Copyright 2013 Colour Developers
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS” AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE
+*/
+const CMF = [
+[0.0001299,3.917e-06,0.0006061],
+[0.000145847,4.393581e-06,0.0006808792],
+[0.0001638021,4.929604e-06,0.0007651456],
+[0.0001840037,5.532136e-06,0.0008600124],
+[0.0002066902,6.208245e-06,0.0009665928],
+[0.0002321,6.965e-06,0.001086],
+[0.000260728,7.813219e-06,0.001220586],
+[0.000293075,8.767336e-06,0.001372729],
+[0.000329388,9.839844e-06,0.001543579],
+[0.000369914,1.104323e-05,0.001734286],
+[0.0004149,1.239e-05,0.001946],
+[0.0004641587,1.388641e-05,0.002177777],
+[0.000518986,1.555728e-05,0.002435809],
+[0.000581854,1.744296e-05,0.002731953],
+[0.0006552347,1.958375e-05,0.003078064],
+[0.0007416,2.202e-05,0.003486],
+[0.0008450296,2.483965e-05,0.003975227],
+[0.0009645268,2.804126e-05,0.00454088],
+[0.001094949,3.153104e-05,0.00515832],
+[0.001231154,3.521521e-05,0.005802907],
+[0.001368,3.9e-05,0.006450001],
+[0.00150205,4.28264e-05,0.007083216],
+[0.001642328,4.69146e-05,0.007745488],
+[0.001802382,5.15896e-05,0.008501152],
+[0.001995757,5.71764e-05,0.009414544],
+[0.002236,6.4e-05,0.01054999],
+[0.002535385,7.234421e-05,0.0119658],
+[0.002892603,8.221224e-05,0.01365587],
+[0.003300829,9.350816e-05,0.01558805],
+[0.003753236,0.0001061361,0.01773015],
+[0.004243,0.00012,0.02005001],
+[0.004762389,0.000134984,0.02251136],
+[0.005330048,0.000151492,0.02520288],
+[0.005978712,0.000170208,0.02827972],
+[0.006741117,0.000191816,0.03189704],
+[0.00765,0.000217,0.03621],
+[0.008751373,0.0002469067,0.04143771],
+[0.01002888,0.00028124,0.04750372],
+[0.0114217,0.00031852,0.05411988],
+[0.01286901,0.0003572667,0.06099803],
+[0.01431,0.000396,0.06785001],
+[0.01570443,0.0004337147,0.07448632],
+[0.01714744,0.000473024,0.08136156],
+[0.01878122,0.000517876,0.08915364],
+[0.02074801,0.0005722187,0.09854048],
+[0.02319,0.00064,0.1102],
+[0.02620736,0.00072456,0.1246133],
+[0.02978248,0.0008255,0.1417017],
+[0.03388092,0.00094116,0.1613035],
+[0.03846824,0.00106988,0.1832568],
+[0.04351,0.00121,0.2074],
+[0.0489956,0.001362091,0.2336921],
+[0.0550226,0.001530752,0.2626114],
+[0.0617188,0.001720368,0.2947746],
+[0.069212,0.001935323,0.3307985],
+[0.07763,0.00218,0.3713],
+[0.08695811,0.0024548,0.4162091],
+[0.09717672,0.002764,0.4654642],
+[0.1084063,0.0031178,0.5196948],
+[0.1207672,0.0035264,0.5795303],
+[0.13438,0.004,0.6456],
+[0.1493582,0.00454624,0.7184838],
+[0.1653957,0.00515932,0.7967133],
+[0.1819831,0.00582928,0.8778459],
+[0.198611,0.00654616,0.959439],
+[0.21477,0.0073,1.0390501],
+[0.2301868,0.008086507,1.1153673],
+[0.2448797,0.00890872,1.1884971],
+[0.2587773,0.00976768,1.2581233],
+[0.2718079,0.01066443,1.3239296],
+[0.2839,0.0116,1.3856],
+[0.2949438,0.01257317,1.4426352],
+[0.3048965,0.01358272,1.4948035],
+[0.3137873,0.01462968,1.5421903],
+[0.3216454,0.01571509,1.5848807],
+[0.3285,0.01684,1.62296],
+[0.3343513,0.01800736,1.6564048],
+[0.3392101,0.01921448,1.6852959],
+[0.3431213,0.02045392,1.7098745],
+[0.3461296,0.02171824,1.7303821],
+[0.34828,0.023,1.74706],
+[0.3495999,0.02429461,1.7600446],
+[0.3501474,0.02561024,1.7696233],
+[0.350013,0.02695857,1.7762637],
+[0.349287,0.02835125,1.7804334],
+[0.34806,0.0298,1.7826],
+[0.3463733,0.03131083,1.7829682],
+[0.3442624,0.03288368,1.7816998],
+[0.3418088,0.03452112,1.7791982],
+[0.3390941,0.03622571,1.7758671],
+[0.3362,0.038,1.77211],
+[0.3331977,0.03984667,1.7682589],
+[0.3300411,0.041768,1.764039],
+[0.3266357,0.043766,1.7589438],
+[0.3228868,0.04584267,1.7524663],
+[0.3187,0.048,1.7441],
+[0.3140251,0.05024368,1.7335595],
+[0.308884,0.05257304,1.7208581],
+[0.3032904,0.05498056,1.7059369],
+[0.2972579,0.05745872,1.6887372],
+[0.2908,0.06,1.6692],
+[0.2839701,0.06260197,1.6475287],
+[0.2767214,0.06527752,1.6234127],
+[0.2689178,0.06804208,1.5960223],
+[0.2604227,0.07091109,1.564528],
+[0.2511,0.0739,1.5281],
+[0.2408475,0.077016,1.4861114],
+[0.2298512,0.0802664,1.4395215],
+[0.2184072,0.0836668,1.3898799],
+[0.2068115,0.0872328,1.3387362],
+[0.19536,0.09098,1.28764],
+[0.1842136,0.09491755,1.2374223],
+[0.1733273,0.09904584,1.1878243],
+[0.1626881,0.1033674,1.1387611],
+[0.1522833,0.1078846,1.090148],
+[0.1421,0.1126,1.0419],
+[0.1321786,0.117532,0.9941976],
+[0.1225696,0.1226744,0.9473473],
+[0.1132752,0.1279928,0.9014531],
+[0.1042979,0.1334528,0.8566193],
+[0.09564,0.13902,0.8129501],
+[0.08729955,0.1446764,0.7705173],
+[0.07930804,0.1504693,0.7294448],
+[0.07171776,0.1564619,0.6899136],
+[0.06458099,0.1627177,0.6521049],
+[0.05795001,0.1693,0.6162],
+[0.05186211,0.1762431,0.5823286],
+[0.04628152,0.1835581,0.5504162],
+[0.04115088,0.1912735,0.5203376],
+[0.03641283,0.199418,0.4919673],
+[0.03201,0.20802,0.46518],
+[0.0279172,0.2171199,0.4399246],
+[0.0241444,0.2267345,0.4161836],
+[0.020687,0.2368571,0.3938822],
+[0.0175404,0.2474812,0.3729459],
+[0.0147,0.2586,0.3533],
+[0.01216179,0.2701849,0.3348578],
+[0.00991996,0.2822939,0.3175521],
+[0.00796724,0.2950505,0.3013375],
+[0.006296346,0.308578,0.2861686],
+[0.0049,0.323,0.272],
+[0.003777173,0.3384021,0.2588171],
+[0.00294532,0.3546858,0.2464838],
+[0.00242488,0.3716986,0.2347718],
+[0.002236293,0.3892875,0.2234533],
+[0.0024,0.4073,0.2123],
+[0.00292552,0.4256299,0.2011692],
+[0.00383656,0.4443096,0.1901196],
+[0.00517484,0.4633944,0.1792254],
+[0.00698208,0.4829395,0.1685608],
+[0.0093,0.503,0.1582],
+[0.01214949,0.5235693,0.1481383],
+[0.01553588,0.544512,0.1383758],
+[0.01947752,0.56569,0.1289942],
+[0.02399277,0.5869653,0.1200751],
+[0.0291,0.6082,0.1117],
+[0.03481485,0.6293456,0.1039048],
+[0.04112016,0.6503068,0.09666748],
+[0.04798504,0.6708752,0.08998272],
+[0.05537861,0.6908424,0.08384531],
+[0.06327,0.71,0.07824999],
+[0.07163501,0.7281852,0.07320899],
+[0.08046224,0.7454636,0.06867816],
+[0.08973996,0.7619694,0.06456784],
+[0.09945645,0.7778368,0.06078835],
+[0.1096,0.7932,0.05725001],
+[0.1201674,0.8081104,0.05390435],
+[0.1311145,0.8224962,0.05074664],
+[0.1423679,0.8363068,0.04775276],
+[0.1538542,0.8494916,0.04489859],
+[0.1655,0.862,0.04216],
+[0.1772571,0.8738108,0.03950728],
+[0.18914,0.8849624,0.03693564],
+[0.2011694,0.8954936,0.03445836],
+[0.2133658,0.9054432,0.03208872],
+[0.2257499,0.9148501,0.02984],
+[0.2383209,0.9237348,0.02771181],
+[0.2510668,0.9320924,0.02569444],
+[0.2639922,0.9399226,0.02378716],
+[0.2771017,0.9472252,0.02198925],
+[0.2904,0.954,0.0203],
+[0.3038912,0.9602561,0.01871805],
+[0.3175726,0.9660074,0.01724036],
+[0.3314384,0.9712606,0.01586364],
+[0.3454828,0.9760225,0.01458461],
+[0.3597,0.9803,0.0134],
+[0.3740839,0.9840924,0.01230723],
+[0.3886396,0.9874182,0.01130188],
+[0.4033784,0.9903128,0.01037792],
+[0.4183115,0.9928116,0.009529306],
+[0.4334499,0.9949501,0.008749999],
+[0.4487953,0.9967108,0.0080352],
+[0.464336,0.9980983,0.0073816],
+[0.480064,0.999112,0.0067854],
+[0.4959713,0.9997482,0.0062428],
+[0.5120501,1.0,0.005749999],
+[0.5282959,0.9998567,0.0053036],
+[0.5446916,0.9993046,0.0048998],
+[0.5612094,0.9983255,0.0045342],
+[0.5778215,0.9968987,0.0042024],
+[0.5945,0.995,0.0039],
+[0.6112209,0.9926005,0.0036232],
+[0.6279758,0.9897426,0.0033706],
+[0.6447602,0.9864444,0.0031414],
+[0.6615697,0.9827241,0.0029348],
+[0.6784,0.9786,0.002749999],
+[0.6952392,0.9740837,0.0025852],
+[0.7120586,0.9691712,0.0024386],
+[0.7288284,0.9638568,0.0023094],
+[0.7455188,0.9581349,0.0021968],
+[0.7621,0.952,0.0021],
+[0.7785432,0.9454504,0.002017733],
+[0.7948256,0.9384992,0.0019482],
+[0.8109264,0.9311628,0.0018898],
+[0.8268248,0.9234576,0.001840933],
+[0.8425,0.9154,0.0018],
+[0.8579325,0.9070064,0.001766267],
+[0.8730816,0.8982772,0.0017378],
+[0.8878944,0.8892048,0.0017112],
+[0.9023181,0.8797816,0.001683067],
+[0.9163,0.87,0.001650001],
+[0.9297995,0.8598613,0.001610133],
+[0.9427984,0.849392,0.0015644],
+[0.9552776,0.838622,0.0015136],
+[0.9672179,0.8275813,0.001458533],
+[0.9786,0.8163,0.0014],
+[0.9893856,0.8047947,0.001336667],
+[0.9995488,0.793082,0.00127],
+[1.0090892,0.781192,0.001205],
+[1.0180064,0.7691547,0.001146667],
+[1.0263,0.757,0.0011],
+[1.0339827,0.7447541,0.0010688],
+[1.040986,0.7324224,0.0010494],
+[1.047188,0.7200036,0.0010356],
+[1.0524667,0.7074965,0.0010212],
+[1.0567,0.6949,0.001],
+[1.0597944,0.6822192,0.00096864],
+[1.0617992,0.6694716,0.00092992],
+[1.0628068,0.6566744,0.00088688],
+[1.0629096,0.6438448,0.00084256],
+[1.0622,0.631,0.0008],
+[1.0607352,0.6181555,0.00076096],
+[1.0584436,0.6053144,0.00072368],
+[1.0552244,0.5924756,0.00068592],
+[1.0509768,0.5796379,0.00064544],
+[1.0456,0.5668,0.0006],
+[1.0390369,0.5539611,0.0005478667],
+[1.0313608,0.5411372,0.0004916],
+[1.0226662,0.5283528,0.0004354],
+[1.0130477,0.5156323,0.0003834667],
+[1.0026,0.503,0.00034],
+[0.9913675,0.4904688,0.0003072533],
+[0.9793314,0.4780304,0.00028316],
+[0.9664916,0.4656776,0.00026544],
+[0.9528479,0.4534032,0.0002518133],
+[0.9384,0.4412,0.00024],
+[0.923194,0.42908,0.0002295467],
+[0.907244,0.417036,0.00022064],
+[0.890502,0.405032,0.00021196],
+[0.87292,0.393032,0.0002021867],
+[0.8544499,0.381,0.00019],
+[0.835084,0.3689184,0.0001742133],
+[0.814946,0.3568272,0.00015564],
+[0.794186,0.3447768,0.00013596],
+[0.772954,0.3328176,0.0001168533],
+[0.7514,0.321,0.0001],
+[0.7295836,0.3093381,8.613333e-05],
+[0.7075888,0.2978504,7.46e-05],
+[0.6856022,0.2865936,6.5e-05],
+[0.6638104,0.2756245,5.693333e-05],
+[0.6424,0.265,4.999999e-05],
+[0.6215149,0.2547632,4.416e-05],
+[0.6011138,0.2448896,3.948e-05],
+[0.5811052,0.2353344,3.572e-05],
+[0.5613977,0.2260528,3.264e-05],
+[0.5419,0.217,3e-05],
+[0.5225995,0.2081616,2.765333e-05],
+[0.5035464,0.1995488,2.556e-05],
+[0.4847436,0.1911552,2.364e-05],
+[0.4661939,0.1829744,2.181333e-05],
+[0.4479,0.175,2e-05],
+[0.4298613,0.1672235,1.813333e-05],
+[0.412098,0.1596464,1.62e-05],
+[0.394644,0.1522776,1.42e-05],
+[0.3775333,0.1451259,1.213333e-05],
+[0.3608,0.1382,1e-05],
+[0.3444563,0.1315003,7.733333e-06],
+[0.3285168,0.1250248,5.4e-06],
+[0.3130192,0.1187792,3.2e-06],
+[0.2980011,0.1127691,1.333333e-06],
+[0.2835,0.107,0.0],
+[0.2695448,0.1014762,0.0],
+[0.2561184,0.09618864,0.0],
+[0.2431896,0.09112296,0.0],
+[0.2307272,0.08626485,0.0],
+[0.2187,0.0816,0.0],
+[0.2070971,0.07712064,0.0],
+[0.1959232,0.07282552,0.0],
+[0.1851708,0.06871008,0.0],
+[0.1748323,0.06476976,0.0],
+[0.1649,0.061,0.0],
+[0.1553667,0.05739621,0.0],
+[0.14623,0.05395504,0.0],
+[0.13749,0.05067376,0.0],
+[0.1291467,0.04754965,0.0],
+[0.1212,0.04458,0.0],
+[0.1136397,0.04175872,0.0],
+[0.106465,0.03908496,0.0],
+[0.09969044,0.03656384,0.0],
+[0.09333061,0.03420048,0.0],
+[0.0874,0.032,0.0],
+[0.08190096,0.02996261,0.0],
+[0.07680428,0.02807664,0.0],
+[0.07207712,0.02632936,0.0],
+[0.06768664,0.02470805,0.0],
+[0.0636,0.0232,0.0],
+[0.05980685,0.02180077,0.0],
+[0.05628216,0.02050112,0.0],
+[0.05297104,0.01928108,0.0],
+[0.04981861,0.01812069,0.0],
+[0.04677,0.017,0.0],
+[0.04378405,0.01590379,0.0],
+[0.04087536,0.01483718,0.0],
+[0.03807264,0.01381068,0.0],
+[0.03540461,0.01283478,0.0],
+[0.0329,0.01192,0.0],
+[0.03056419,0.01106831,0.0],
+[0.02838056,0.01027339,0.0],
+[0.02634484,0.009533311,0.0],
+[0.02445275,0.008846157,0.0],
+[0.0227,0.00821,0.0],
+[0.02108429,0.007623781,0.0],
+[0.01959988,0.007085424,0.0],
+[0.01823732,0.006591476,0.0],
+[0.01698717,0.006138485,0.0],
+[0.01584,0.005723,0.0],
+[0.01479064,0.005343059,0.0],
+[0.01383132,0.004995796,0.0],
+[0.01294868,0.004676404,0.0],
+[0.0121292,0.004380075,0.0],
+[0.01135916,0.004102,0.0],
+[0.01062935,0.003838453,0.0],
+[0.009938846,0.003589099,0.0],
+[0.009288422,0.003354219,0.0],
+[0.008678854,0.003134093,0.0],
+[0.008110916,0.002929,0.0],
+[0.007582388,0.002738139,0.0],
+[0.007088746,0.002559876,0.0],
+[0.006627313,0.002393244,0.0],
+[0.006195408,0.002237275,0.0],
+[0.005790346,0.002091,0.0],
+[0.005409826,0.001953587,0.0],
+[0.005052583,0.00182458,0.0],
+[0.004717512,0.00170358,0.0],
+[0.004403507,0.001590187,0.0],
+[0.004109457,0.001484,0.0],
+[0.003833913,0.001384496,0.0],
+[0.003575748,0.001291268,0.0],
+[0.003334342,0.001204092,0.0],
+[0.003109075,0.001122744,0.0],
+[0.002899327,0.001047,0.0],
+[0.002704348,0.0009765896,0.0],
+[0.00252302,0.0009111088,0.0],
+[0.002354168,0.0008501332,0.0],
+[0.002196616,0.0007932384,0.0],
+[0.00204919,0.00074,0.0],
+[0.00191096,0.0006900827,0.0],
+[0.001781438,0.00064331,0.0],
+[0.00166011,0.000599496,0.0],
+[0.001546459,0.0005584547,0.0],
+[0.001439971,0.00052,0.0],
+[0.001340042,0.0004839136,0.0],
+[0.001246275,0.0004500528,0.0],
+[0.001158471,0.0004183452,0.0],
+[0.00107643,0.0003887184,0.0],
+[0.0009999493,0.0003611,0.0],
+[0.0009287358,0.0003353835,0.0],
+[0.0008624332,0.0003114404,0.0],
+[0.0008007503,0.0002891656,0.0],
+[0.000743396,0.0002684539,0.0],
+[0.0006900786,0.0002492,0.0],
+[0.0006405156,0.0002313019,0.0],
+[0.0005945021,0.0002146856,0.0],
+[0.0005518646,0.0001992884,0.0],
+[0.000512429,0.0001850475,0.0],
+[0.0004760213,0.0001719,0.0],
+[0.0004424536,0.0001597781,0.0],
+[0.0004115117,0.0001486044,0.0],
+[0.0003829814,0.0001383016,0.0],
+[0.0003566491,0.0001287925,0.0],
+[0.0003323011,0.00012,0.0],
+[0.0003097586,0.0001118595,0.0],
+[0.0002888871,0.0001043224,0.0],
+[0.0002695394,9.73356e-05,0.0],
+[0.0002515682,9.084587e-05,0.0],
+[0.0002348261,8.48e-05,0.0],
+[0.000219171,7.914667e-05,0.0],
+[0.0002045258,7.3858e-05,0.0],
+[0.0001908405,6.8916e-05,0.0],
+[0.0001780654,6.430267e-05,0.0],
+[0.0001661505,6e-05,0.0],
+[0.0001550236,5.598187e-05,0.0],
+[0.0001446219,5.22256e-05,0.0],
+[0.0001349098,4.87184e-05,0.0],
+[0.000125852,4.544747e-05,0.0],
+[0.000117413,4.24e-05,0.0],
+[0.0001095515,3.956104e-05,0.0],
+[0.0001022245,3.691512e-05,0.0],
+[9.539445e-05,3.444868e-05,0.0],
+[8.90239e-05,3.214816e-05,0.0],
+[8.307527e-05,3e-05,0.0],
+[7.751269e-05,2.799125e-05,0.0],
+[7.231304e-05,2.611356e-05,0.0],
+[6.745778e-05,2.436024e-05,0.0],
+[6.292844e-05,2.272461e-05,0.0],
+[5.870652e-05,2.12e-05,0.0],
+[5.477028e-05,1.977855e-05,0.0],
+[5.109918e-05,1.845285e-05,0.0],
+[4.767654e-05,1.721687e-05,0.0],
+[4.448567e-05,1.606459e-05,0.0],
+[4.150994e-05,1.499e-05,0.0],
+[3.873324e-05,1.398728e-05,0.0],
+[3.614203e-05,1.305155e-05,0.0],
+[3.372352e-05,1.217818e-05,0.0],
+[3.146487e-05,1.136254e-05,0.0],
+[2.935326e-05,1.06e-05,0.0],
+[2.737573e-05,9.885877e-06,0.0],
+[2.552433e-05,9.217304e-06,0.0],
+[2.379376e-05,8.592362e-06,0.0],
+[2.21787e-05,8.009133e-06,0.0],
+[2.067383e-05,7.4657e-06,0.0],
+[1.927226e-05,6.959567e-06,0.0],
+[1.79664e-05,6.487995e-06,0.0],
+[1.674991e-05,6.048699e-06,0.0],
+[1.561648e-05,5.639396e-06,0.0],
+[1.455977e-05,5.2578e-06,0.0],
+[1.357387e-05,4.901771e-06,0.0],
+[1.265436e-05,4.56972e-06,0.0],
+[1.179723e-05,4.260194e-06,0.0],
+[1.099844e-05,3.971739e-06,0.0],
+[1.025398e-05,3.7029e-06,0.0],
+[9.559646e-06,3.452163e-06,0.0],
+[8.912044e-06,3.218302e-06,0.0],
+[8.308358e-06,3.0003e-06,0.0],
+[7.745769e-06,2.797139e-06,0.0],
+[7.221456e-06,2.6078e-06,0.0],
+[6.732475e-06,2.43122e-06,0.0],
+[6.276423e-06,2.266531e-06,0.0],
+[5.851304e-06,2.113013e-06,0.0],
+[5.455118e-06,1.969943e-06,0.0],
+[5.085868e-06,1.8366e-06,0.0],
+[4.741466e-06,1.71223e-06,0.0],
+[4.420236e-06,1.596228e-06,0.0],
+[4.120783e-06,1.48809e-06,0.0],
+[3.841716e-06,1.387314e-06,0.0],
+[3.581652e-06,1.2934e-06,0.0],
+[3.339127e-06,1.20582e-06,0.0],
+[3.112949e-06,1.124143e-06,0.0],
+[2.902121e-06,1.048009e-06,0.0],
+[2.705645e-06,9.77058e-07,0.0],
+[2.522525e-06,9.1093e-07,0.0],
+[2.351726e-06,8.49251e-07,0.0],
+[2.192415e-06,7.91721e-07,0.0],
+[2.043902e-06,7.3809e-07,0.0],
+[1.905497e-06,6.8811e-07,0.0],
+[1.776509e-06,6.4153e-07,0.0],
+[1.656215e-06,5.9809e-07,0.0],
+[1.544022e-06,5.57575e-07,0.0],
+[1.43944e-06,5.19808e-07,0.0],
+[1.341977e-06,4.84612e-07,0.0],
+[1.251141e-06,4.5181e-07,0.0]
+];
+
+'use strict';
+const $=id=>document.getElementById(id), min=360,max=830,N=max-min+1;
+const make=fn=>Array.from({length:N},(_,i)=>fn(i+min));
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const gauss=(l,c,s)=>Math.exp(-0.5*((l-c)/s)**2);
+const normalize=p=>{const m=Math.max(...p);return m>0?p.map(v=>v/m):p};
+const presets={
+  equal:()=>make(()=>1),
+  bb2700:()=>blackbody(2700),bb6500:()=>blackbody(6500),
+  mono:()=>make(l=>gauss(l,Number($('center').value),2)),
+  '450':()=>make(l=>gauss(l,450,2)), '630':()=>make(l=>gauss(l,630,2)),
+  mix:()=>make(l=>0.66*gauss(l,445,9)+gauss(l,635,13)),
+  whiteled:()=>make(l=>0.74*gauss(l,450,10)+gauss(l,595,56))
+};
+function blackbody(T){return make(l=>(550/l)**5/Math.expm1(1.438776877e7/(l*T)))}
+function color(p){
+ let X=0,Y=0,Z=0;
+ for(let i=0;i<N;i++){X+=p[i]*CMF[i][0];Y+=p[i]*CMF[i][1];Z+=p[i]*CMF[i][2]}
+ const sum=X+Y+Z;if(!(sum>0))return null;
+ X/=sum;Y/=sum;Z/=sum;
+ return displayColor(X,Y,Z);
+}
+function displayColor(X,Y,Z){
+ const lin=[3.2409699419*X-1.5373831776*Y-.4986107603*Z,-.9692436363*X+1.8759675015*Y+.0415550574*Z,.0556300797*X-.2039769589*Y+1.0569715142*Z];
+ const outside=lin.some(c=>c < -1e-7);
+ const peak=Math.max(...lin);
+ const bytes=lin.map(c=>{c=clamp(c/peak);return Math.round(255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055))});
+ return {x:X,y:Y,outside,bytes,hex:'#'+bytes.map(c=>c.toString(16).padStart(2,'0')).join('').toUpperCase()};
+}
+function resample(rows) {
+ const points=new Map();let started=false,header=false;
+ for(const [a,b] of rows){
+   const sa=String(a??'').trim().replace(/^\uFEFF/,''),sb=String(b??'').trim();
+   if(!sa&&!sb)continue;
+   const dec=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+   if(!dec.test(sa)||!dec.test(sb)){
+     if(!started&&!header&&/[a-z\u3400-\u9fff]/i.test(sa)&&/[a-z\u3400-\u9fff]/i.test(sb) && !dec.test(sa) && !dec.test(sb)){header=true;continue}
+     throw Error('Expected numeric wavelength and spectral power in the first two columns.');
+   }
+   const w=Number(sa),p=Number(sb);
+   if(!Number.isFinite(w)||w<=0||!Number.isFinite(p)||p<0)throw Error('Use positive wavelengths and finite, nonnegative spectral power.');
+   if(points.has(w))throw Error('Duplicate wavelength: '+w+' nm.');
+   points.set(w,p);started=true;
+ }
+ const v=[...points].sort((a,b)=>a[0]-b[0]);
+ if(v.length<2)throw Error('Supply at least two distinct wavelengths.');
+ if(v[0][0]>max||v.at(-1)[0]<min)throw Error('No wavelength coverage in 360–830 nm.');
+ const peak=Math.max(...v.map(r=>r[1]));
+ let k=0;
+ const result=make(l=>{
+   if(l<v[0][0]||l>v.at(-1)[0]||peak===0)return 0;
+   while(k<v.length-2&&v[k+1][0]<l)k++;
+   const [x,a]=v[k],[y,b]=v[k+1],t=(l-x)/(y-x);
+   return (1-t)*(a/peak)+t*(b/peak);
+ });
+ return {p:normalize(result),count:v.length,range:[v[0][0],v.at(-1)[0]]};
+}
+function csvRows(text){
+ text=text.replace(/^\uFEFF/,'');const sample=text.match(/\S[^\r\n]*/)?.[0]??'';
+ const sep=sample.includes(',')?',':sample.includes('\t')?'\t':sample.includes(';')?';':',';
+ let rows=[],row=[],field='',quoted=false,closed=false;
+ for(let i=0;i<text.length;i++){
+   const c=text[i];
+   if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else{quoted=false;closed=true}}else field+=c;continue}
+   if(c==='"'&&!field.trim()&&!closed){quoted=true;field='';continue}
+   if(c===sep||c==='\n'||c==='\r'){row.push(field);field='';closed=false;if(c!==sep){rows.push(row);row=[];if(c==='\r'&&text[i+1]==='\n')i++}continue}
+   if(closed && !/\s/.test(c))throw Error('Unexpected text after a quoted CSV field.');
+   field+=c;
+ }
+ if(quoted)throw Error('Unclosed quote in the CSV file.');
+ if(field||row.length)rows.push([...row,field]);return rows;
+}
+// Numeric first worksheet only. Read just the needed ZIP entries, with strict byte limits.
+async function xlsxRows(buffer){
+ const zip=new Uint8Array(buffer),v=new DataView(buffer),u16=i=>v.getUint16(i,true),u32=i=>v.getUint32(i,true),dec=new TextDecoder(),files=new Map();
+ let end=-1;
+ for(let i=zip.length-22;i>=Math.max(0,zip.length-65557);i--){if(u32(i)===0x06054b50 && i+22+u16(i+20)===zip.length){end=i;break}}
+ if(end<0||u16(end+4)||u16(end+6)||u16(end+8)!==u16(end+10)||u16(end+10)>5000)throw Error('This is not a supported XLSX workbook.');
+ for(let p=u32(end+16),n=u16(end+10);n--;){
+   if(p+46>end||u32(p)!==0x02014b50)throw Error('Invalid XLSX directory.');
+   const len=u16(p+28),next=p+46+len+u16(p+30)+u16(p+32);
+   if(next>end)throw Error('Invalid XLSX entry.');
+   files.set(dec.decode(zip.subarray(p+46,p+46+len)),{flag:u16(p+8),method:u16(p+10),packed:u32(p+20),size:u32(p+24),local:u32(p+42)});p=next;
+ }
+ async function xml(name) {
+   const f=files.get(name);
+   if(!f||f.size>8*1024*1024||f.flag&1||f.local+30>end||u32(f.local)!==0x04034b50)throw Error('Cannot read the worksheet data. Try saving it as CSV.');
+   const a=f.local+30+u16(f.local+26)+u16(f.local+28);
+   if(a+f.packed>end)throw Error('Truncated XLSX entry.');
+   let bytes=zip.subarray(a,a+f.packed);
+   if(f.method===8){
+     let reader;
+     try{reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader()}
+     catch{throw Error('This browser cannot open compressed XLSX files. Export as CSV or use an updated browser.')}
+     const out=new Uint8Array(f.size);let len=0;
+     for(;;){const {done,value}=await reader.read();if(done)break;if(len+value.byteLength>out.length){await reader.cancel();throw Error('XLSX entry exceeds the declared size.')}out.set(value,len);len+=value.byteLength}
+     bytes=out.subarray(0,len);
+   }else if(f.method!==0)throw Error('Unsupported XLSX compression. Try CSV.');
+   if(bytes.length!==f.size)throw Error('Incomplete XLSX entry.');
+   const s=dec.decode(bytes);
+   if(/<!DOCTYPE|<!ENTITY/i.test(s))throw Error('Unsupported workbook XML.');
+   const doc=new DOMParser().parseFromString(s,'application/xml');
+   if(doc.getElementsByTagName('parsererror').length)throw Error('Invalid workbook XML.');
+   return doc;
+ }
+ const all=(node,tag)=>Array.from(node.getElementsByTagNameNS('*',tag));
+ const first=(node,tag)=>all(node,tag)[0];
+ function resolve(parent,target){
+   const out=target.startsWith('/')?[]:parent.split('/').slice(0,-1);
+   for(const part of target.replace(/^\//,'').split('/'))if(part==='..')out.pop();else if(part&&part!=='.')out.push(part);
+   return out.join('/');
+ }
+ const wb='xl/workbook.xml',doc=await xml(wb), rels=all(await xml('xl/_rels/workbook.xml.rels'),'Relationship');
+ const sheet=first(doc,'sheet'), key=sheet?.getAttribute('r:id')||Array.from(sheet?.attributes??[]).find(a=>a.localName==='id')?.value;
+ const rel=rels.find(r=>r.getAttribute('Id')===key && r.getAttribute('Type')?.endsWith('/worksheet')&&r.getAttribute('TargetMode')!=='External');
+ if(!rel)throw Error('No first worksheet found.');
+ const sharedRel=rels.find(r=>r.getAttribute('Type')?.endsWith('/sharedStrings')&&r.getAttribute('TargetMode')!=='External');
+ let shared=[];
+ const sharedPath=sharedRel?resolve(wb,sharedRel.getAttribute('Target')):'xl/sharedStrings.xml';
+ if(files.has(sharedPath))shared=all(await xml(sharedPath),'si').map(x=>all(x,'t').map(t=>t.textContent).join(''));
+ return all(await xml(resolve(wb,rel.getAttribute('Target'))),'row').map(row=>{
+  const cols=[];let next=0;
+  for(const c of all(row,'c')){
+    const address=c.getAttribute('r'),col=address?.match(/^[A-Z]+/)?.[0];
+    const k=col?(col==='A'?0:col==='B'?1:2):next;next=k+1;if(k>1)continue;
+    const type=c.getAttribute('t'),value=first(c,'v')?.textContent??'';
+    if(type==='s')cols[k]=shared[Number(value)]??'';
+    else if(type==='inlineStr')cols[k]=all(c,'t').map(t=>t.textContent).join('');
+    else if(type==='b'||type==='e'||type==='d'||(first(c,'f')&&!value))throw Error('Use numeric cells or formulas with saved numeric results in columns A and B.');
+    else cols[k]=value;
+  }
+  return cols;
+ });
+}
+
+const E=(parent,name,attr={},s)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',name);for(const [k,v] of Object.entries(attr))e.setAttribute(k,v);if(s!==undefined)e.textContent=s;parent.append(e);return e};
+const tick=(p,x,y,s,extra={})=>E(p,'text',{x,y,fill:'#becce0','font-size':12,...extra},s);
+const line=(p,x1,y1,x2,y2,stroke='#2b3e56',extra={})=>E(p,'line',{x1,y1,x2,y2,stroke,...extra});
+const spec=$('spd'),xy=$('xy');
+const left=60,right=606,top=16,bottom=235;
+const sx=l=>left+(l-min)/(max-min)*(right-left),sy=p=>bottom-p*(bottom-top);
+const ox=42,oy=320,k=332;
+const xp=x=>ox+k*x,yp=y=>oy-k*y;
+const spdBg=E(spec,'g');
+E(spdBg,'rect',{x:left,y:top,width:right-left,height:bottom-top,fill:'#0b1422',rx:4});
+const grad=E(E(spdBg,'defs'),'linearGradient',{id:'wavelength-color'});
+for(const [l,c] of [[360,'#151932'],[400,'#6951bc'],[450,'#4479ff'],[490,'#37dbee'],[520,'#55e591'],[570,'#f0dd64'],[610,'#ff9c56'],[660,'#de4c5e'],[750,'#671f30'],[830,'#281725']])E(grad,'stop',{offset:(l-min)/(max-min),'stop-color':c});
+for(const l of [360,400,450,500,550,600,650,700,750,800,830]){
+ if(l===800)continue;
+ line(spdBg,sx(l),top,sx(l),bottom);
+ tick(spdBg,sx(l),bottom+24,l,{'text-anchor':'middle'});
+}
+for(let i=0;i<=4;i++){const q=i/4;line(spdBg,left,sy(q),right,sy(q));tick(spdBg,left-9,sy(q)+4,q.toFixed(2),{'text-anchor':'end'})}
+E(spdBg,'rect',{x:left,y:bottom+1,width:right-left,height:5,fill:'url(#wavelength-color)'});
+tick(spdBg,(left+right)/2,286,'Wavelength (nm)',{'text-anchor':'middle'});
+tick(spdBg,14,(top+bottom)/2,'Relative spectral power',{'text-anchor':'middle',transform:'rotate(-90 14 '+(top+bottom)/2+')'});
+const area=E(spec,'path',{fill:'url(#wavelength-color)','fill-opacity':.36,'pointer-events':'none'});
+const curve=E(spec,'path',{stroke:'#e5fffd','stroke-width':2.1,fill:'none','pointer-events':'none','stroke-linejoin':'round'});
+const cross=E(spec,'circle',{r:4,fill:'#71eee0',stroke:'#07101b','stroke-width':1.4,'pointer-events':'none',visibility:'hidden'});
+const locus=CMF.map(([x,y,z])=>[x/(x+y+z),y/(x+y+z)]);
+E(xy,'rect',{x:xp(0),y:yp(.9),width:k*.9,height:k*.9,fill:'#0b1422',rx:4});
+for(let j=0;j<=9;j++){
+ const v=j/10;
+ line(xy,xp(v),yp(0),xp(v),yp(.9));
+ line(xy,xp(0),yp(v),xp(.9),yp(v));
+ tick(xy,xp(v),oy+19,v.toFixed(1),{'text-anchor':'middle','font-size':11});
+ if(j)tick(xy,ox-8,yp(v)+4,v.toFixed(1),{'text-anchor':'end','font-size':11});
+}
+tick(xy,xp(.45),358,'x',{'text-anchor':'middle'});
+tick(xy,13,yp(.45),'y',{'text-anchor':'middle'});
+const locusPoints=locus.map(([x,y])=>xp(x).toFixed(2)+','+yp(y).toFixed(2)).join(' ');
+E(E(xy,'clipPath',{id:'clip-locus'}),'polygon',{points:locusPoints});
+const canvas=document.createElement('canvas'); canvas.width=270; canvas.height=270;
+const context=canvas.getContext('2d');
+if(context){
+ const img=context.createImageData(canvas.width,canvas.height);
+ for(let row=0;row<canvas.height;row++)for(let col=0;col<canvas.width;col++){
+  const x=(col+.5)*.9/canvas.width,y=.9-(row+.5)*.9/canvas.height;
+  const color=displayColor(x,y,1-x-y),i=4*(row*canvas.width+col);
+  for(let c=0;c<3;c++)img.data[i+c]=color.bytes[c]*.70+12;img.data[i+3]=255;
+ }
+ context.putImageData(img,0,0);
+ E(xy,'image',{x:xp(0),y:yp(.9),width:k*.9,height:k*.9,href:canvas.toDataURL(),'clip-path':'url(#clip-locus)'});
+}
+E(xy,'polygon',{points:locusPoints,fill:context?'none':'url(#locus-fill)',stroke:'#bacfea','stroke-width':1.5});
+E(xy,'polygon',{points:[[.64,.33],[.3,.6],[.15,.06]].map(([x,y])=>xp(x)+','+yp(y)).join(' '),fill:'none',stroke:'#f2f7ff','stroke-dasharray':'6 4','stroke-width':1.35});
+for(const [nm,dx,dy] of [[460,-8,4],[480,-8,4],[500,-8,4],[520,-9,1],[540,6,-6],[570,10,-3],[600,10,-3],[630,8,7]]){
+ const [x,y]=locus[nm-min];
+ E(xy,'circle',{cx:xp(x),cy:yp(y),r:2,fill:'#e3f0ff'});
+ tick(xy,xp(x)+dx,yp(y)+dy,nm,{'text-anchor':dx<0?'end':'start','font-size':10});
+}
+const dot=E(xy,'circle',{r:6,fill:'#fff',stroke:'#070e18','stroke-width':2.5});
+let spectrum=[],history=[],drawing=false,activePointer=null,last=null,raf=0,revision=0;
+function setStatus(s,err=false){
+ $('status').textContent=s; $('status').toggleAttribute('data-error',err);
+}
+function drawMode(on){
+ drawing=on;
+ $('draw').setAttribute('aria-pressed',String(on));$('draw').textContent=on?'Drawing on · Done':'Draw / edit';
+ $('input-panel').classList.toggle('draw',on);
+ if(!on)cross.setAttribute('visibility','hidden');
+}
+function custom(){ $('preset').value='custom';$('tune').hidden=true;}
+function render(){
+ $('undo').disabled=!history.length;
+ const d=spectrum.map((p,i)=>(i?'L':'M')+sx(i+min).toFixed(2)+','+sy(p).toFixed(2)).join(' ');
+ curve.setAttribute('d',d);
+ area.setAttribute('d',d+' L'+right+','+bottom+' H'+left+' Z');
+ const c=color(spectrum);
+ $('cx').textContent=c?c.x.toFixed(4):'—';$('cy').textContent=c?c.y.toFixed(4):'—';
+ $('rgb').textContent=c?c.hex:'—';
+ $('swatch').style.backgroundColor=c?c.hex:'#101010';
+ $('swatch').setAttribute('aria-label',c?'sRGB preview '+c.hex:'No color preview');
+ dot.setAttribute('visibility',c?'visible':'hidden');
+ if(c){dot.setAttribute('cx',xp(c.x));dot.setAttribute('cy',yp(c.y))}
+ $('gamut').classList.toggle('warn',Boolean(c?.outside));
+ $('gamut').textContent=!c?'No visible signal. Chromaticity is undefined.':c.outside?'Outside sRGB. The swatch is clipped; the CIE coordinates are not.':'Inside sRGB. Preview brightness is normalized.';
+}
+function renderSoon(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})}
+function usePreset(){
+ const key=$('preset').value;if(!presets[key])return;
+ ++revision;history=[];drawMode(false);
+ $('tune').hidden=key!=='mono';
+ const wave=$('center').value;$('center-value').textContent=wave+' nm';
+ $('graph-note').textContent='Spectral power is shown relative to its peak. The CIE calculation uses 360–830 nm.';
+ spectrum=normalize(presets[key]());
+ setStatus(key==='mono'?'Narrow band · '+wave+' nm · Gaussian, σ = 2 nm':$('preset').selectedOptions[0].textContent);
+ render();
+}
+$('preset').addEventListener('change',usePreset);$('center').addEventListener('input',usePreset);
+$('draw').addEventListener('click',()=>drawMode(!drawing));
+const save=()=>{history.push({p:spectrum.slice(),preset:$('preset').value, note:$('graph-note').textContent, label:$('status').textContent});if(history.length>30)history.shift()};
+$('clear').addEventListener('click',()=>{
+ ++revision;save();spectrum=make(()=>0);custom();drawMode(true);
+ setStatus('Blank spectrum. Drag to draw a new curve.');$('graph-note').textContent='Drawing scale: relative power from 0 to 1.';render();
+});
+$('undo').addEventListener('click',()=>{
+ if(!history.length)return;++revision;const h=history.pop();spectrum=h.p;
+ $('preset').value=h.preset;$('tune').hidden=h.preset!=='mono';$('graph-note').textContent=h.note;
+ setStatus(h.label);render();
+});
+function point(e){const p=spec.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(spec.getScreenCTM().inverse())}
+function stroke(p){
+ const i=clamp(Math.round((p.x-left)/(right-left)*(N-1)),0,N-1),v=clamp((bottom-p.y)/(bottom-top));
+ if(last&&i!==last.i){
+  const lo=Math.min(last.i,i),hi=Math.max(last.i,i);
+  for(let j=lo;j<=hi;j++)spectrum[j]=last.v+(v-last.v)*(j-last.i)/(i-last.i);
+ }else spectrum[i]=v;
+ last={i,v};cross.setAttribute('cx',sx(min+i));cross.setAttribute('cy',sy(v));cross.setAttribute('visibility','visible');renderSoon();
+}
+spec.addEventListener('pointerdown',e=>{
+ if(!drawing||activePointer!==null||e.button!==0)return;
+ const p=point(e);if(p.x<left||p.x>right||p.y<top||p.y>bottom)return;
+ e.preventDefault();++revision;save();custom();activePointer=e.pointerId;
+ spec.setPointerCapture(activePointer);last=null;
+ setStatus('Hand-drawn spectrum');$('graph-note').textContent='Drawing scale: relative power from 0 to 1.';stroke(p);
+});
+spec.addEventListener('pointermove',e=>{if(e.pointerId===activePointer){for(const q of (e.getCoalescedEvents?.()||[]))stroke(point(q));stroke(point(e))}});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])spec.addEventListener(event,e=>{
+ if(e.pointerId===activePointer){activePointer=null;last=null;cross.setAttribute('visibility','hidden')}
+});
+$('file').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ const request=++revision;setStatus('Reading '+f.name+'…');
+ try{
+  if(f.size>5*1024*1024)throw Error('Choose a file under 5 MB.');
+  const name=f.name.toLowerCase();
+  if(!/\.(csv|xlsx)$/.test(name))throw Error('Use CSV or XLSX.');
+  const rows=name.endsWith('.xlsx')?await xlsxRows(await f.arrayBuffer()):csvRows(await f.text());
+  if(rows.length>25000)throw Error('Use 25,000 rows or fewer.');
+  const out=resample(rows);if(request!==revision)return;
+  // Undo returns the previous spectrum, not the temporary “reading” status.
+  setStatus($('preset').value==='custom'?'Previous custom spectrum':$('preset').selectedOptions[0].textContent);
+  save();spectrum=out.p;custom();drawMode(false);
+  $('graph-note').textContent='Imported power is normalized to the visible-range peak. Outside the sampled range it is zero.';
+  setStatus(f.name+' · '+out.count+' samples · '+out.range.join('–')+' nm');render();
+ }catch(err){if(request===revision)setStatus('Import failed: '+err.message,true)}
+});
+$('sample').href='data:text/csv;charset=utf-8,'+encodeURIComponent('wavelength_nm,power\n380,0\n440,0.1\n450,1\n460,0.1\n500,0\n590,0.1\n620,0.7\n650,0.4\n700,0\n780,0\n');
+usePreset();
+
+</script></body></html>
