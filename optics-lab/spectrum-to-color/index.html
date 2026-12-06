@@ -4,7 +4,7 @@
 <title>Spectrum to Color · Optics Lab</title>
 <style>
 :root{color-scheme:dark;--bg:#0a111c;--panel:#111c2b;--line:#2a3b50;--text:#f2f7ff;--muted:#b4c3d7;--aqua:#71eee0;--amber:#ffda95;color:var(--text);background:var(--bg);font:16px/1.55 system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0}a{color:var(--aqua);text-underline-offset:.22em}button,select,input{font:inherit}button,select,.file{color:var(--text);border:1px solid var(--line);background:#1b2b41;border-radius:.5rem;padding:.57rem .75rem;min-height:44px}button,.file,select{cursor:pointer}button:hover,.file:hover{border-color:var(--aqua)}:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}main{max-width:1200px;padding:1.2rem clamp(1rem,4vw,2.6rem) 2.8rem;margin:auto}header{margin:1.65rem 0 1.65rem}.kicker{font-size:.75rem;font-weight:740;letter-spacing:.15em;text-transform:uppercase;color:var(--aqua)}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.15rem,6vw,3.8rem);line-height:1.05;letter-spacing:-.045em;margin:.3rem 0 .6rem}h2{font-size:1.24rem}h3{font-size:1rem}.lede,.hint,figcaption,.method p{color:var(--muted)}.lede{max-width:66ch}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;align-items:start}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,2vw,1.25rem)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.75rem 0}.row select{flex:1;min-width:0;max-width:100%;text-overflow:ellipsis}.pill{font-size:.76rem;letter-spacing:.02em;color:var(--aqua)}.hint,figcaption{font-size:.84rem}.status{font-size:.86rem;overflow-wrap:anywhere;color:var(--aqua);margin:.45rem 0;min-height:1.33em}.warn,.status[data-error]{color:var(--amber)}.plot{display:block;width:100%;height:auto;overflow:visible}.draw #spd{touch-action:none;cursor:crosshair}.hidden,[hidden]{display:none!important}figure{margin:.5rem 0}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem;margin:.45rem 0 .85rem;font-variant-numeric:tabular-nums}.metric{padding:.55rem .75rem;border:1px solid var(--line);border-radius:.6rem;color:var(--muted)}.metric output{margin-left:.4rem;color:var(--text);font-size:1.18rem;font-weight:700}.screen{border:.42rem solid #243247;background:#101010;border-radius:.8rem;min-height:6.4rem;box-shadow:inset 0 0 0 1px #0007}.labelrow{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin-bottom:.35rem}#rgb{font: .83rem ui-monospace,monospace;color:var(--muted)}.method{margin-top:1rem}.method details{margin-top:.8rem}.formula{display:block;overflow:auto;margin:.5rem 0;padding:.6rem;background:#0c1522;border-radius:.4rem;color:var(--text);white-space:nowrap}.meter input[type=range]{width:min(100%,19rem);accent-color:var(--aqua)}.file{position:relative;display:inline-flex;align-items:center;overflow:hidden}.file input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}.file:focus-within{outline:2px solid var(--aqua);outline-offset:3px}.table{background:#0c1522;border-radius:.6rem;padding:.35rem .6rem;margin-top:.7rem}.table code{white-space:nowrap}.prompts{padding-left:1.25rem;margin:.4rem 0}.prompts li+li{margin-top:.25rem}footer{margin-top:1rem;font-size:.8rem;color:var(--muted)}@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:.85rem}header{margin:1.3rem 0}.metrics{margin:.3rem 0 .65rem}}
+*{box-sizing:border-box}body{margin:0}a{color:var(--aqua);text-underline-offset:.22em}button,select,input{font:inherit}button,select,.file{color:var(--text);border:1px solid var(--line);background:#1b2b41;border-radius:.5rem;padding:.57rem .75rem;min-height:44px}button,.file,select{cursor:pointer}button:hover,.file:hover{border-color:var(--aqua)}:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}main{max-width:1200px;padding:1.2rem clamp(1rem,4vw,2.6rem) 2.8rem;margin:auto}header{margin:1.65rem 0 1.65rem}.kicker{font-size:.75rem;font-weight:740;letter-spacing:.15em;text-transform:uppercase;color:var(--aqua)}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.15rem,6vw,3.8rem);line-height:1.05;letter-spacing:-.045em;margin:.3rem 0 .6rem}h2{font-size:1.24rem}h3{font-size:1rem}.lede,.hint,figcaption,.method p{color:var(--muted)}.lede{max-width:66ch}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;align-items:start}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,2vw,1.25rem)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.75rem 0}.row select{flex:1;min-width:0;max-width:100%;text-overflow:ellipsis}.pill{font-size:.76rem;letter-spacing:.02em;color:var(--aqua)}.hint,figcaption{font-size:.84rem}.status{font-size:.86rem;overflow-wrap:anywhere;color:var(--aqua);margin:.45rem 0;min-height:1.33em}.warn,.status[data-error]{color:var(--amber)}.plot{display:block;width:100%;height:auto;overflow:visible}.draw #spd{touch-action:none;cursor:crosshair}.hidden,[hidden]{display:none!important}figure{margin:.5rem 0}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem;margin:.45rem 0 .85rem;font-variant-numeric:tabular-nums}.metric{padding:.55rem .75rem;border:1px solid var(--line);border-radius:.6rem;color:var(--muted)}.metric output{margin-left:.4rem;color:var(--text);font-size:1.18rem;font-weight:700}.screen{border:.42rem solid #243247;background:#101010;border-radius:.8rem;min-height:6.4rem;box-shadow:inset 0 0 0 1px #0007}.labelrow{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin-bottom:.35rem}#rgb{font: .83rem ui-monospace,monospace;color:var(--muted)}.method{margin-top:1rem}.method details{margin-top:.8rem}.formula{display:block;overflow:auto;margin:.5rem 0;padding:.6rem;background:#0c1522;border-radius:.4rem;color:var(--text);white-space:nowrap}.meter input[type=range]{width:min(100%,19rem);accent-color:var(--aqua)}.meter input[type=number]{width:7rem;min-height:44px;padding:.4rem .55rem;background:#0c1522;color:var(--text);border:1px solid var(--line);border-radius:.5rem}.file{position:relative;display:inline-flex;align-items:center;overflow:hidden}.file input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}.file:focus-within{outline:2px solid var(--aqua);outline-offset:3px}.table{background:#0c1522;border-radius:.6rem;padding:.35rem .6rem;margin-top:.7rem}.table code{white-space:nowrap}.prompts{padding-left:1.25rem;margin:.4rem 0}.prompts li+li{margin-top:.25rem}footer{margin-top:1rem;font-size:.8rem;color:var(--muted)}@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:.85rem}header{margin:1.3rem 0}.metrics{margin:.3rem 0 .65rem}}
 </style></head>
 <body><main>
 <a href="../#fundamental">← Optics Lab</a>
@@ -13,9 +13,14 @@
 <section class="panel" id="input-panel" aria-labelledby="input-title">
 <p class="pill">01 · INPUT</p><h2 id="input-title">Spectral power distribution</h2>
 <div class="row"><label for="preset">Preset</label><select id="preset">
-<option value="mono">Narrow band · adjustable</option><option value="450">Narrow blue band · 450 nm</option><option value="630">Narrow red band · 630 nm</option><option value="bb2700">Blackbody · 2700 K</option><option value="bb6500">Blackbody · 6500 K (not D65)</option><option value="equal">Equal-energy spectrum</option><option value="mix">Red + blue mixture</option><option value="whiteled">Warm white LED · illustrative</option><option value="custom" disabled>Custom spectrum</option>
+<option value="mono">Narrow band · adjustable</option><option value="450">Narrow blue band · 450 nm</option><option value="630">Narrow red band · 630 nm</option><option value="bb">Blackbody · adjustable temperature</option><option value="equal">Equal-energy spectrum</option><option value="mix">Red + blue mixture</option><option value="whiteled">Warm white LED · illustrative</option><option value="custom" disabled>Custom spectrum</option>
 </select></div>
 <div id="tune" class="row meter"><label for="center">Band center <output id="center-value">530 nm</output></label><input type="range" id="center" min="380" max="780" value="530"></div>
+<div id="blackbody-controls" class="table meter" hidden>
+<div class="row"><label for="temperature">Blackbody temperature</label><input id="temperature" type="range" min="1000" max="12000" step="1" value="2700"></div>
+<div class="row"><label for="temperature-k">Temperature (K)</label><input id="temperature-k" type="number" inputmode="numeric" min="1000" max="12000" step="1" value="2700" aria-describedby="temperature-note"><button type="button" id="warm-k">2700 K</button><button type="button" id="cool-k">6500 K</button></div>
+<p class="hint" id="temperature-note">1,000–12,000 K. This is a Planck spectrum. A 6500 K blackbody is not the D65 standard illuminant.</p>
+</div>
 <figure>
 <svg class="plot" id="spd" viewBox="0 0 620 290" role="img" aria-label="Spectrum graph with wavelength in nanometers and relative spectral power" xmlns="http://www.w3.org/2000/svg"></svg>
 <figcaption id="graph-note">Spectral power is shown relative to its peak. The CIE calculation uses 360–830 nm.</figcaption>
@@ -36,7 +41,7 @@
 <p id="gamut" class="hint"></p>
 </section>
 </div>
-<section class="panel method" aria-labelledby="explore"><h2 id="explore">Try this</h2><ol class="prompts"><li>Move the narrow band from blue to red. Why does the marker follow the outer edge?</li><li>Select Red + blue mixture. Why does it move toward the line of purples instead of the green region?</li><li>Compare the 6500 K blackbody with the equal-energy spectrum. Do they have the same chromaticity?</li></ol>
+<section class="panel method" aria-labelledby="explore"><h2 id="explore">Try this</h2><ol class="prompts"><li>Move the narrow band from blue to red. Why does the marker follow the outer edge?</li><li>Select Red + blue mixture. Why does it move toward the line of purples instead of the green region?</li><li>Select Blackbody and move from 2700 K to 6500 K. Which side of the spectrum gains relative power? Compare the 6500 K result with the equal-energy spectrum.</li></ol>
 <details><summary>How the color is calculated</summary><p class="formula">X = Σ P(λ) x̄(λ) Δλ &nbsp; · &nbsp; Y = Σ P(λ) ȳ(λ) Δλ &nbsp; · &nbsp; Z = Σ P(λ) z̄(λ) Δλ</p><p class="formula">x = X / (X + Y + Z) &nbsp; · &nbsp; y = Y / (X + Y + Z)</p><p>Uses the <a href="https://www.cie.co.at/datatable/cie-1931-colour-matching-functions-2-degree-observer">CIE 1931 2° standard observer</a> at 1 nm from 360–830 nm (tabulated values via <a href="https://github.com/colour-science/colour/blob/v0.4.6/colour/colorimetry/datasets/cmfs.py">Colour 0.4.6</a>). A zero spectrum has no chromaticity. The preview converts XYZ to <a href="https://www.w3.org/Graphics/Color/srgb">sRGB</a> without white-point adaptation, clips negative channels when needed, scales the brightest channel to 1, and applies the sRGB transfer curve. It shows approximate hue and saturation, not absolute brightness or adaptation. Multiply all spectral powers by a constant and x, y will not change.</p></details>
 </section>
 <footer>Optics Lab · Files are processed on this device in your browser; they are not uploaded.</footer>
@@ -540,7 +545,7 @@ const gauss=(l,c,s)=>Math.exp(-0.5*((l-c)/s)**2);
 const normalize=p=>{const m=Math.max(...p);return m>0?p.map(v=>v/m):p};
 const presets={
   equal:()=>make(()=>1),
-  bb2700:()=>blackbody(2700),bb6500:()=>blackbody(6500),
+  bb:()=>blackbody(temperatureK),
   mono:()=>make(l=>gauss(l,Number($('center').value),2)),
   '450':()=>make(l=>gauss(l,450,2)), '630':()=>make(l=>gauss(l,630,2)),
   mix:()=>make(l=>0.66*gauss(l,445,9)+gauss(l,635,13)),
@@ -734,7 +739,9 @@ function drawMode(on){
  $('input-panel').classList.toggle('draw',on);
  if(!on)cross.setAttribute('visibility','hidden');
 }
-function custom(){ $('preset').value='custom';$('tune').hidden=true;}
+let temperatureK=2700;
+function showPresetControls(key){$('tune').hidden=key!=='mono';$('blackbody-controls').hidden=key!=='bb'}
+function custom(){ $('preset').value='custom';showPresetControls('custom');}
 function render(){
  $('undo').disabled=!history.length;
  const d=spectrum.map((p,i)=>(i?'L':'M')+sx(i+min).toFixed(2)+','+sy(p).toFixed(2)).join(' ');
@@ -754,14 +761,35 @@ function renderSoon(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})}
 function usePreset(){
  const key=$('preset').value;if(!presets[key])return;
  ++revision;history=[];drawMode(false);
- $('tune').hidden=key!=='mono';
+ showPresetControls(key);
  const wave=$('center').value;$('center-value').textContent=wave+' nm';
  $('graph-note').textContent='Spectral power is shown relative to its peak. The CIE calculation uses 360–830 nm.';
  spectrum=normalize(presets[key]());
- setStatus(key==='mono'?'Narrow band · '+wave+' nm · Gaussian, σ = 2 nm':$('preset').selectedOptions[0].textContent);
+ setStatus(key==='mono'?'Narrow band · '+wave+' nm · Gaussian, σ = 2 nm':key==='bb'?'Blackbody · '+temperatureK.toLocaleString('en-US')+' K':$('preset').selectedOptions[0].textContent);
  render();
 }
 $('preset').addEventListener('change',usePreset);$('center').addEventListener('input',usePreset);
+function setTemperature(value,{syncNumber=true}={}){
+ temperatureK=clamp(Math.round(value),1000,12000);
+ $('temperature').value=temperatureK;
+ $('temperature').setAttribute('aria-valuetext',temperatureK+' kelvin');
+ if(syncNumber)$('temperature-k').value=temperatureK;
+ if($('preset').value==='bb')usePreset();
+}
+$('temperature').addEventListener('input',e=>setTemperature(Number(e.target.value)));
+$('temperature-k').addEventListener('input',e=>{
+ const {valueAsNumber:v,validity}=e.target;
+ if(Number.isFinite(v)&&validity.valid)setTemperature(v,{syncNumber:false});
+});
+$('temperature-k').addEventListener('change',e=>{
+ const v=e.target.valueAsNumber;
+ setTemperature(Number.isFinite(v)?v:temperatureK);
+});
+$('temperature-k').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){e.preventDefault();e.target.blur()}
+});
+$('warm-k').addEventListener('click',()=>setTemperature(2700));
+$('cool-k').addEventListener('click',()=>setTemperature(6500));
 $('draw').addEventListener('click',()=>drawMode(!drawing));
 const save=()=>{history.push({p:spectrum.slice(),preset:$('preset').value, note:$('graph-note').textContent, label:$('status').textContent});if(history.length>30)history.shift()};
 $('clear').addEventListener('click',()=>{
@@ -770,7 +798,7 @@ $('clear').addEventListener('click',()=>{
 });
 $('undo').addEventListener('click',()=>{
  if(!history.length)return;++revision;const h=history.pop();spectrum=h.p;
- $('preset').value=h.preset;$('tune').hidden=h.preset!=='mono';$('graph-note').textContent=h.note;
+ $('preset').value=h.preset;showPresetControls(h.preset);$('graph-note').textContent=h.note;
  setStatus(h.label);render();
 });
 function point(e){const p=spec.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(spec.getScreenCTM().inverse())}
