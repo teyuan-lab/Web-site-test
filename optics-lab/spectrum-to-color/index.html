@@ -12,8 +12,46 @@
 <div class="layout">
 <section class="panel" id="input-panel" aria-labelledby="input-title">
 <p class="pill">01 · INPUT</p><h2 id="input-title">Spectral power distribution</h2>
-<div class="row"><label for="preset">Preset</label><select id="preset">
-<option value="mono">Narrow band · adjustable</option><option value="450">Narrow blue band · 450 nm</option><option value="630">Narrow red band · 630 nm</option><option value="bb">Blackbody · adjustable temperature</option><option value="equal">Equal-energy spectrum</option><option value="mix">Red + blue mixture</option><option value="whiteled">Warm white LED · illustrative</option><option value="custom" disabled>Custom spectrum</option>
+<div class="row"><label for="tone">White-light tone</label><select id="tone" aria-describedby="tone-note"><option value="all">All sources</option><option value="warm">Warm white · below 3500 K</option><option value="neutral">Neutral white · 3500–4999 K</option><option value="cool">Cool white / daylight · 5000 K and above</option></select></div>
+<p class="hint" id="tone-note">This lab groups near-white presets by nominal color temperature. Lamp names and retail cutoffs can vary. Adjustable blackbody and strongly colored lamps are under All sources.</p>
+<div class="row"><label for="preset">Light source / preset</label><select id="preset">
+<optgroup label="Teaching examples">
+<option value="mono">Narrow band · adjustable</option>
+<option value="450">Narrow blue band · 450 nm</option>
+<option value="630">Narrow red band · 630 nm</option>
+<option value="equal">Equal-energy spectrum</option>
+<option value="mix">Red + blue mixture</option>
+</optgroup>
+<optgroup label="Thermal sources">
+<option value="bb">Blackbody · adjustable temperature</option>
+<option value="incA" data-tone="warm">Incandescent bulb · CIE A</option>
+<option value="halogen" data-tone="warm">Halogen lamp · 3000 K model</option>
+<option value="candle">Candle flame · 1800 K model</option>
+</optgroup>
+<optgroup label="Daylight">
+<option value="day65" data-tone="cool">Average daylight · CIE D65</option>
+<option value="day50" data-tone="cool">Daylight for color viewing · CIE D50</option>
+</optgroup>
+<optgroup label="Fluorescent tubes">
+<option value="fl2" data-tone="neutral">Cool-white fluorescent tube · CIE FL2</option>
+<option value="fl7" data-tone="cool">Daylight fluorescent tube · CIE FL7</option>
+<option value="fl11" data-tone="neutral">Triphosphor fluorescent tube · CIE FL11</option>
+</optgroup>
+<optgroup label="White LEDs">
+<option value="led1" data-tone="warm">Warm-white LED · CIE LED-B1</option>
+<option value="led3" data-tone="neutral">Neutral-white LED · CIE LED-B3</option>
+<option value="led5" data-tone="cool">Daylight-white LED · CIE LED-B5</option>
+<option value="ledrgb" data-tone="warm">RGB-mix white LED · CIE LED-RGB1</option>
+</optgroup>
+<optgroup label="Discharge lamps and signs">
+<option value="hps">High-pressure sodium lamp · CIE HP1</option>
+<option value="hps2">High-pressure sodium, color-enhanced · CIE HP2</option>
+<option value="lps">Low-pressure sodium lamp · line model</option>
+<option value="mh">Metal-halide lamp · CIE HP3</option>
+<option value="mercury">Clear mercury-vapor lamp · line model</option>
+<option value="neon">Red-orange neon sign · line model</option>
+</optgroup>
+<option value="custom" disabled>Custom spectrum</option>
 </select></div>
 <div id="tune" class="row meter"><label for="center">Band center <output id="center-value">530 nm</output></label><input type="range" id="center" min="380" max="780" value="530"></div>
 <div id="blackbody-controls" class="table meter" hidden>
@@ -41,7 +79,8 @@
 <p id="gamut" class="hint"></p>
 </section>
 </div>
-<section class="panel method" aria-labelledby="explore"><h2 id="explore">Try this</h2><ol class="prompts"><li>Move the narrow band from blue to red. Why does the marker follow the outer edge?</li><li>Select Red + blue mixture. Why does it move toward the line of purples instead of the green region?</li><li>Select Blackbody and move from 2700 K to 6500 K. Which side of the spectrum gains relative power? Compare the 6500 K result with the equal-energy spectrum.</li></ol>
+<section class="panel method" aria-labelledby="explore"><h2 id="explore">Try this</h2><ol class="prompts"><li>Move the narrow band from blue to red. Why does the marker follow the outer edge?</li><li>Select Red + blue mixture. Why does it move toward the line of purples instead of the green region?</li><li>Select Blackbody and move from 2700 K to 6500 K. Which side of the spectrum gains relative power? Compare the 6500 K result with the equal-energy spectrum.</li><li>Compare high-pressure and low-pressure sodium. What happens to the width of the emission near 589 nm?</li><li>Compare a daylight fluorescent tube, a daylight LED, and CIE D65. Can similar-looking white lights have very different spectra?</li></ol>
+<details><summary>Light source data and model limits</summary><p>Tabulated sources use the CIE illuminants for <a href="https://www.cie.co.at/publications/colorimetry-part-2-cie-standard-illuminants-0">tungsten and daylight</a>, <a href="https://www.cie.co.at/datatable/relative-spectral-power-distributions-illuminants-representing-typical-fluorescent-lamps">fluorescent tubes</a>, <a href="https://cie.co.at/datatable/relative-spectral-power-distributions-high-pressure-discharge-lamp-illuminants">high-pressure discharge lamps</a>, and <a href="https://www.cie.co.at/datatable/relative-spectral-power-distributions-illuminants-representing-typical-led-lamps">white LEDs</a>, via <a href="https://github.com/colour-science/colour/blob/v0.4.6/colour/colorimetry/datasets/illuminants/sds.py">Colour 0.4.6</a>. The app linearly interpolates table samples onto its 1 nm grid and uses zero outside the tabulated range. These are representative spectra, not measurements of a specific bulb. Graphs are normalized independently; their heights do not compare absolute light output.</p><p>The line models use selected <a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable2.htm">sodium</a>, <a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/mercurytable2.htm">mercury</a>, and <a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/neontable2.htm">neon</a> line wavelengths and illustrative amplitudes and widths. The halogen and candle examples are simplified Planck curves.</p></details>
 <details><summary>How the color is calculated</summary><p class="formula">X = Σ P(λ) x̄(λ) Δλ &nbsp; · &nbsp; Y = Σ P(λ) ȳ(λ) Δλ &nbsp; · &nbsp; Z = Σ P(λ) z̄(λ) Δλ</p><p class="formula">x = X / (X + Y + Z) &nbsp; · &nbsp; y = Y / (X + Y + Z)</p><p>Uses the <a href="https://www.cie.co.at/datatable/cie-1931-colour-matching-functions-2-degree-observer">CIE 1931 2° standard observer</a> at 1 nm from 360–830 nm (tabulated values via <a href="https://github.com/colour-science/colour/blob/v0.4.6/colour/colorimetry/datasets/cmfs.py">Colour 0.4.6</a>). A zero spectrum has no chromaticity. The preview converts XYZ to <a href="https://www.w3.org/Graphics/Color/srgb">sRGB</a> without white-point adaptation, clips negative channels when needed, scales the brightest channel to 1, and applies the sRGB transfer curve. It shows approximate hue and saturation, not absolute brightness or adaptation. Multiply all spectral powers by a constant and x, y will not change.</p></details>
 </section>
 <footer>Optics Lab · Files are processed on this device in your browser; they are not uploaded.</footer>
@@ -543,13 +582,31 @@ const make=fn=>Array.from({length:N},(_,i)=>fn(i+min));
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const gauss=(l,c,s)=>Math.exp(-0.5*((l-c)/s)**2);
 const normalize=p=>{const m=Math.max(...p);return m>0?p.map(v=>v/m):p};
+// Tabulated relative spectral power distributions from CIE via Colour 0.4.6 (license above).
+const LAMP_DATA = {"A":[300,5,[0.930483,1.12821,1.35769,1.62219,1.92508,2.2698,2.65981,3.09861,3.58968,4.13648,4.74238,5.4107,6.14462,6.9472,7.82135,8.7698,9.7951,10.8996,12.0853,13.3543,14.708,16.148,17.6753,19.2907,20.995,22.7883,24.6709,26.6425,28.7027,30.8508,33.0859,35.4068,37.8121,40.3002,42.8693,45.5174,48.2423,51.0418,53.9132,56.8539,59.8611,62.932,66.0635,69.2525,72.4959,75.7903,79.1326,82.5193,85.947,89.4124,92.912,96.4423,100,103.582,107.184,110.803,114.436,118.08,121.731,125.386,129.043,132.697,136.346,139.988,143.618,147.235,150.836,154.418,157.979,161.516,165.028,168.51,171.963,175.383,178.769,182.118,185.429,188.701,191.931,195.118,198.261,201.359,204.409,207.411,210.365,213.268,216.12,218.92,221.667,224.361,227,229.585,232.115,234.589,237.008,239.37,241.675]],"D65":[300,5,[0.0341,1.6643,3.2945,11.7652,20.236,28.6447,37.0535,38.5011,39.9488,42.4302,44.9117,45.775,46.6383,49.3637,52.0891,51.0323,49.9755,52.3118,54.6482,68.7015,82.7549,87.1204,91.486,92.4589,93.4318,90.057,86.6823,95.7736,104.865,110.936,117.008,117.41,117.812,116.336,114.861,115.392,115.923,112.367,108.811,109.082,109.354,108.578,107.802,106.296,104.79,106.239,107.689,106.047,104.405,104.225,104.046,102.023,100,98.1671,96.3342,96.0611,95.788,92.2368,88.6856,89.3459,90.0062,89.8026,89.5991,88.6489,87.6987,85.4936,83.2886,83.4939,83.6992,81.863,80.0268,80.1207,80.2146,81.2462,82.2778,80.281,78.2842,74.0027,69.7213,70.6652,71.6091,72.979,74.349,67.9765,61.604,65.7448,69.8856,72.4863,75.087,69.3398,63.5927,55.0054,46.4182,56.6118,66.8054,65.0941,63.3828]],"D50":[300,5,[0.019,1.035,2.051,4.914,7.778,11.263,14.748,16.348,17.948,19.479,21.01,22.476,23.942,25.451,26.961,25.724,24.488,27.179,29.871,39.589,49.308,52.91,56.513,58.273,60.034,58.926,57.818,66.321,74.825,81.036,87.247,88.93,90.612,90.99,91.368,93.238,95.109,93.536,91.963,93.843,95.724,96.169,96.613,96.871,97.129,99.614,102.099,101.427,100.755,101.536,102.317,101.159,100,98.868,97.735,98.327,98.918,96.208,93.499,95.593,97.688,98.478,99.269,99.155,99.042,97.382,95.722,97.29,98.857,97.262,95.667,96.929,98.19,100.597,103.003,101.068,99.133,93.257,87.381,89.492,91.604,92.246,92.889,84.872,76.854,81.683,86.511,89.546,92.58,85.405,78.23,67.961,57.692,70.307,82.923,80.599,78.274]],"FL2":[380,5,[1.18,1.48,1.84,2.15,3.44,15.69,3.85,3.74,4.19,4.62,5.06,34.98,11.81,6.27,6.63,6.93,7.19,7.4,7.54,7.62,7.65,7.62,7.62,7.45,7.28,7.15,7.05,7.04,7.16,7.47,8.04,8.88,10.01,24.88,16.64,14.59,16.16,17.56,18.62,21.47,22.79,19.29,18.66,17.73,16.54,15.21,13.8,12.36,10.95,9.65,8.4,7.32,6.31,5.43,4.68,4.02,3.45,2.96,2.55,2.19,1.89,1.64,1.53,1.27,1.1,0.99,0.88,0.76,0.68,0.61,0.56,0.54,0.51,0.47,0.47,0.43,0.46,0.47,0.4,0.33,0.27]],"FL7":[380,5,[2.56,3.18,3.84,4.53,6.15,19.37,7.37,7.05,7.71,8.41,9.15,44.14,17.52,11.35,12,12.58,13.08,13.45,13.71,13.88,13.95,13.93,13.82,13.64,13.43,13.25,13.08,12.93,12.78,12.6,12.44,12.33,12.26,29.52,17.05,12.44,12.58,12.72,12.83,15.46,16.75,12.83,12.67,12.45,12.19,11.89,11.6,11.35,11.12,10.95,10.76,10.42,10.11,10.04,10.02,10.11,9.87,8.65,7.27,6.44,5.83,5.41,5.04,4.57,4.12,3.77,3.46,3.08,2.73,2.47,2.25,2.06,1.9,1.75,1.62,1.54,1.45,1.32,1.17,0.99,0.81]],"FL11":[380,5,[0.91,0.63,0.46,0.37,1.29,12.68,1.59,1.79,2.46,3.33,4.49,33.94,12.13,6.95,7.19,7.12,6.72,6.13,5.46,4.79,5.66,14.29,14.96,8.97,4.72,2.33,1.47,1.1,0.89,0.83,1.18,4.9,39.59,72.84,32.61,7.52,2.83,1.96,1.67,4.43,11.28,14.76,12.73,9.74,7.33,9.72,55.27,42.58,13.18,13.16,12.26,5.11,2.07,2.34,3.58,3.01,2.48,2.14,1.54,1.33,1.46,1.94,2,1.2,1.35,4.1,5.58,2.51,0.57,0.27,0.23,0.21,0.24,0.24,0.2,0.24,0.32,0.26,0.16,0.12,0.09]],"LED-B1":[380,5,[0,0.01,0.01,0.02,0.04,0.07,0.15,0.28,0.53,0.92,1.54,2.52,4.16,6.39,7.89,7.57,6.25,5.16,4.37,3.84,3.7,3.88,4.26,4.79,5.41,6.05,6.7,7.34,7.98,8.64,9.31,10.02,10.76,11.53,12.38,13.28,14.23,15.2,16.2,17.19,18.14,19.02,19.78,20.38,20.8,21,20.97,20.71,20.23,19.56,18.76,17.82,16.78,15.66,14.49,13.31,12.15,11.02,9.95,8.93,7.98,7.1,6.3,5.57,4.89,4.26,3.72,3.25,2.83,2.47,2.15,1.87,1.63,1.42,1.25,1.1,0.97,0.86,0.76,0.68,0.61]],"LED-B3":[380,5,[0,0,0.01,0.02,0.05,0.11,0.25,0.56,1.2,2.37,4.24,7.17,12.11,17.7,18.87,14.58,9.9,7.53,6.02,5.11,5.17,5.82,6.77,7.88,8.94,9.82,10.52,11.06,11.51,11.93,12.37,12.83,13.31,13.79,14.26,14.68,15.08,15.42,15.72,15.97,16.18,16.37,16.5,16.55,16.5,16.32,16,15.54,14.96,14.27,13.48,12.62,11.71,10.78,9.85,8.93,8.04,7.2,6.42,5.69,5.02,4.42,3.88,3.39,2.95,2.56,2.22,1.92,1.65,1.43,1.23,1.06,0.91,0.78,0.68,0.58,0.5,0.43,0.37,0.32,0.28]],"LED-B5":[380,5,[0,0.01,0.01,0.03,0.07,0.16,0.35,0.78,1.67,3.3,5.94,9.92,16.15,25.15,32.34,31.18,23.46,16.39,12.08,9.08,7.21,6.48,6.49,7.05,8.1,9.45,10.88,12.22,13.38,14.29,14.98,15.48,15.81,16.01,16.1,16.13,16.1,15.98,15.77,15.5,15.15,14.76,14.31,13.79,13.22,12.59,11.91,11.2,10.47,9.73,9,8.27,7.57,6.9,6.25,5.65,5.08,4.55,4.06,3.61,3.22,2.86,2.54,2.26,2,1.75,1.54,1.36,1.2,1.05,0.93,0.82,0.72,0.64,0.56,0.49,0.44,0.39,0.35,0.31,0.27]],"LED-RGB1":[380,5,[0,0,0,0.01,0.02,0.05,0.11,0.24,0.5,0.94,1.6,2.43,3.38,4.59,5.84,5.56,4,3.14,2.8,2.68,3.03,3.98,5.53,7.84,10.96,14.61,18.01,20.24,20.57,19.22,16.93,14.58,12.61,11.09,9.93,9.11,8.6,8.31,8.21,8.24,8.42,8.74,9.25,10,11.1,12.74,15.35,19.43,26.01,36.47,51.1,62.69,52.07,28.62,15.5,9.58,6.54,4.95,4.01,3.37,2.89,2.51,2.18,1.92,1.67,1.44,1.25,1.09,0.93,0.82,0.71,0.61,0.53,0.45,0.4,0.35,0.3,0.27,0.24,0.21,0.17]],"HP1":[380,5,[1.9,2.2,2.5,2.7,3.1,4.3,3.8,4.2,4.8,5.19,5.89,7.39,7.89,5.69,12.89,6.69,4.3,20.78,12.99,6.69,1.4,1.5,3.2,18.18,56.24,2.9,2.1,13.39,2.1,2,2.2,2.3,2.6,5.1,11.39,15.48,20.78,55.64,254.03,56.14,111.78,297.98,142.55,334.84,189.4,117.78,79.92,108.09,46.85,38.16,32.47,28.37,25.37,22.98,20.38,19.78,17.78,16.78,19.18,17.98,13.69,9.99,8.19,7.59,6.99,6.79,6.49,6.39,6.09,5.99,5.79,5.79,5.79,5.79,6.39,5.99,5.59,31.97,27.87,5.89,6.69]],"HP2":[380,5,[2.64,2.77,3.42,3.68,4.33,5.5,5.94,7.2,9.02,10.27,12.48,16.82,16.04,15.26,22.58,20.07,15.13,25.27,28.04,15.99,10.4,11.1,13.44,22.62,49.71,17.21,17.12,27.26,20.02,21.54,23.36,25.66,29.69,43.12,98.3,125.6,134.57,149.7,166.12,98.77,30.47,1.17,0.39,1.65,21.41,76.11,126.16,161.96,160.06,158.19,153.69,147.4,140.6,134.92,127.59,124.65,118.02,113.94,118.1,115.16,102.85,90.54,83.34,79.44,76.97,74.85,73.12,71.51,70.13,69.04,67.48,66.7,66.31,65.14,65.7,64.79,64.1,83.04,86.25,63.93,64.92]],"HP3":[380,5,[3.15,7.49,10.87,12.57,12.97,21.29,26.29,30.18,43.06,29.58,23.18,35.28,26.29,24.29,22.91,26.2,29.31,25.3,28.14,24.05,21.82,20.51,23.05,26.98,30.96,30.72,27.13,29.55,34.22,29.98,41.21,173.14,141.37,64.98,33.83,34.26,33.32,52.8,74.29,47.97,49.2,96.07,85.41,175.18,153.73,120.22,98.9,90.22,70.07,66.84,57.61,53.03,49.85,48.16,42.76,50.64,48.42,41.27,43.44,40.48,35.16,34.94,24.68,24.7,21.49,19.49,18.48,17.55,17.36,17.09,16.32,16.07,16.58,15.78,17.66,20.46,16.59,17.81,16.07,14.83,14.61]]};
+const tabulatedKeys = {"incA":"A","day65":"D65","day50":"D50","fl2":"FL2","fl7":"FL7","fl11":"FL11","led1":"LED-B1","led3":"LED-B3","led5":"LED-B5","ledrgb":"LED-RGB1","hps":"HP1","hps2":"HP2","mh":"HP3"};
+const sourceNotes = {"incA":"Standard tungsten-filament reference; a continuous spectrum.","day65":"Standard average daylight (~6504 K CCT), not a 6500 K blackbody.","day50":"Standard daylight for color viewing (~5003 K CCT).","fl2":"Typical halophosphate tube sold as “Cool White”; around 4200 K, grouped here under Neutral white. Mercury peaks sit on a broad phosphor background.","fl7":"Typical broad-band daylight-simulating fluorescent lamp.","fl11":"Typical narrow-band triphosphor tube; peaks from the mercury discharge and phosphors.","led1":"Typical warm-white blue-pump phosphor LED: blue peak plus a broad visible band.","led3":"Typical neutral-white blue-pump phosphor LED.","led5":"Typical daylight-white blue-pump phosphor LED.","ledrgb":"Typical white LED made by mixing red, green, and blue channels.","hps":"Typical standard high-pressure sodium: much broader than the low-pressure sodium doublet.","hps2":"Typical color-enhanced high-pressure sodium; the spectrum differs from HP1.","mh":"One representative high-pressure metal-halide spectrum (HP3), not a generic lamp specification.","halogen":"Illustrative 3000 K Planck curve. Real tungsten-halogen output depends on the bulb, envelope, and operating voltage.","candle":"Illustrative 1800 K continuum for glowing soot. It does not model molecular bands or different regions of the flame.","lps":"Illustrative sodium D doublet at 589.0 and 589.6 nm. The 1 nm grid and plot do not resolve the two lines.","mercury":"Illustrative strong visible mercury lines, not a measured lamp spectrum. Line widths and strengths are schematic.","neon":"Illustrative visible lines from a clear neon discharge; colored signs can use other gases or phosphors."};
+function tabulatedLamp(key){
+ const [start,step,values]=LAMP_DATA[key];
+ const end=start+step*(values.length-1);
+ return make(w=>{
+   if(w<start||w>end)return 0;
+   const j=(w-start)/step,i=Math.floor(j),f=j-i;
+   return values[i]*(1-f)+(values[i+1]??values[i])*f;
+ });
+}
+const lines=(peaks,sigma)=>make(l=>peaks.reduce((p,[wave,height])=>p+height*gauss(l,wave,sigma),0));
 const presets={
   equal:()=>make(()=>1),
   bb:()=>blackbody(temperatureK),
   mono:()=>make(l=>gauss(l,Number($('center').value),2)),
   '450':()=>make(l=>gauss(l,450,2)), '630':()=>make(l=>gauss(l,630,2)),
   mix:()=>make(l=>0.66*gauss(l,445,9)+gauss(l,635,13)),
-  whiteled:()=>make(l=>0.74*gauss(l,450,10)+gauss(l,595,56))
+  halogen:()=>blackbody(3000), candle:()=>blackbody(1800),
+  lps:()=>lines([[588.995,1],[589.592,.5]],.8),
+  mercury:()=>lines([[404.656,.37],[435.833,.75],[546.074,1],[576.960,.36],[579.066,.31]],1.2),
+  neon:()=>lines([[585.249,.84],[588.190,.27],[594.483,.41],[603.000,.53],[607.434,.40],[614.306,.57],[621.728,.61],[626.650,.30],[633.443,.52],[640.225,1],[650.653,.66],[659.895,.5],[692.947,.36],[703.241,.59]],1.05),
+  ...Object.fromEntries(Object.entries(tabulatedKeys).map(([preset,key])=>[preset,()=>tabulatedLamp(key)]))
 };
 function blackbody(T){return make(l=>(550/l)**5/Math.expm1(1.438776877e7/(l*T)))}
 function color(p){
@@ -763,12 +820,24 @@ function usePreset(){
  ++revision;history=[];drawMode(false);
  showPresetControls(key);
  const wave=$('center').value;$('center-value').textContent=wave+' nm';
- $('graph-note').textContent='Spectral power is shown relative to its peak. The CIE calculation uses 360–830 nm.';
+ $('graph-note').textContent=(sourceNotes[key]?sourceNotes[key]+' ':'')+'Spectral power is shown relative to its peak.';
  spectrum=normalize(presets[key]());
  setStatus(key==='mono'?'Narrow band · '+wave+' nm · Gaussian, σ = 2 nm':key==='bb'?'Blackbody · '+temperatureK.toLocaleString('en-US')+' K':$('preset').selectedOptions[0].textContent);
  render();
 }
 $('preset').addEventListener('change',usePreset);$('center').addEventListener('input',usePreset);
+const allOptions=Array.from($('preset').children,el=>el.cloneNode(true));
+$('tone').addEventListener('change',()=>{
+ const select=$('preset'),previous=select.value,tone=$('tone').value;
+ const options=allOptions.map(el=>el.cloneNode(true));
+ if(tone!=='all')for(const group of options){
+   if(group.tagName==='OPTGROUP')for(const option of Array.from(group.children))if(option.dataset.tone!==tone)option.remove();
+ }
+ select.replaceChildren(...options.filter(el=>el.tagName!=='OPTGROUP'||el.children.length));
+ const keep=previous!=='custom'&&Array.from(select.options).some(el=>el.value===previous);
+ if(keep)select.value=previous;
+ else{select.selectedIndex=Array.from(select.options).findIndex(el=>!el.disabled);usePreset()}
+});
 function setTemperature(value,{syncNumber=true}={}){
  temperatureK=clamp(Math.round(value),1000,12000);
  $('temperature').value=temperatureK;
