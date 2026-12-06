@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thin-Film Color Lab · Optics Lab</title>
 <style>
-:root{color-scheme:dark;--bg:#0a111c;--panel:#111c2b;--line:#2b3d53;--text:#f2f7ff;--muted:#bdc9db;--gold:#ffda95;--cyan:#73eadf;font:16px/1.52 system-ui,sans-serif;background:var(--bg);color:var(--text)}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:1.2rem clamp(.9rem,4vw,2.4rem) 3rem}a{color:var(--gold);text-underline-offset:.2em}header{margin:1.5rem 0}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2rem,5.5vw,3.8rem);letter-spacing:-.05em;line-height:1.06;margin:.3rem 0 .65rem}h2{font-size:1.3rem}h3{font-size:1rem}header p,.hint,figcaption,footer{color:var(--muted)}header p{max-width:65ch}.kicker{font-weight:750;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,2vw,1.2rem)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.65rem 0}.row strong{margin-right:.25rem}.row input[type=range]{flex:1 1 135px;min-width:100px}.field{display:grid;gap:.16rem;flex:1 1 125px;min-width:0}.field span{color:var(--muted);font-size:.85rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.two label{min-width:0}input,select,button{font:inherit;color:var(--text);background:#1a2b42;border:1px solid var(--line);border-radius:.52rem;min-height:44px;padding:.45rem .55rem;max-width:100%}input[type=number]{width:100%}input[type=range]{min-height:32px;padding:0;accent-color:var(--gold)}button,select,input[type=color]{cursor:pointer}button:hover{border-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.bar-panel{margin:.9rem 0 .7rem;padding:.65rem;border:1px solid var(--line);border-radius:.7rem;background:#0d1725}.bar-panel .row{margin:.35rem 0}.bar-panel input[type=checkbox]{min-height:auto;accent-color:var(--gold)}.bar-panel svg{cursor:crosshair}.bar-key{display:flex;flex-wrap:wrap;gap:.35rem .75rem}.bar-key span{white-space:nowrap}.bar-key b{color:var(--gold)}.pin-list{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}.pin-list button{border-left:4px solid var(--pin);font-size:.8rem;min-height:36px}.bar-match-note{color:#ffda95}.bar-controls button{font-size:.85rem} .cie-panel{margin-top:.65rem;padding-top:.55rem;border-top:1px solid var(--line)}.cie-plot{max-width:25rem;margin:auto}.cie-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.2rem 0 .45rem}.cie-current,.cie-target{display:inline-block;width:.72rem;height:.72rem;margin-right:.35rem;vertical-align:baseline}.cie-current{background:#76eadb;border-radius:50%}.cie-target{border:2px solid #ffda95;transform:rotate(45deg);width:.65rem;height:.65rem}button.primary{color:#171108;background:var(--gold);border-color:var(--gold);font-weight:700}.hint,figcaption{font-size:.84rem}.badge{font: .78rem ui-monospace,monospace;color:var(--gold);min-width:5rem;text-align:right}.swatch{height:4.85rem;border:.35rem solid #24354a;border-radius:.7rem;background:#111}.small-swatch{width:2.35rem;height:2.05rem;border:1px solid #8793a5;border-radius:.3rem;display:inline-block;vertical-align:middle}.target{border:1px solid var(--line);border-radius:.65rem;background:#0d1725;padding:.6rem}.target .row{margin:.25rem 0}.target input[type=number]{width:6rem}.target input[type=color]{width:3.1rem;padding:.25rem}.plot{width:100%;height:auto;display:block}.figure{margin:.55rem 0}.status{min-height:1.3em;color:var(--gold);margin:.55rem 0;font-size:.91rem}.matches{max-height:16rem;overflow:auto;list-style:none;padding:0;margin:.4rem 0}.matches li{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem;padding:.38rem 0}.matches li small{display:block;color:var(--muted)}.matches li button{font-size:.85rem}.limit{margin-top:1rem}.limit p+ p{margin-top:.65rem}.eq{display:block;background:#0b1523;border-radius:.45rem;margin:.7rem 0;padding:.65rem;overflow:auto;white-space:nowrap;font-family:ui-monospace,monospace}.meta{font-variant-numeric:tabular-nums}.warn{color:var(--gold)}[hidden]{display:none!important}footer{margin-top:.95rem;font-size:.8rem}@media(max-width:820px){.grid{grid-template-columns:1fr}}@media(max-width:420px){.target input[type=number]{width:5.2rem}}
+:root{color-scheme:dark;--bg:#0a111c;--panel:#111c2b;--line:#2b3d53;--text:#f2f7ff;--muted:#bdc9db;--gold:#ffda95;--cyan:#73eadf;font:16px/1.52 system-ui,sans-serif;background:var(--bg);color:var(--text)}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:1.2rem clamp(.9rem,4vw,2.4rem) 3rem}a{color:var(--gold);text-underline-offset:.2em}header{margin:1.5rem 0}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2rem,5.5vw,3.8rem);letter-spacing:-.05em;line-height:1.06;margin:.3rem 0 .65rem}h2{font-size:1.3rem}h3{font-size:1rem}header p,.hint,figcaption,footer{color:var(--muted)}header p{max-width:65ch}.kicker{font-weight:750;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,2vw,1.2rem)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.65rem 0}.row strong{margin-right:.25rem}.row input[type=range]{flex:1 1 135px;min-width:100px}.field{display:grid;gap:.16rem;flex:1 1 125px;min-width:0}.field span{color:var(--muted);font-size:.85rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.two label{min-width:0}input,select,button{font:inherit;color:var(--text);background:#1a2b42;border:1px solid var(--line);border-radius:.52rem;min-height:44px;padding:.45rem .55rem;max-width:100%}input[type=number]{width:100%}input[type=range]{min-height:32px;padding:0;accent-color:var(--gold)}button,select,input[type=color]{cursor:pointer}button:hover{border-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.bar-panel{margin:.9rem 0 .7rem;padding:.65rem;border:1px solid var(--line);border-radius:.7rem;background:#0d1725}.bar-panel .row{margin:.35rem 0}.bar-panel input[type=checkbox]{min-height:auto;accent-color:var(--gold)}.bar-panel svg{cursor:crosshair}.bar-key{display:flex;flex-wrap:wrap;gap:.35rem .75rem}.bar-key span{white-space:nowrap}.bar-key b{color:var(--gold)}.pin-list{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}.pin-list button{border-left:4px solid var(--pin);font-size:.8rem;min-height:36px}.bar-match-note{color:#ffda95}.bar-controls button{font-size:.85rem} .cie-panel{margin-top:.65rem;padding-top:.55rem;border-top:1px solid var(--line)}.cie-plot{max-width:25rem;margin:auto}.cie-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.2rem 0 .45rem}.cie-current,.cie-target{display:inline-block;width:.72rem;height:.72rem;margin-right:.35rem;vertical-align:baseline}.cie-current{background:#76eadb;border-radius:50%}.cie-target{border:2px solid #ffda95;transform:rotate(45deg);width:.65rem;height:.65rem}.pic-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.pic-box{min-width:0;padding:.55rem;border:1px solid var(--line);border-radius:.6rem}.pic-box canvas{display:block;width:100%;height:auto;background:#0b1421;margin:.35rem 0}.pic-mini{height:.65rem;border-radius:.2rem;background:linear-gradient(90deg,#2b3ea5,#00a7b7,#61d28a,#ffd169,#f56555)}.pic-ranges{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin:.45rem 0}.pic-csv{margin:.4rem 0;display:inline-block}.img-legend span{display:inline-block;margin-right:.8rem}@media(max-width:660px){.pic-ranges{grid-template-columns:repeat(2,1fr)}}@media(max-width:490px){.pic-grid{grid-template-columns:1fr}}button.primary{color:#171108;background:var(--gold);border-color:var(--gold);font-weight:700}.hint,figcaption{font-size:.84rem}.badge{font: .78rem ui-monospace,monospace;color:var(--gold);min-width:5rem;text-align:right}.swatch{height:4.85rem;border:.35rem solid #24354a;border-radius:.7rem;background:#111}.small-swatch{width:2.35rem;height:2.05rem;border:1px solid #8793a5;border-radius:.3rem;display:inline-block;vertical-align:middle}.target{border:1px solid var(--line);border-radius:.65rem;background:#0d1725;padding:.6rem}.target .row{margin:.25rem 0}.target input[type=number]{width:6rem}.target input[type=color]{width:3.1rem;padding:.25rem}.plot{width:100%;height:auto;display:block}.figure{margin:.55rem 0}.status{min-height:1.3em;color:var(--gold);margin:.55rem 0;font-size:.91rem}.matches{max-height:16rem;overflow:auto;list-style:none;padding:0;margin:.4rem 0}.matches li{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem;padding:.38rem 0}.matches li small{display:block;color:var(--muted)}.matches li button{font-size:.85rem}.limit{margin-top:1rem}.limit p+ p{margin-top:.65rem}.eq{display:block;background:#0b1523;border-radius:.45rem;margin:.7rem 0;padding:.65rem;overflow:auto;white-space:nowrap;font-family:ui-monospace,monospace}.meta{font-variant-numeric:tabular-nums}.warn{color:var(--gold)}[hidden]{display:none!important}footer{margin-top:.95rem;font-size:.8rem}@media(max-width:820px){.grid{grid-template-columns:1fr}}@media(max-width:420px){.target input[type=number]{width:5.2rem}}
 </style></head><body><main>
 <a href="../#wave">← Optics Lab</a>
-<header><div class="kicker">Wave optics · Thin-film interference</div><h1>Thin-Film Color Lab</h1><p>Change the film thickness to see its reflected color. Then work backwards: can one color tell you how thick the film is?</p></header>
+<header><div class="kicker">Wave optics · Thin-film interference</div><h1>Thin-Film Color Lab</h1><p>Change the film thickness to see its reflected color. Then work backwards: can one color tell you how thick the film is?</p><p><a href="#picture-lab">Jump to picture → thickness map ↓</a></p></header>
 <div class="grid">
 <section class="panel" aria-labelledby="forward"><p class="kicker">01 · Forward model</p><h2 id="forward">Thickness → reflected color</h2>
 <div class="row"><label class="field"><span>Film preset</span><select id="film"><option value="soap">Free-standing soap film</option><option value="glass">Silica-like film on glass</option><option value="ar">Ideal anti-reflection film on glass</option><option value="high">High-index film on glass</option><option value="custom">Custom indices</option></select></label><label class="field"><span>Light source</span><select id="lamp"><option value="D65">CIE D65 daylight</option><option value="A">CIE A incandescent</option><option value="LED-B3">CIE LED-B3 white LED</option></select></label></div>
@@ -43,6 +43,22 @@
 <p class="status" id="result" role="status"></p><ul class="matches" id="matches" aria-label="Thickness matches"></ul>
 <button id="reveal" type="button" hidden>Reveal mystery thickness</button>
 </section></div>
+<section class="panel limit" id="picture-lab" aria-labelledby="picture-heading">
+<p class="kicker">03 · Image inversion</p><h2 id="picture-heading">Interference picture → thickness map</h2>
+<p class="hint">Start with a simulated soap-film picture whose thickness can be revealed, or load your own image locally. Uploads stay in this browser. The uploaded image uses the film, substrate, and light source selected above.</p>
+<div class="row"><button id="mystery-picture" type="button">Load mystery picture</button><label class="field"><span>Load a local image (JPEG, PNG, WebP)</span><input id="local-picture" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
+<div class="pic-grid">
+<figure class="pic-box"><h3>Input picture and analysis region</h3><canvas id="pic-in" width="240" height="150" aria-label="Input image and selected region"></canvas><figcaption id="pic-input-note">No picture loaded.</figcaption></figure>
+<figure class="pic-box"><h3 id="pic-map-title">Estimated thickness</h3><canvas id="pic-map" width="240" height="150" aria-label="Estimated thickness map"></canvas><div class="pic-mini" aria-hidden="true"></div><figcaption id="pic-scale">Set search bounds and calculate. The color scale represents physical thickness, not reflected color.</figcaption><figcaption class="img-legend"><span>◆ Purple hatch = multiple branches</span><span>■ Dark gray = no fit / masked</span></figcaption></figure>
+</div>
+<details id="crop-pic"><summary>Crop the analysis region (%)</summary><p class="hint">Use the film interior; exclude the rim, bubbles, highlights, and background. This setting also defines the rows used for the optional drainage model.</p>
+<div class="pic-ranges"><label class="field"><span>Left %</span><input id="p-left" type="number" min="0" max="100" value="0"></label><label class="field"><span>Right %</span><input id="p-right" type="number" min="0" max="100" value="100"></label><label class="field"><span>Top %</span><input id="p-top" type="number" min="0" max="100" value="0"></label><label class="field"><span>Bottom %</span><input id="p-bottom" type="number" min="0" max="100" value="100"></label></div></details>
+<div class="row"><label class="field"><span>Branch selection</span><select id="p-mode"><option value="unique">Require a single matching band</option><option value="drain">Assume thickness increases downward</option></select></label><label class="field"><span>Thickness search ceiling</span><select id="p-range"><option value="1000" selected>0–1000 nm</option><option value="1500">0–1500 nm</option><option value="2500">0–2500 nm</option></select></label><label class="field"><span>Color tolerance Δu′v′</span><select id="p-tol"><option value=".004" selected>0.004 · strict</option><option value=".01">0.010 · loose</option><option value=".02">0.020 · exploratory</option></select></label></div>
+<div class="row"><button id="calculate-map" class="primary" type="button" disabled>Calculate thickness map</button><button id="reveal-picture" type="button" hidden>Reveal simulated thickness</button></div>
+<p class="status" id="picture-result" role="status"></p>
+<a id="download-map" class="pic-csv" download="thin-film-thickness-map.csv" hidden>Download map and fit flags (CSV)</a>
+<p class="hint">Color fitting uses a 1 nm grid for the simulated picture and a 5 nm grid for photos. Grid spacing is not measurement accuracy. Vertical drainage is a prior, not a measurement; it favors an upward-to-downward increasing thickness profile and marks ambiguous solutions. Real absolute thickness needs a known illumination spectrum, camera color calibration, known indices and view angle, and independent evidence to select interference order.</p>
+</section>
 <section class="panel limit"><h2>How to use interference color as a thickness clue</h2>
 <p>For a known stack, predict the spectrum at each trial thickness. Convert E(λ)R(λ) to CIE 1931 XYZ, then compare the predicted and target chromaticities in CIE 1976 u′v′. Any thickness band within the selected tolerance is a candidate, not a unique measurement.</p>
 <p>Try the mystery sample, then narrow the search using a known thickness range. If several candidates remain, a calibrated reflection spectrum, a second illumination, or an independent thickness estimate can help distinguish them.</p>
@@ -840,6 +856,172 @@ $('capture').addEventListener('click',()=>capture(false));
 $('mystery').addEventListener('click',()=>capture(true));
 $('find').addEventListener('click',run);
 $('reveal').addEventListener('click',()=>{$('reveal').textContent='Mystery thickness: '+sample.d+' nm'});
+
+const ph=$('pic-in'),mh=$('pic-map'),W=240,H=150,dx=5;
+let picture=null,simulatedTruth=null,mapURL=null,showTruth=false,loadSeq=0;
+const pIds=['p-left','p-right','p-top','p-bottom'];
+const crop=()=>pIds.map(id=>Number($(id).value)/100);
+const resetCrop=()=>pIds.forEach((id,i)=>{$(id).value=i%2?100:0});
+// Known neutral veiling reflection in the synthetic camera only. This keeps the
+// training picture encodable in sRGB without silently clipping the chromaticities.
+function syntheticSignal(s){
+ const xw=.3127,yw=.3290,base=.02, Y=(s?.brightness??0)+base;
+ const X=base*xw/yw+(s?s.x*s.brightness/s.y:0);
+ const Z=base*(1-xw-yw)/yw+(s?(1-s.x-s.y)*s.brightness/s.y:0);
+ const total=X+Y+Z;return {x:X/total,y:Y/total,brightness:Y};
+}
+function filmPic(dmodel){
+ const B=ph.getContext('2d').createImageData(W,H),truth=new Float32Array(W*H), snaps=[];
+ const curve=Array.from({length:901},(_,d)=>syntheticSignal(signal(dmodel,d))),peak=Math.max(...curve.map(v=>v?.brightness??0));
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const a=x/(W-1),b=y/(H-1),i=y*W+x;
+  const d=Math.round(70+650*b+20*Math.sin(2*Math.PI*a)*Math.sin(Math.PI*b));
+  truth[i]=d;const s=curve[d];const hex=hexOf(s.x,s.y,.42*s.brightness/(peak*s.y));
+  B.data.set([1,3,5].map(k=>parseInt(hex.slice(k,k+2),16)).concat(255),4*i);
+ }
+ return {B,truth};
+}
+function viewPicture(){
+ if(!picture)return;
+ const ctx=ph.getContext('2d');ctx.putImageData(picture.B,0,0);
+ const [l,r,t,b]=crop();
+ if(l>=0&&r<=1&&t>=0&&b<=1&&r>l&&b>t){
+  ctx.strokeStyle='#ffffff';ctx.setLineDash([5,4]);ctx.lineWidth=1.4;
+  ctx.strokeRect(l*W+.5,t*H+.5,Math.max(1,(r-l)*W-1),Math.max(1,(b-t)*H-1));ctx.setLineDash([]);
+ }
+}
+function rgbSignal(r,g,b){return fromHex('#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join(''))}
+function lookup(m,max,synthetic){
+ const step=synthetic?1:dx;
+ return Array.from({length:Math.floor(max/step)+1},(_,j)=>{const s=signal(m,j*step),c=synthetic?syntheticSignal(s):s;return c?uv(c.x,c.y):null});
+}
+function rowPriors(rows,lut,step){
+ const K=lut.length,R=rows.length,back=new Int16Array(K*R);let prev=new Float64Array(K),last=new Float64Array(K);
+ for(let y=0;y<R;y++){
+  const row=rows[y];
+  for(let j=0;j<K;j++){
+   const v=lut[j];let val=Infinity,idx=j;
+   if(v){
+    for(let k=Math.max(0,j-Math.floor(50/step));k<=j;k++){const score=prev[k]+.000000012*((j-k)*step)**2;if(score<val){val=score;idx=k}}
+    if(row)val+=Math.min(.012,(v[0]-row[0])**2+(v[1]-row[1])**2);
+   }
+   last[j]=val;back[y*K+j]=idx;
+  }
+  [prev,last]=[last,prev];
+ }
+ let j=prev.reduce((best,v,i)=>v<prev[best]?i:best,0);
+ const ans=new Array(R);
+ for(let y=R-1;y>=0;y--){ans[y]=j;j=back[y*K+j]}
+ return ans;
+}
+function fitPicture(B,lut,maxError,roi,allowDrain,synthetic){
+ const [left,right,top,bottom]=roi, vals=new Array(W*H),rows=[];
+ let mask=0,inside=0;
+ for(let y=top;y<bottom;y++){
+  const us=[],vs=[];
+  for(let x=left;x<right;x++){
+   const i=y*W+x,j=4*i,[r,g,b,a]=B.data.subarray(j,j+4),mx=Math.max(r,g,b);
+   inside++;
+   if(a<220||mx<20||(!synthetic&&mx>=254)){mask++;continue}
+   const c=rgbSignal(r,g,b);if(!c){mask++;continue}
+   vals[i]=uv(c.x,c.y);us.push(vals[i][0]);vs.push(vals[i][1]);
+  }
+  const mid=a=>a.sort((a,b)=>a-b)[Math.floor(a.length/2)];
+  rows.push(us.length>=Math.max(3,(right-left)*.1)?[mid(us),mid(vs)]:null);
+ }
+ const step=synthetic?1:dx,prior=allowDrain?rowPriors(rows,lut,step):null,tol2=maxError**2;let unique=0,amb=0,noFit=0,inferred=0;
+ const results=[],shown=[];
+ for(let y=top;y<bottom;y++)for(let x=left;x<right;x++){
+   const i=y*W+x,u=vals[i];if(!u){results.push({i,x,y,flag:'masked'});continue}
+   let bands=0,inBand=false,min=Infinity,choice=-1,score=Infinity,near=-1;
+   const p=prior?.[y-top];
+   for(let j=0;j<lut.length;j++){
+    const v=lut[j],er=v?(v[0]-u[0])**2+(v[1]-u[1])**2:Infinity;
+    if(er<min){min=er;near=j}
+    const ok=er<=tol2;
+    if(ok){
+      if(!inBand)bands++;
+      const s=p===undefined?er:er+.000000012*((j-p)*step)**2;
+      if(s<score){score=s;choice=j}
+    }
+    inBand=ok;
+   }
+   if(!bands){noFit++;results.push({i,x,y,flag:'no_fit',nearest:near*step,error:Math.sqrt(min)});continue}
+   if(bands===1){unique++;const d=near*step;shown.push(d);results.push({i,x,y,d,bands,flag:'single_band',error:Math.sqrt(min)});continue}
+   amb++;
+   if(prior&&choice>=0){inferred++;const d=choice*step,v=lut[choice],error=Math.hypot(v[0]-u[0],v[1]-u[1]);shown.push(d);results.push({i,x,y,d,bands,flag:'prior_selected',error})}
+   else results.push({i,x,y,bands,nearest:near*step,flag:'ambiguous',error:Math.sqrt(min)});
+ }
+ return {inside,mask,unique,amb,noFit,inferred,results,shown};
+}
+function heat(d,max){
+ const v=clamp(d/max,0,1)*4,j=Math.min(3,Math.floor(v)),f=v-j,c=[[43,62,165],[0,167,183],[97,210,138],[255,209,105],[245,101,85]];
+ return c[j].map((x,i)=>Math.round(x*(1-f)+f*c[j+1][i]));
+}
+function resetMap(){
+ if(mapURL){URL.revokeObjectURL(mapURL);mapURL=null}
+ mh.getContext('2d').clearRect(0,0,W,H);$('download-map').hidden=true;
+ $('pic-map-title').textContent='Estimated thickness';$('pic-scale').textContent='Set search bounds and calculate. The color scale is physical thickness.';
+ if(picture)$('picture-result').textContent='Ready to calculate.';
+}
+function calculateImage(){
+ if(!picture)return;
+ const m=picture.synthetic?model(1.33,1,'D65'):params();
+ const c=crop(),[l,r,t,b]=c,max=Number($('p-range').value),tol=Number($('p-tol').value);
+ resetMap();
+ if(!m||c.some(v=>!Number.isFinite(v))||l<0||r>1||t<0||b>1||r-l<.03||b-t<.03){$('picture-result').textContent='Enter valid refractive indices and a crop at least 3% wide and tall.';return}
+ const roi=[Math.round(l*W),Math.round(r*W),Math.round(t*H),Math.round(b*H)];
+ const lut=lookup(m,max,picture.synthetic),o=fitPicture(picture.B,lut,tol,roi,$('p-mode').value==='drain',picture.synthetic);
+ const ctx=mh.getContext('2d'),im=ctx.createImageData(W,H);
+ for(const p of o.results){
+  let rgb=p.d!==undefined?heat(p.d,max):[35,42,51];
+  if((p.flag==='ambiguous'||p.flag==='prior_selected')&&(p.x+p.y)%6<2)rgb=[208,142,243];
+  im.data.set([...rgb,255],4*p.i);
+ }
+ ctx.putImageData(im,0,0);showTruth=false;$('reveal-picture').textContent='Reveal simulated thickness';
+ $('pic-scale').textContent='0 to '+max+' nm. Purple hatch marks ambiguity, even if a thickness is suggested.';
+ const percent=n=>(100*n/o.inside).toFixed(1)+'%';
+ let report=(picture.synthetic?'Simulated image. ':'Exploratory photo fit, not a calibrated thickness measurement. ')+percent(o.unique)+' single-band · '+percent(o.amb)+' ambiguous · '+percent(o.noFit)+' no fit · '+percent(o.mask)+' masked.'+(o.inferred?' A vertical prior selected provisional values for '+percent(o.inferred)+'.':'');
+ if(o.shown.length){const sorted=o.shown.sort((a,b)=>a-b),q=f=>sorted[Math.round(f*(sorted.length-1))];report+=' Accepted values, 5th–95th percentile: '+q(.05)+'–'+q(.95)+' nm.'}
+ if(picture.synthetic&&o.shown.length){const errors=o.results.filter(p=>p.d!==undefined).map(p=>Math.abs(p.d-simulatedTruth[p.i])).sort((a,b)=>a-b);report+=' Demo median error among assigned pixels: '+Math.round(errors[Math.floor(errors.length/2)])+' nm.'}
+ $('picture-result').textContent=report;
+ const csv='x_grid,y_grid,estimated_nm,nearest_nm,matching_bands,delta_uv,fit_flag\n'+o.results.map(p=>[p.x,p.y,p.d??'',p.nearest??'',p.bands??'',p.error?.toFixed(6)??'',p.flag].join(',')).join('\n')+'\n';
+ mapURL=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));$('download-map').href=mapURL;$('download-map').hidden=false;
+ return o;
+}
+$('mystery-picture').addEventListener('click',()=>{
+ ++loadSeq;const m=model(1.33,1,'D65'),test=filmPic(m);picture={B:test.B,synthetic:true};simulatedTruth=test.truth;
+ resetCrop();$('p-mode').value='drain';$('p-range').value='1000';$('p-tol').value='.004';
+ $('pic-input-note').textContent='Simulated free-standing soap film · n = 1.33 · D65 · normal incidence. Adds a known 2% neutral veiling reflection to keep the simulation in sRGB; inversion models the same term.';
+ $('calculate-map').disabled=false;$('reveal-picture').hidden=false;viewPicture();calculateImage();
+});
+$('local-picture').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(f.size>15*1024*1024||!/^image\/(jpeg|png|webp)$/.test(f.type)){$('picture-result').textContent='Choose a PNG, JPEG or WebP file under 15 MB.';return}
+ const seq=++loadSeq,url=URL.createObjectURL(f);
+ try{
+  const img=new Image();img.src=url;await img.decode();if(seq!==loadSeq)return;
+  const dst=document.createElement('canvas');dst.width=W;dst.height=H;const ctx=dst.getContext('2d');
+  const scale=Math.min(W/img.naturalWidth,H/img.naturalHeight),dw=Math.round(img.naturalWidth*scale),dh=Math.round(img.naturalHeight*scale);
+  const bx=Math.round((W-dw)/2),by=Math.round((H-dh)/2);ctx.drawImage(img,bx,by,dw,dh);
+  picture={B:ctx.getImageData(0,0,W,H),synthetic:false};simulatedTruth=null;
+  const c=[100*bx/W,100*(bx+dw)/W,100*by/H,100*(by+dh)/H];pIds.forEach((id,i)=>{$(id).value=c[i].toFixed(2)});
+  $('p-mode').value='unique';$('pic-input-note').textContent=f.name+' · Photo colors interpreted as sRGB. Crop to the film interior before fitting.';
+  $('reveal-picture').hidden=true;$('calculate-map').disabled=false;viewPicture();resetMap();
+ }catch{if(seq===loadSeq)$('picture-result').textContent='Could not decode this image.'}finally{URL.revokeObjectURL(url)}
+});
+for(const id of pIds)$(id).addEventListener('change',()=>{if(picture){viewPicture();resetMap()}});
+for(const id of ['p-mode','p-range','p-tol','film','lamp','nf','ns'])$(id).addEventListener('change',()=>{if(picture)resetMap()});
+$('calculate-map').addEventListener('click',calculateImage);
+$('reveal-picture').addEventListener('click',()=>{
+ if(!simulatedTruth)return;
+ if(showTruth){calculateImage();return}
+ const ctx=mh.getContext('2d'),im=ctx.createImageData(W,H),max=Number($('p-range').value);
+ simulatedTruth.forEach((d,i)=>im.data.set([...heat(d,max),255],4*i));ctx.putImageData(im,0,0);
+ $('pic-map-title').textContent='True simulated thickness (70–720 nm)';$('pic-scale').textContent='True thickness on the same 0 to '+max+' nm scale.';
+ $('reveal-picture').textContent='Show estimated thickness';showTruth=true;
+});
+
 drawForward();showTarget();
 
 })();
