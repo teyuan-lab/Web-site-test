@@ -49,6 +49,8 @@ function intensity(x,p){
 function get(){
  return {n:+$('slits').value,a:+$('width').value*1e-6,d:+$('spacing').value*1e-6,lam:+$('lambda').value*1e-9,L:+$('distance').value,span:+$('span').value};
 }
+// Characteristic near-axis width from a peak to its nearest zero, in mm.
+const featureScale=p=>1000*p.lam*p.L/(p.n===1?p.a:p.n*p.d);
 const sx=(x,p)=>px0+(x/p.span+1)*(px1-px0)/2,sy=v=>py1-v*(py1-py0);
 function aperture(p){
  const s=$('aperture');s.replaceChildren();
@@ -65,9 +67,16 @@ function screen(p){
  const anchors=[[400,275],[450,229],[490,183],[510,140],[545,115],[575,57],[590,40],[625,14],[700,0]],wave=Math.round(p.lam*1e9);
  const i=anchors.findIndex(([nm])=>nm>=wave),[lo,h0]=anchors[Math.max(0,i-1)],[hi,h1]=anchors[i];
  const hue=hi===lo?h0:h0+(h1-h0)*(wave-lo)/(hi-lo);
+ const mmPerPix=2*p.span/w, fineMm=featureScale(p);
+ const sub=Math.min(24,Math.max(1,Math.ceil(6*mmPerPix/fineMm)));
  const k=hue/60,j=Math.floor(k)%6,f=k-Math.floor(k),rgb=[[1,f,0],[1-f,1,0],[0,1,f],[0,1-f,1],[f,0,1],[1,0,1-f]][j].map(v=>.22+.78*v);
  for(let x=0;x<w;x++){
-  const mm=(2*x/(w-1)-1)*p.span,v=intensity(mm*.001,p)[0]**.48;
+  let sum=0;
+  for(let a=0;a<sub;a++){
+   const mm=(x+(a+.5)/sub)*mmPerPix-p.span;
+   sum+=intensity(mm*.001,p)[0];
+  }
+  const v=(sum/sub)**.48;
   for(let y=0;y<h;y++){const q=4*(y*w+x),g=.80+.20*Math.cos((y/(h-1)-.5)*Math.PI);for(let i=0;i<3;i++)image.data[q+i]=4+251*rgb[i]*v*g;image.data[q+3]=255}
  }
  ctx.putImageData(image,0,0);
@@ -81,8 +90,9 @@ function chart(p){
  label(s,331,271,'Screen position (mm)',{'text-anchor':'middle'});
  label(s,14,119,'Relative intensity',{'text-anchor':'middle',transform:'rotate(-90 14 119)'});
  let pattern='',env='';
- for(let i=0;i<=1200;i++){
-   const x=(i/600-1)*p.span,[v,e]=intensity(x*.001,p),q=(i?'L':'M')+sx(x,p).toFixed(2)+',';
+ const samples=Math.min(12000,Math.max(1200,2*Math.ceil(8*p.span/featureScale(p))));
+ for(let i=0;i<=samples;i++){
+   const x=(2*i/samples-1)*p.span,[v,e]=intensity(x*.001,p),q=(i?'L':'M')+sx(x,p).toFixed(2)+',';
    pattern+=q+sy(v).toFixed(2);env+=q+sy(e).toFixed(2);
  }
  if($('envelope').checked)add(s,'path',{d:env,fill:'none',stroke:'#ffdb97','stroke-width':2,'stroke-dasharray':'5 4'});
@@ -103,7 +113,7 @@ function render(){
  $('spacing-row').hidden=p.n===1;
  $('fringe').textContent=p.n===1?'—':(1e3*p.lam*p.L/p.d).toFixed(2)+' mm';
  const theta=Math.asin(p.lam/p.a);$('zero').textContent='±'+(1e3*p.L*Math.tan(theta)).toFixed(2)+' mm';
- $('validity').textContent='Fresnel number (half aperture): '+F.toPrecision(2)+(F>.1?' · Far-field fit may be poor here; increase screen distance or reduce the total aperture.':' · Small Fresnel number; far-field approximation is appropriate.');
+ $('validity').textContent='Fresnel number (half aperture): '+F.toPrecision(2)+(F>.1?' · Far-field fit may be poor here; increase screen distance or reduce the total aperture.':' · Small Fresnel number; far-field approximation is appropriate.')+(featureScale(p)<p.span/110?' Reduce the screen half-width to resolve the fine structure.':'');
  $('validity').toggleAttribute('data-warn',F>.1);
  const pos=Math.max(-p.span,Math.min(p.span,+$('probe').value));
  $('probe').min=-p.span;$('probe').max=p.span;$('probe').value=pos;
