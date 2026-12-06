@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thin-Film Color Lab · Optics Lab</title>
 <style>
-:root{color-scheme:dark;--bg:#0a111c;--panel:#111c2b;--line:#2b3d53;--text:#f2f7ff;--muted:#bdc9db;--gold:#ffda95;--cyan:#73eadf;font:16px/1.52 system-ui,sans-serif;background:var(--bg);color:var(--text)}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:1.2rem clamp(.9rem,4vw,2.4rem) 3rem}a{color:var(--gold);text-underline-offset:.2em}header{margin:1.5rem 0}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2rem,5.5vw,3.8rem);letter-spacing:-.05em;line-height:1.06;margin:.3rem 0 .65rem}h2{font-size:1.3rem}h3{font-size:1rem}header p,.hint,figcaption,footer{color:var(--muted)}header p{max-width:65ch}.kicker{font-weight:750;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,2vw,1.2rem)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.65rem 0}.row strong{margin-right:.25rem}.row input[type=range]{flex:1 1 135px;min-width:100px}.field{display:grid;gap:.16rem;flex:1 1 125px;min-width:0}.field span{color:var(--muted);font-size:.85rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.two label{min-width:0}input,select,button{font:inherit;color:var(--text);background:#1a2b42;border:1px solid var(--line);border-radius:.52rem;min-height:44px;padding:.45rem .55rem;max-width:100%}input[type=number]{width:100%}input[type=range]{min-height:32px;padding:0;accent-color:var(--gold)}button,select,input[type=color]{cursor:pointer}button:hover{border-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button.primary{color:#171108;background:var(--gold);border-color:var(--gold);font-weight:700}.hint,figcaption{font-size:.84rem}.badge{font: .78rem ui-monospace,monospace;color:var(--gold);min-width:5rem;text-align:right}.swatch{height:4.85rem;border:.35rem solid #24354a;border-radius:.7rem;background:#111}.small-swatch{width:2.35rem;height:2.05rem;border:1px solid #8793a5;border-radius:.3rem;display:inline-block;vertical-align:middle}.target{border:1px solid var(--line);border-radius:.65rem;background:#0d1725;padding:.6rem}.target .row{margin:.25rem 0}.target input[type=number]{width:6rem}.target input[type=color]{width:3.1rem;padding:.25rem}.plot{width:100%;height:auto;display:block}.figure{margin:.55rem 0}.status{min-height:1.3em;color:var(--gold);margin:.55rem 0;font-size:.91rem}.matches{max-height:16rem;overflow:auto;list-style:none;padding:0;margin:.4rem 0}.matches li{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem;padding:.38rem 0}.matches li small{display:block;color:var(--muted)}.matches li button{font-size:.85rem}.limit{margin-top:1rem}.limit p+ p{margin-top:.65rem}.eq{display:block;background:#0b1523;border-radius:.45rem;margin:.7rem 0;padding:.65rem;overflow:auto;white-space:nowrap;font-family:ui-monospace,monospace}.meta{font-variant-numeric:tabular-nums}.warn{color:var(--gold)}[hidden]{display:none!important}footer{margin-top:.95rem;font-size:.8rem}@media(max-width:820px){.grid{grid-template-columns:1fr}}@media(max-width:420px){.target input[type=number]{width:5.2rem}}
+:root{color-scheme:dark;--bg:#0a111c;--panel:#111c2b;--line:#2b3d53;--text:#f2f7ff;--muted:#bdc9db;--gold:#ffda95;--cyan:#73eadf;font:16px/1.52 system-ui,sans-serif;background:var(--bg);color:var(--text)}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:1.2rem clamp(.9rem,4vw,2.4rem) 3rem}a{color:var(--gold);text-underline-offset:.2em}header{margin:1.5rem 0}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2rem,5.5vw,3.8rem);letter-spacing:-.05em;line-height:1.06;margin:.3rem 0 .65rem}h2{font-size:1.3rem}h3{font-size:1rem}header p,.hint,figcaption,footer{color:var(--muted)}header p{max-width:65ch}.kicker{font-weight:750;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,2vw,1.2rem)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.65rem 0}.row strong{margin-right:.25rem}.row input[type=range]{flex:1 1 135px;min-width:100px}.field{display:grid;gap:.16rem;flex:1 1 125px;min-width:0}.field span{color:var(--muted);font-size:.85rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.two label{min-width:0}input,select,button{font:inherit;color:var(--text);background:#1a2b42;border:1px solid var(--line);border-radius:.52rem;min-height:44px;padding:.45rem .55rem;max-width:100%}input[type=number]{width:100%}input[type=range]{min-height:32px;padding:0;accent-color:var(--gold)}button,select,input[type=color]{cursor:pointer}button:hover{border-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px} .cie-panel{margin-top:.65rem;padding-top:.55rem;border-top:1px solid var(--line)}.cie-plot{max-width:25rem;margin:auto}.cie-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.2rem 0 .45rem}.cie-current,.cie-target{display:inline-block;width:.72rem;height:.72rem;margin-right:.35rem;vertical-align:baseline}.cie-current{background:#76eadb;border-radius:50%}.cie-target{border:2px solid #ffda95;transform:rotate(45deg);width:.65rem;height:.65rem}button.primary{color:#171108;background:var(--gold);border-color:var(--gold);font-weight:700}.hint,figcaption{font-size:.84rem}.badge{font: .78rem ui-monospace,monospace;color:var(--gold);min-width:5rem;text-align:right}.swatch{height:4.85rem;border:.35rem solid #24354a;border-radius:.7rem;background:#111}.small-swatch{width:2.35rem;height:2.05rem;border:1px solid #8793a5;border-radius:.3rem;display:inline-block;vertical-align:middle}.target{border:1px solid var(--line);border-radius:.65rem;background:#0d1725;padding:.6rem}.target .row{margin:.25rem 0}.target input[type=number]{width:6rem}.target input[type=color]{width:3.1rem;padding:.25rem}.plot{width:100%;height:auto;display:block}.figure{margin:.55rem 0}.status{min-height:1.3em;color:var(--gold);margin:.55rem 0;font-size:.91rem}.matches{max-height:16rem;overflow:auto;list-style:none;padding:0;margin:.4rem 0}.matches li{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem;padding:.38rem 0}.matches li small{display:block;color:var(--muted)}.matches li button{font-size:.85rem}.limit{margin-top:1rem}.limit p+ p{margin-top:.65rem}.eq{display:block;background:#0b1523;border-radius:.45rem;margin:.7rem 0;padding:.65rem;overflow:auto;white-space:nowrap;font-family:ui-monospace,monospace}.meta{font-variant-numeric:tabular-nums}.warn{color:var(--gold)}[hidden]{display:none!important}footer{margin-top:.95rem;font-size:.8rem}@media(max-width:820px){.grid{grid-template-columns:1fr}}@media(max-width:420px){.target input[type=number]{width:5.2rem}}
 </style></head><body><main>
 <a href="../#wave">← Optics Lab</a>
 <header><div class="kicker">Wave optics · Thin-film interference</div><h1>Thin-Film Color Lab</h1><p>Change the film thickness to see its reflected color. Then work backwards: can one color tell you how thick the film is?</p></header>
@@ -14,6 +14,9 @@
 <div class="swatch" id="swatch" role="img" aria-label="Simulated reflected color"></div>
 <p class="hint meta" id="forward-meta"></p>
 <div class="row"><button type="button" id="capture">Use this color as target</button><button type="button" id="mystery">Load mystery color</button></div>
+<figure class="cie-panel" aria-labelledby="cie-title"><h3 id="cie-title">CIE 1931 chromaticity</h3>
+<svg id="cie-xy" class="plot cie-plot" viewBox="0 0 382 352" role="img" aria-label="CIE 1931 x y chromaticity diagram"></svg>
+<figcaption><span class="cie-legend"><span><span class="cie-current" aria-hidden="true"></span>Current reflected color</span><span><span class="cie-target" aria-hidden="true"></span>Target color</span></span>Outline: spectral locus and line of purples. Dashed triangle: sRGB gamut. Background colors are illustrative.</figcaption></figure>
 </section>
 <section class="panel" aria-labelledby="inverse"><p class="kicker">02 · Inverse search</p><h2 id="inverse">Reflected color → possible thicknesses</h2>
 <p class="hint">First set the film, substrate and illuminant to match the experiment. Search a known thickness range if you have one.</p>
@@ -604,6 +607,51 @@ function trace(svg,points,x,y,color){
  }
  if(d)el(svg,'path',{d,fill:'none',stroke:color,'stroke-width':2.2,'stroke-linejoin':'round'});
 }
+const xyPlot=$('cie-xy'),sx=x=>46+324*x,sy=y=>313-324*y;
+const locus=CMF.map(([a,b,c])=>[a/(a+b+c),b/(a+b+c)]);
+const outline=locus.map(([x,y])=>sx(x).toFixed(2)+','+sy(y).toFixed(2)).join(' ');
+el(xyPlot,'rect',{x:sx(0),y:sy(.9),width:324*.9,height:324*.9,fill:'#0a1421',rx:4});
+for(let i=0;i<=9;i++){
+ const z=i/10;
+ line(xyPlot,sx(z),sy(0),sx(z),sy(.9));line(xyPlot,sx(0),sy(z),sx(.9),sy(z));
+ t(xyPlot,sx(z),sy(0)+16,z.toFixed(1));
+ if(i)t(xyPlot,sx(0)-7,sy(z)+4,z.toFixed(1),'end');
+}
+t(xyPlot,sx(.45),347,'x');t(xyPlot,12,sy(.45),'y');
+const mask=el(xyPlot,'clipPath',{id:'film-xy-clip'});
+el(mask,'polygon',{points:outline});
+const cv=document.createElement('canvas');cv.width=cv.height=170;
+const ctx=cv.getContext('2d');
+if(ctx){
+ const im=ctx.createImageData(cv.width,cv.height);
+ for(let row=0;row<cv.height;row++)for(let col=0;col<cv.width;col++){
+  const x=(col+.5)*.9/cv.width,y=.9-(row+.5)*.9/cv.height;
+  const h=hexOf(x,y),p=4*(row*cv.width+col);
+  for(let k=0;k<3;k++)im.data[p+k]=10+parseInt(h.slice(2*k+1,2*k+3),16)*.56;
+  im.data[p+3]=255;
+ }
+ ctx.putImageData(im,0,0);
+ el(xyPlot,'image',{x:sx(0),y:sy(.9),width:324*.9,height:324*.9,href:cv.toDataURL(),'clip-path':'url(#film-xy-clip)'});
+}
+el(xyPlot,'polygon',{points:outline,fill:ctx?'none':'#203d47',stroke:'#b9cbdf','stroke-width':1.4});
+el(xyPlot,'polygon',{points:[[.64,.33],[.3,.6],[.15,.06]].map(([x,y])=>sx(x)+','+sy(y)).join(' '),fill:'none',stroke:'#dde8f9','stroke-dasharray':'5 4','stroke-width':1});
+for(const [nm,dx,dy] of [[460,-4,5],[490,-6,2],[520,-8,0],[550,8,-5],[580,9,-3],[620,7,5]]){
+ const [x,y]=locus[nm-360];
+ el(xyPlot,'circle',{cx:sx(x),cy:sy(y),r:1.9,fill:'#e3edfc'});
+ el(xyPlot,'text',{x:sx(x)+dx,y:sy(y)+dy,fill:'#cbd9ed','font-size':10,'text-anchor':dx<0?'end':'start'},nm);
+}
+const xyCurrent=el(xyPlot,'circle',{id:'cie-current',r:5,fill:'#76eadb',stroke:'#0a1421','stroke-width':1.5,visibility:'hidden'});
+const xyTarget=el(xyPlot,'path',{id:'cie-target',d:'M 0 -9 L 9 0 L 0 9 L -9 0 Z',fill:'none',stroke:'#ffda95','stroke-width':2,visibility:'hidden'});
+let plottedCurrent=null,plottedTarget=null;
+function updateXY(){
+ for(const [point,shape] of [[plottedCurrent,xyCurrent],[plottedTarget,xyTarget]]){
+  shape.setAttribute('visibility',point?'visible':'hidden');
+  if(point)shape.setAttribute('transform','translate('+sx(point.x)+' '+sy(point.y)+')');
+ }
+ const tag=(label,p)=>p?' '+label+' x '+p.x.toFixed(4)+', y '+p.y.toFixed(4)+'.':'';
+ xyPlot.setAttribute('aria-label','CIE 1931 x y chromaticity diagram.'+tag('Current',plottedCurrent)+tag('Target',plottedTarget));
+}
+
 let current, sample, currentD=300, scanned=null, mark=null;
 const swatch=(id,c)=>{const v=$(id);v.style.backgroundColor=c??'#101010';v.setAttribute('aria-label',c?'Color '+c:'No color available')};
 function params(){
@@ -612,8 +660,8 @@ function params(){
  return model(f,s,$('lamp').value);
 }
 function drawForward(){
- const m=params();current=m;if(!m){$('forward-meta').textContent='Enter valid indices from 1 to 3.';swatch('swatch',null);$('spectrum').replaceChildren();return}
- const s=signal(m,currentD);
+ const m=params();current=m;if(!m){plottedCurrent=null;updateXY();$('forward-meta').textContent='Enter valid indices from 1 to 3.';swatch('swatch',null);$('spectrum').replaceChildren();return}
+ const s=signal(m,currentD);plottedCurrent=s;updateXY();
  const spec=wave.map(l=>[l,100*reflectance(Math.cos(m.q*currentD/l),m.a,m.b)]),mx=Math.max(...spec.map(p=>p[1]));
  const tm=mx<=5?5:mx<=10?10:mx<=25?25:mx<=50?50:100;
  const {x,y}=axes($('spectrum'),360,830,tm,v=>v.toFixed(v===Math.round(v)?0:1),'Reflectance (%)','Wavelength (nm)');
@@ -630,7 +678,7 @@ function readTarget(){
  return Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>0&&x+y<=1?{x,y}:null;
 }
 function showTarget(){
- const k=$('kind').value,s=readTarget();
+ const k=$('kind').value,s=readTarget();plottedTarget=s;updateXY();
  $('xy-entry').hidden=k!=='xy';$('rgb-entry').hidden=k!=='rgb';$('reveal').hidden=k!=='sample'||!sample?.mystery;
  swatch('target-swatch',s?(k==='rgb'?$('target-rgb').value:hexOf(s.x,s.y)):null);
  const caption=s?'x '+s.x.toFixed(4)+' · y '+s.y.toFixed(4)+(k==='rgb'?' · sRGB input converted assuming the sRGB standard.':''):(k==='sample'?'Capture a reflected color or load the mystery sample.':'Enter a valid chromaticity or nonblack color.');
