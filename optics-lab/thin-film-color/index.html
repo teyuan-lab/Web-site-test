@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thin-Film Color Lab · Optics Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0a111c;--panel:#111c2b;--line:#2b3d53;--text:#f2f7ff;--muted:#bdc9db;--gold:#ffda95;--cyan:#73eadf;font:16px/1.52 system-ui,sans-serif;background:var(--bg);color:var(--text)}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:1.2rem clamp(.9rem,4vw,2.4rem) 3rem}a{color:var(--gold);text-underline-offset:.2em}header{margin:1.5rem 0}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2rem,5.5vw,3.8rem);letter-spacing:-.05em;line-height:1.06;margin:.3rem 0 .65rem}h2{font-size:1.3rem}h3{font-size:1rem}header p,.hint,figcaption,footer{color:var(--muted)}header p{max-width:65ch}.kicker{font-weight:750;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,2vw,1.2rem)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.65rem 0}.row strong{margin-right:.25rem}.row input[type=range]{flex:1 1 135px;min-width:100px}.field{display:grid;gap:.16rem;flex:1 1 125px;min-width:0}.field span{color:var(--muted);font-size:.85rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.two label{min-width:0}input,select,button{font:inherit;color:var(--text);background:#1a2b42;border:1px solid var(--line);border-radius:.52rem;min-height:44px;padding:.45rem .55rem;max-width:100%}input[type=number]{width:100%}input[type=range]{min-height:32px;padding:0;accent-color:var(--gold)}button,select,input[type=color]{cursor:pointer}button:hover{border-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button.primary{color:#171108;background:var(--gold);border-color:var(--gold);font-weight:700}.hint,figcaption{font-size:.84rem}.badge{font: .78rem ui-monospace,monospace;color:var(--gold);min-width:5rem;text-align:right}.swatch{height:4.85rem;border:.35rem solid #24354a;border-radius:.7rem;background:#111}.small-swatch{width:2.35rem;height:2.05rem;border:1px solid #8793a5;border-radius:.3rem;display:inline-block;vertical-align:middle}.target{border:1px solid var(--line);border-radius:.65rem;background:#0d1725;padding:.6rem}.target .row{margin:.25rem 0}.target input[type=number]{width:6rem}.target input[type=color]{width:3.1rem;padding:.25rem}.plot{width:100%;height:auto;display:block}.figure{margin:.55rem 0}.status{min-height:1.3em;color:var(--gold);margin:.55rem 0;font-size:.91rem}.matches{max-height:16rem;overflow:auto;list-style:none;padding:0;margin:.4rem 0}.matches li{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem;padding:.38rem 0}.matches li small{display:block;color:var(--muted)}.matches li button{font-size:.85rem}.limit{margin-top:1rem}.limit p+ p{margin-top:.65rem}.eq{display:block;background:#0b1523;border-radius:.45rem;margin:.7rem 0;padding:.65rem;overflow:auto;white-space:nowrap;font-family:ui-monospace,monospace}.meta{font-variant-numeric:tabular-nums}.warn{color:var(--gold)}[hidden]{display:none!important}footer{margin-top:.95rem;font-size:.8rem}@media(max-width:820px){.grid{grid-template-columns:1fr}}@media(max-width:420px){.target input[type=number]{width:5.2rem}}
+</style></head><body><main>
+<a href="../#wave">← Optics Lab</a>
+<header><div class="kicker">Wave optics · Thin-film interference</div><h1>Thin-Film Color Lab</h1><p>Change the film thickness to see its reflected color. Then work backwards: can one color tell you how thick the film is?</p></header>
+<div class="grid">
+<section class="panel" aria-labelledby="forward"><p class="kicker">01 · Forward model</p><h2 id="forward">Thickness → reflected color</h2>
+<div class="row"><label class="field"><span>Film preset</span><select id="film"><option value="soap">Free-standing soap film</option><option value="glass">Silica-like film on glass</option><option value="ar">Ideal anti-reflection film on glass</option><option value="high">High-index film on glass</option><option value="custom">Custom indices</option></select></label><label class="field"><span>Light source</span><select id="lamp"><option value="D65">CIE D65 daylight</option><option value="A">CIE A incandescent</option><option value="LED-B3">CIE LED-B3 white LED</option></select></label></div>
+<div class="two"><label class="field"><span>Film index n₁</span><input id="nf" type="number" inputmode="decimal" min="1" max="3" step="any" value="1.33"></label><label class="field"><span>Substrate index n₂</span><input id="ns" type="number" inputmode="decimal" min="1" max="3" step="any" value="1.00"></label></div>
+<div class="row"><label for="d">Film thickness</label><input id="d" type="range" min="0" max="2500" value="300" step="1"><label class="field" style="flex:0 0 6.2rem"><span>Thickness (nm)</span><input id="dn" type="number" inputmode="numeric" min="0" max="2500" step="1" value="300"></label></div>
+<figure class="figure"><svg id="spectrum" class="plot" viewBox="0 0 540 210" role="img" aria-label="Spectral reflectance versus wavelength"></svg><figcaption>Reflectance R(λ). The spectrum that determines color is the illumination E(λ) multiplied by R(λ).</figcaption></figure>
+<div class="swatch" id="swatch" role="img" aria-label="Simulated reflected color"></div>
+<p class="hint meta" id="forward-meta"></p>
+<div class="row"><button type="button" id="capture">Use this color as target</button><button type="button" id="mystery">Load mystery color</button></div>
+</section>
+<section class="panel" aria-labelledby="inverse"><p class="kicker">02 · Inverse search</p><h2 id="inverse">Reflected color → possible thicknesses</h2>
+<p class="hint">First set the film, substrate and illuminant to match the experiment. Search a known thickness range if you have one.</p>
+<div class="target">
+<div class="row"><label for="kind">Target</label><select id="kind"><option value="sample">Simulated sample</option><option value="xy">Measured CIE x, y</option><option value="rgb">Approximate sRGB color</option></select><span class="small-swatch" id="target-swatch" role="img" aria-label="Target color"></span></div>
+<div id="xy-entry" class="row" hidden><label for="tx">x</label><input id="tx" type="number" min="0" max="1" step="any" inputmode="decimal" value="0.32"><label for="ty">y</label><input id="ty" type="number" min="0" max="1" step="any" inputmode="decimal" value="0.33"></div>
+<div id="rgb-entry" class="row" hidden><label for="target-rgb">sRGB color</label><input id="target-rgb" type="color" value="#ffb05c"></div>
+<p class="hint meta" id="target-meta"></p>
+</div>
+<div class="two"><label class="field"><span>Search from (nm)</span><input id="lo" type="number" min="0" max="2500" step="1" value="0"></label><label class="field"><span>Search to (nm)</span><input id="hi" type="number" min="0" max="2500" step="1" value="2500"></label></div>
+<div class="row"><label for="tol">Color tolerance Δu′v′</label><select id="tol"><option value=".001">0.001 · tight</option><option value=".004" selected>0.004 · teaching default</option><option value=".01">0.010 · loose</option></select><button id="find" type="button" class="primary">Find thicknesses</button></div>
+<figure class="figure"><svg id="error-plot" class="plot" viewBox="0 0 540 205" role="img" aria-label="Chromaticity mismatch versus thickness"></svg><figcaption>Lower means a closer chromaticity match. The dashed line is the tolerance, not an uncertainty estimate. Large mismatches may be clipped at the top.</figcaption></figure>
+<p class="status" id="result" role="status"></p><ul class="matches" id="matches" aria-label="Thickness matches"></ul>
+<button id="reveal" type="button" hidden>Reveal mystery thickness</button>
+</section></div>
+<section class="panel limit"><h2>How to use interference color as a thickness clue</h2>
+<p>For a known stack, predict the spectrum at each trial thickness. Convert E(λ)R(λ) to CIE 1931 XYZ, then compare the predicted and target chromaticities in CIE 1976 u′v′. Any thickness band within the selected tolerance is a candidate, not a unique measurement.</p>
+<p>Try the mystery sample, then narrow the search using a known thickness range. If several candidates remain, a calibrated reflection spectrum, a second illumination, or an independent thickness estimate can help distinguish them.</p>
+<details><summary>Model, equation, and limits</summary><code class="eq">rᵢⱼ = (nᵢ − nⱼ) / (nᵢ + nⱼ) &nbsp; | &nbsp; φ = 4πn₁d/λ<br>R = (r₀₁² + r₁₂² + 2r₀₁r₁₂ cos φ) / (1 + r₀₁²r₁₂² + 2r₀₁r₁₂ cos φ)</code>
+<p class="hint">Single uniform, lossless film at normal incidence, air n₀ = 1, real wavelength-independent indices, and no reflection from the back of the substrate. Normalized sRGB swatches suggest hue, not absolute brightness. The sRGB picker is approximate; uncalibrated photos, automatic white balance, and clipped display colors are not spectrophotometer measurements. Relative photopic reflectance is shown separately and is not used in the inverse search.</p>
+<p class="hint"><a href="https://arxiv.org/abs/1603.02720">Thin-film Fresnel model</a> · <a href="https://www.cie.co.at/datatable/cie-1931-colour-matching-functions-2-degree-observer">CIE 1931 2° observer</a> · <a href="../spectrum-to-color/">Spectrum to Color and illuminant sources</a></p></details>
+</section><footer>Optics Lab · Simulated results, not instrument calibration.</footer>
+</main><script>
+(() => {
+'use strict';
+/* CIE 1931 2 degree observer, 360–830 nm.
+Source: https://github.com/colour-science/colour/blob/v0.4.6/colour/colorimetry/datasets/cmfs.py
+
+Copyright 2013 Colour Developers
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS” AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE
+*/
+const CMF = [
+[0.0001299,3.917e-06,0.0006061],
+[0.000145847,4.393581e-06,0.0006808792],
+[0.0001638021,4.929604e-06,0.0007651456],
+[0.0001840037,5.532136e-06,0.0008600124],
+[0.0002066902,6.208245e-06,0.0009665928],
+[0.0002321,6.965e-06,0.001086],
+[0.000260728,7.813219e-06,0.001220586],
+[0.000293075,8.767336e-06,0.001372729],
+[0.000329388,9.839844e-06,0.001543579],
+[0.000369914,1.104323e-05,0.001734286],
+[0.0004149,1.239e-05,0.001946],
+[0.0004641587,1.388641e-05,0.002177777],
+[0.000518986,1.555728e-05,0.002435809],
+[0.000581854,1.744296e-05,0.002731953],
+[0.0006552347,1.958375e-05,0.003078064],
+[0.0007416,2.202e-05,0.003486],
+[0.0008450296,2.483965e-05,0.003975227],
+[0.0009645268,2.804126e-05,0.00454088],
+[0.001094949,3.153104e-05,0.00515832],
+[0.001231154,3.521521e-05,0.005802907],
+[0.001368,3.9e-05,0.006450001],
+[0.00150205,4.28264e-05,0.007083216],
+[0.001642328,4.69146e-05,0.007745488],
+[0.001802382,5.15896e-05,0.008501152],
+[0.001995757,5.71764e-05,0.009414544],
+[0.002236,6.4e-05,0.01054999],
+[0.002535385,7.234421e-05,0.0119658],
+[0.002892603,8.221224e-05,0.01365587],
+[0.003300829,9.350816e-05,0.01558805],
+[0.003753236,0.0001061361,0.01773015],
+[0.004243,0.00012,0.02005001],
+[0.004762389,0.000134984,0.02251136],
+[0.005330048,0.000151492,0.02520288],
+[0.005978712,0.000170208,0.02827972],
+[0.006741117,0.000191816,0.03189704],
+[0.00765,0.000217,0.03621],
+[0.008751373,0.0002469067,0.04143771],
+[0.01002888,0.00028124,0.04750372],
+[0.0114217,0.00031852,0.05411988],
+[0.01286901,0.0003572667,0.06099803],
+[0.01431,0.000396,0.06785001],
+[0.01570443,0.0004337147,0.07448632],
+[0.01714744,0.000473024,0.08136156],
+[0.01878122,0.000517876,0.08915364],
+[0.02074801,0.0005722187,0.09854048],
+[0.02319,0.00064,0.1102],
+[0.02620736,0.00072456,0.1246133],
+[0.02978248,0.0008255,0.1417017],
+[0.03388092,0.00094116,0.1613035],
+[0.03846824,0.00106988,0.1832568],
+[0.04351,0.00121,0.2074],
+[0.0489956,0.001362091,0.2336921],
+[0.0550226,0.001530752,0.2626114],
+[0.0617188,0.001720368,0.2947746],
+[0.069212,0.001935323,0.3307985],
+[0.07763,0.00218,0.3713],
+[0.08695811,0.0024548,0.4162091],
+[0.09717672,0.002764,0.4654642],
+[0.1084063,0.0031178,0.5196948],
+[0.1207672,0.0035264,0.5795303],
+[0.13438,0.004,0.6456],
+[0.1493582,0.00454624,0.7184838],
+[0.1653957,0.00515932,0.7967133],
+[0.1819831,0.00582928,0.8778459],
+[0.198611,0.00654616,0.959439],
+[0.21477,0.0073,1.0390501],
+[0.2301868,0.008086507,1.1153673],
+[0.2448797,0.00890872,1.1884971],
+[0.2587773,0.00976768,1.2581233],
+[0.2718079,0.01066443,1.3239296],
+[0.2839,0.0116,1.3856],
+[0.2949438,0.01257317,1.4426352],
+[0.3048965,0.01358272,1.4948035],
+[0.3137873,0.01462968,1.5421903],
+[0.3216454,0.01571509,1.5848807],
+[0.3285,0.01684,1.62296],
+[0.3343513,0.01800736,1.6564048],
+[0.3392101,0.01921448,1.6852959],
+[0.3431213,0.02045392,1.7098745],
+[0.3461296,0.02171824,1.7303821],
+[0.34828,0.023,1.74706],
+[0.3495999,0.02429461,1.7600446],
+[0.3501474,0.02561024,1.7696233],
+[0.350013,0.02695857,1.7762637],
+[0.349287,0.02835125,1.7804334],
+[0.34806,0.0298,1.7826],
+[0.3463733,0.03131083,1.7829682],
+[0.3442624,0.03288368,1.7816998],
+[0.3418088,0.03452112,1.7791982],
+[0.3390941,0.03622571,1.7758671],
+[0.3362,0.038,1.77211],
+[0.3331977,0.03984667,1.7682589],
+[0.3300411,0.041768,1.764039],
+[0.3266357,0.043766,1.7589438],
+[0.3228868,0.04584267,1.7524663],
+[0.3187,0.048,1.7441],
+[0.3140251,0.05024368,1.7335595],
+[0.308884,0.05257304,1.7208581],
+[0.3032904,0.05498056,1.7059369],
+[0.2972579,0.05745872,1.6887372],
+[0.2908,0.06,1.6692],
+[0.2839701,0.06260197,1.6475287],
+[0.2767214,0.06527752,1.6234127],
+[0.2689178,0.06804208,1.5960223],
+[0.2604227,0.07091109,1.564528],
+[0.2511,0.0739,1.5281],
+[0.2408475,0.077016,1.4861114],
+[0.2298512,0.0802664,1.4395215],
+[0.2184072,0.0836668,1.3898799],
+[0.2068115,0.0872328,1.3387362],
+[0.19536,0.09098,1.28764],
+[0.1842136,0.09491755,1.2374223],
+[0.1733273,0.09904584,1.1878243],
+[0.1626881,0.1033674,1.1387611],
+[0.1522833,0.1078846,1.090148],
+[0.1421,0.1126,1.0419],
+[0.1321786,0.117532,0.9941976],
+[0.1225696,0.1226744,0.9473473],
+[0.1132752,0.1279928,0.9014531],
+[0.1042979,0.1334528,0.8566193],
+[0.09564,0.13902,0.8129501],
+[0.08729955,0.1446764,0.7705173],
+[0.07930804,0.1504693,0.7294448],
+[0.07171776,0.1564619,0.6899136],
+[0.06458099,0.1627177,0.6521049],
+[0.05795001,0.1693,0.6162],
+[0.05186211,0.1762431,0.5823286],
+[0.04628152,0.1835581,0.5504162],
+[0.04115088,0.1912735,0.5203376],
+[0.03641283,0.199418,0.4919673],
+[0.03201,0.20802,0.46518],
+[0.0279172,0.2171199,0.4399246],
+[0.0241444,0.2267345,0.4161836],
+[0.020687,0.2368571,0.3938822],
+[0.0175404,0.2474812,0.3729459],
+[0.0147,0.2586,0.3533],
+[0.01216179,0.2701849,0.3348578],
+[0.00991996,0.2822939,0.3175521],
+[0.00796724,0.2950505,0.3013375],
+[0.006296346,0.308578,0.2861686],
+[0.0049,0.323,0.272],
+[0.003777173,0.3384021,0.2588171],
+[0.00294532,0.3546858,0.2464838],
+[0.00242488,0.3716986,0.2347718],
+[0.002236293,0.3892875,0.2234533],
+[0.0024,0.4073,0.2123],
+[0.00292552,0.4256299,0.2011692],
+[0.00383656,0.4443096,0.1901196],
+[0.00517484,0.4633944,0.1792254],
+[0.00698208,0.4829395,0.1685608],
+[0.0093,0.503,0.1582],
+[0.01214949,0.5235693,0.1481383],
+[0.01553588,0.544512,0.1383758],
+[0.01947752,0.56569,0.1289942],
+[0.02399277,0.5869653,0.1200751],
+[0.0291,0.6082,0.1117],
+[0.03481485,0.6293456,0.1039048],
+[0.04112016,0.6503068,0.09666748],
+[0.04798504,0.6708752,0.08998272],
+[0.05537861,0.6908424,0.08384531],
+[0.06327,0.71,0.07824999],
+[0.07163501,0.7281852,0.07320899],
+[0.08046224,0.7454636,0.06867816],
+[0.08973996,0.7619694,0.06456784],
+[0.09945645,0.7778368,0.06078835],
+[0.1096,0.7932,0.05725001],
+[0.1201674,0.8081104,0.05390435],
+[0.1311145,0.8224962,0.05074664],
+[0.1423679,0.8363068,0.04775276],
+[0.1538542,0.8494916,0.04489859],
+[0.1655,0.862,0.04216],
+[0.1772571,0.8738108,0.03950728],
+[0.18914,0.8849624,0.03693564],
+[0.2011694,0.8954936,0.03445836],
+[0.2133658,0.9054432,0.03208872],
+[0.2257499,0.9148501,0.02984],
+[0.2383209,0.9237348,0.02771181],
+[0.2510668,0.9320924,0.02569444],
+[0.2639922,0.9399226,0.02378716],
+[0.2771017,0.9472252,0.02198925],
+[0.2904,0.954,0.0203],
+[0.3038912,0.9602561,0.01871805],
+[0.3175726,0.9660074,0.01724036],
+[0.3314384,0.9712606,0.01586364],
+[0.3454828,0.9760225,0.01458461],
+[0.3597,0.9803,0.0134],
+[0.3740839,0.9840924,0.01230723],
+[0.3886396,0.9874182,0.01130188],
+[0.4033784,0.9903128,0.01037792],
+[0.4183115,0.9928116,0.009529306],
+[0.4334499,0.9949501,0.008749999],
+[0.4487953,0.9967108,0.0080352],
+[0.464336,0.9980983,0.0073816],
+[0.480064,0.999112,0.0067854],
+[0.4959713,0.9997482,0.0062428],
+[0.5120501,1.0,0.005749999],
+[0.5282959,0.9998567,0.0053036],
+[0.5446916,0.9993046,0.0048998],
+[0.5612094,0.9983255,0.0045342],
+[0.5778215,0.9968987,0.0042024],
+[0.5945,0.995,0.0039],
+[0.6112209,0.9926005,0.0036232],
+[0.6279758,0.9897426,0.0033706],
+[0.6447602,0.9864444,0.0031414],
+[0.6615697,0.9827241,0.0029348],
+[0.6784,0.9786,0.002749999],
+[0.6952392,0.9740837,0.0025852],
+[0.7120586,0.9691712,0.0024386],
+[0.7288284,0.9638568,0.0023094],
+[0.7455188,0.9581349,0.0021968],
+[0.7621,0.952,0.0021],
+[0.7785432,0.9454504,0.002017733],
+[0.7948256,0.9384992,0.0019482],
+[0.8109264,0.9311628,0.0018898],
+[0.8268248,0.9234576,0.001840933],
+[0.8425,0.9154,0.0018],
+[0.8579325,0.9070064,0.001766267],
+[0.8730816,0.8982772,0.0017378],
+[0.8878944,0.8892048,0.0017112],
+[0.9023181,0.8797816,0.001683067],
+[0.9163,0.87,0.001650001],
+[0.9297995,0.8598613,0.001610133],
+[0.9427984,0.849392,0.0015644],
+[0.9552776,0.838622,0.0015136],
+[0.9672179,0.8275813,0.001458533],
+[0.9786,0.8163,0.0014],
+[0.9893856,0.8047947,0.001336667],
+[0.9995488,0.793082,0.00127],
+[1.0090892,0.781192,0.001205],
+[1.0180064,0.7691547,0.001146667],
+[1.0263,0.757,0.0011],
+[1.0339827,0.7447541,0.0010688],
+[1.040986,0.7324224,0.0010494],
+[1.047188,0.7200036,0.0010356],
+[1.0524667,0.7074965,0.0010212],
+[1.0567,0.6949,0.001],
+[1.0597944,0.6822192,0.00096864],
+[1.0617992,0.6694716,0.00092992],
+[1.0628068,0.6566744,0.00088688],
+[1.0629096,0.6438448,0.00084256],
+[1.0622,0.631,0.0008],
+[1.0607352,0.6181555,0.00076096],
+[1.0584436,0.6053144,0.00072368],
+[1.0552244,0.5924756,0.00068592],
+[1.0509768,0.5796379,0.00064544],
+[1.0456,0.5668,0.0006],
+[1.0390369,0.5539611,0.0005478667],
+[1.0313608,0.5411372,0.0004916],
+[1.0226662,0.5283528,0.0004354],
+[1.0130477,0.5156323,0.0003834667],
+[1.0026,0.503,0.00034],
+[0.9913675,0.4904688,0.0003072533],
+[0.9793314,0.4780304,0.00028316],
+[0.9664916,0.4656776,0.00026544],
+[0.9528479,0.4534032,0.0002518133],
+[0.9384,0.4412,0.00024],
+[0.923194,0.42908,0.0002295467],
+[0.907244,0.417036,0.00022064],
+[0.890502,0.405032,0.00021196],
+[0.87292,0.393032,0.0002021867],
+[0.8544499,0.381,0.00019],
+[0.835084,0.3689184,0.0001742133],
+[0.814946,0.3568272,0.00015564],
+[0.794186,0.3447768,0.00013596],
+[0.772954,0.3328176,0.0001168533],
+[0.7514,0.321,0.0001],
+[0.7295836,0.3093381,8.613333e-05],
+[0.7075888,0.2978504,7.46e-05],
+[0.6856022,0.2865936,6.5e-05],
+[0.6638104,0.2756245,5.693333e-05],
+[0.6424,0.265,4.999999e-05],
+[0.6215149,0.2547632,4.416e-05],
+[0.6011138,0.2448896,3.948e-05],
+[0.5811052,0.2353344,3.572e-05],
+[0.5613977,0.2260528,3.264e-05],
+[0.5419,0.217,3e-05],
+[0.5225995,0.2081616,2.765333e-05],
+[0.5035464,0.1995488,2.556e-05],
+[0.4847436,0.1911552,2.364e-05],
+[0.4661939,0.1829744,2.181333e-05],
+[0.4479,0.175,2e-05],
+[0.4298613,0.1672235,1.813333e-05],
+[0.412098,0.1596464,1.62e-05],
+[0.394644,0.1522776,1.42e-05],
+[0.3775333,0.1451259,1.213333e-05],
+[0.3608,0.1382,1e-05],
+[0.3444563,0.1315003,7.733333e-06],
+[0.3285168,0.1250248,5.4e-06],
+[0.3130192,0.1187792,3.2e-06],
+[0.2980011,0.1127691,1.333333e-06],
+[0.2835,0.107,0.0],
+[0.2695448,0.1014762,0.0],
+[0.2561184,0.09618864,0.0],
+[0.2431896,0.09112296,0.0],
+[0.2307272,0.08626485,0.0],
+[0.2187,0.0816,0.0],
+[0.2070971,0.07712064,0.0],
+[0.1959232,0.07282552,0.0],
+[0.1851708,0.06871008,0.0],
+[0.1748323,0.06476976,0.0],
+[0.1649,0.061,0.0],
+[0.1553667,0.05739621,0.0],
+[0.14623,0.05395504,0.0],
+[0.13749,0.05067376,0.0],
+[0.1291467,0.04754965,0.0],
+[0.1212,0.04458,0.0],
+[0.1136397,0.04175872,0.0],
+[0.106465,0.03908496,0.0],
+[0.09969044,0.03656384,0.0],
+[0.09333061,0.03420048,0.0],
+[0.0874,0.032,0.0],
+[0.08190096,0.02996261,0.0],
+[0.07680428,0.02807664,0.0],
+[0.07207712,0.02632936,0.0],
+[0.06768664,0.02470805,0.0],
+[0.0636,0.0232,0.0],
+[0.05980685,0.02180077,0.0],
+[0.05628216,0.02050112,0.0],
+[0.05297104,0.01928108,0.0],
+[0.04981861,0.01812069,0.0],
+[0.04677,0.017,0.0],
+[0.04378405,0.01590379,0.0],
+[0.04087536,0.01483718,0.0],
+[0.03807264,0.01381068,0.0],
+[0.03540461,0.01283478,0.0],
+[0.0329,0.01192,0.0],
+[0.03056419,0.01106831,0.0],
+[0.02838056,0.01027339,0.0],
+[0.02634484,0.009533311,0.0],
+[0.02445275,0.008846157,0.0],
+[0.0227,0.00821,0.0],
+[0.02108429,0.007623781,0.0],
+[0.01959988,0.007085424,0.0],
+[0.01823732,0.006591476,0.0],
+[0.01698717,0.006138485,0.0],
+[0.01584,0.005723,0.0],
+[0.01479064,0.005343059,0.0],
+[0.01383132,0.004995796,0.0],
+[0.01294868,0.004676404,0.0],
+[0.0121292,0.004380075,0.0],
+[0.01135916,0.004102,0.0],
+[0.01062935,0.003838453,0.0],
+[0.009938846,0.003589099,0.0],
+[0.009288422,0.003354219,0.0],
+[0.008678854,0.003134093,0.0],
+[0.008110916,0.002929,0.0],
+[0.007582388,0.002738139,0.0],
+[0.007088746,0.002559876,0.0],
+[0.006627313,0.002393244,0.0],
+[0.006195408,0.002237275,0.0],
+[0.005790346,0.002091,0.0],
+[0.005409826,0.001953587,0.0],
+[0.005052583,0.00182458,0.0],
+[0.004717512,0.00170358,0.0],
+[0.004403507,0.001590187,0.0],
+[0.004109457,0.001484,0.0],
+[0.003833913,0.001384496,0.0],
+[0.003575748,0.001291268,0.0],
+[0.003334342,0.001204092,0.0],
+[0.003109075,0.001122744,0.0],
+[0.002899327,0.001047,0.0],
+[0.002704348,0.0009765896,0.0],
+[0.00252302,0.0009111088,0.0],
+[0.002354168,0.0008501332,0.0],
+[0.002196616,0.0007932384,0.0],
+[0.00204919,0.00074,0.0],
+[0.00191096,0.0006900827,0.0],
+[0.001781438,0.00064331,0.0],
+[0.00166011,0.000599496,0.0],
+[0.001546459,0.0005584547,0.0],
+[0.001439971,0.00052,0.0],
+[0.001340042,0.0004839136,0.0],
+[0.001246275,0.0004500528,0.0],
+[0.001158471,0.0004183452,0.0],
+[0.00107643,0.0003887184,0.0],
+[0.0009999493,0.0003611,0.0],
+[0.0009287358,0.0003353835,0.0],
+[0.0008624332,0.0003114404,0.0],
+[0.0008007503,0.0002891656,0.0],
+[0.000743396,0.0002684539,0.0],
+[0.0006900786,0.0002492,0.0],
+[0.0006405156,0.0002313019,0.0],
+[0.0005945021,0.0002146856,0.0],
+[0.0005518646,0.0001992884,0.0],
+[0.000512429,0.0001850475,0.0],
+[0.0004760213,0.0001719,0.0],
+[0.0004424536,0.0001597781,0.0],
+[0.0004115117,0.0001486044,0.0],
+[0.0003829814,0.0001383016,0.0],
+[0.0003566491,0.0001287925,0.0],
+[0.0003323011,0.00012,0.0],
+[0.0003097586,0.0001118595,0.0],
+[0.0002888871,0.0001043224,0.0],
+[0.0002695394,9.73356e-05,0.0],
+[0.0002515682,9.084587e-05,0.0],
+[0.0002348261,8.48e-05,0.0],
+[0.000219171,7.914667e-05,0.0],
+[0.0002045258,7.3858e-05,0.0],
+[0.0001908405,6.8916e-05,0.0],
+[0.0001780654,6.430267e-05,0.0],
+[0.0001661505,6e-05,0.0],
+[0.0001550236,5.598187e-05,0.0],
+[0.0001446219,5.22256e-05,0.0],
+[0.0001349098,4.87184e-05,0.0],
+[0.000125852,4.544747e-05,0.0],
+[0.000117413,4.24e-05,0.0],
+[0.0001095515,3.956104e-05,0.0],
+[0.0001022245,3.691512e-05,0.0],
+[9.539445e-05,3.444868e-05,0.0],
+[8.90239e-05,3.214816e-05,0.0],
+[8.307527e-05,3e-05,0.0],
+[7.751269e-05,2.799125e-05,0.0],
+[7.231304e-05,2.611356e-05,0.0],
+[6.745778e-05,2.436024e-05,0.0],
+[6.292844e-05,2.272461e-05,0.0],
+[5.870652e-05,2.12e-05,0.0],
+[5.477028e-05,1.977855e-05,0.0],
+[5.109918e-05,1.845285e-05,0.0],
+[4.767654e-05,1.721687e-05,0.0],
+[4.448567e-05,1.606459e-05,0.0],
+[4.150994e-05,1.499e-05,0.0],
+[3.873324e-05,1.398728e-05,0.0],
+[3.614203e-05,1.305155e-05,0.0],
+[3.372352e-05,1.217818e-05,0.0],
+[3.146487e-05,1.136254e-05,0.0],
+[2.935326e-05,1.06e-05,0.0],
+[2.737573e-05,9.885877e-06,0.0],
+[2.552433e-05,9.217304e-06,0.0],
+[2.379376e-05,8.592362e-06,0.0],
+[2.21787e-05,8.009133e-06,0.0],
+[2.067383e-05,7.4657e-06,0.0],
+[1.927226e-05,6.959567e-06,0.0],
+[1.79664e-05,6.487995e-06,0.0],
+[1.674991e-05,6.048699e-06,0.0],
+[1.561648e-05,5.639396e-06,0.0],
+[1.455977e-05,5.2578e-06,0.0],
+[1.357387e-05,4.901771e-06,0.0],
+[1.265436e-05,4.56972e-06,0.0],
+[1.179723e-05,4.260194e-06,0.0],
+[1.099844e-05,3.971739e-06,0.0],
+[1.025398e-05,3.7029e-06,0.0],
+[9.559646e-06,3.452163e-06,0.0],
+[8.912044e-06,3.218302e-06,0.0],
+[8.308358e-06,3.0003e-06,0.0],
+[7.745769e-06,2.797139e-06,0.0],
+[7.221456e-06,2.6078e-06,0.0],
+[6.732475e-06,2.43122e-06,0.0],
+[6.276423e-06,2.266531e-06,0.0],
+[5.851304e-06,2.113013e-06,0.0],
+[5.455118e-06,1.969943e-06,0.0],
+[5.085868e-06,1.8366e-06,0.0],
+[4.741466e-06,1.71223e-06,0.0],
+[4.420236e-06,1.596228e-06,0.0],
+[4.120783e-06,1.48809e-06,0.0],
+[3.841716e-06,1.387314e-06,0.0],
+[3.581652e-06,1.2934e-06,0.0],
+[3.339127e-06,1.20582e-06,0.0],
+[3.112949e-06,1.124143e-06,0.0],
+[2.902121e-06,1.048009e-06,0.0],
+[2.705645e-06,9.77058e-07,0.0],
+[2.522525e-06,9.1093e-07,0.0],
+[2.351726e-06,8.49251e-07,0.0],
+[2.192415e-06,7.91721e-07,0.0],
+[2.043902e-06,7.3809e-07,0.0],
+[1.905497e-06,6.8811e-07,0.0],
+[1.776509e-06,6.4153e-07,0.0],
+[1.656215e-06,5.9809e-07,0.0],
+[1.544022e-06,5.57575e-07,0.0],
+[1.43944e-06,5.19808e-07,0.0],
+[1.341977e-06,4.84612e-07,0.0],
+[1.251141e-06,4.5181e-07,0.0]
+];
+const LAMPS = {"D65":[300,5,[0.0341,1.6643,3.2945,11.7652,20.236,28.6447,37.0535,38.5011,39.9488,42.4302,44.9117,45.775,46.6383,49.3637,52.0891,51.0323,49.9755,52.3118,54.6482,68.7015,82.7549,87.1204,91.486,92.4589,93.4318,90.057,86.6823,95.7736,104.865,110.936,117.008,117.41,117.812,116.336,114.861,115.392,115.923,112.367,108.811,109.082,109.354,108.578,107.802,106.296,104.79,106.239,107.689,106.047,104.405,104.225,104.046,102.023,100,98.1671,96.3342,96.0611,95.788,92.2368,88.6856,89.3459,90.0062,89.8026,89.5991,88.6489,87.6987,85.4936,83.2886,83.4939,83.6992,81.863,80.0268,80.1207,80.2146,81.2462,82.2778,80.281,78.2842,74.0027,69.7213,70.6652,71.6091,72.979,74.349,67.9765,61.604,65.7448,69.8856,72.4863,75.087,69.3398,63.5927,55.0054,46.4182,56.6118,66.8054,65.0941,63.3828]],"A":[300,5,[0.930483,1.12821,1.35769,1.62219,1.92508,2.2698,2.65981,3.09861,3.58968,4.13648,4.74238,5.4107,6.14462,6.9472,7.82135,8.7698,9.7951,10.8996,12.0853,13.3543,14.708,16.148,17.6753,19.2907,20.995,22.7883,24.6709,26.6425,28.7027,30.8508,33.0859,35.4068,37.8121,40.3002,42.8693,45.5174,48.2423,51.0418,53.9132,56.8539,59.8611,62.932,66.0635,69.2525,72.4959,75.7903,79.1326,82.5193,85.947,89.4124,92.912,96.4423,100,103.582,107.184,110.803,114.436,118.08,121.731,125.386,129.043,132.697,136.346,139.988,143.618,147.235,150.836,154.418,157.979,161.516,165.028,168.51,171.963,175.383,178.769,182.118,185.429,188.701,191.931,195.118,198.261,201.359,204.409,207.411,210.365,213.268,216.12,218.92,221.667,224.361,227,229.585,232.115,234.589,237.008,239.37,241.675]],"LED-B3":[380,5,[0,0,0.01,0.02,0.05,0.11,0.25,0.56,1.2,2.37,4.24,7.17,12.11,17.7,18.87,14.58,9.9,7.53,6.02,5.11,5.17,5.82,6.77,7.88,8.94,9.82,10.52,11.06,11.51,11.93,12.37,12.83,13.31,13.79,14.26,14.68,15.08,15.42,15.72,15.97,16.18,16.37,16.5,16.55,16.5,16.32,16,15.54,14.96,14.27,13.48,12.62,11.71,10.78,9.85,8.93,8.04,7.2,6.42,5.69,5.02,4.42,3.88,3.39,2.95,2.56,2.22,1.92,1.65,1.43,1.23,1.06,0.91,0.78,0.68,0.58,0.5,0.43,0.37,0.32,0.28]]};
+
+const $=id=>document.getElementById(id), clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+const ns='http://www.w3.org/2000/svg', n=CMF.length, wave=Array.from({length:n},(_,i)=>360+i);
+const stack={soap:[1.33,1],glass:[1.46,1.52],ar:[Math.sqrt(1.52),1.52],high:[2.25,1.52]};
+const uv=(x,y)=>{const q=3-2*x+12*y;return [4*x/q,9*y/q]};
+function reflectance(c,a,b){return (a*a+b*b+2*a*b*c)/(1+(a*b)**2+2*a*b*c)}
+function lamp(k,i){
+ const [start,step,p]=LAMPS[k],u=(wave[i]-start)/step;
+ if(u<0||u>p.length-1)return 0;
+ const j=Math.floor(u),f=u-j;return (1-f)*p[j]+f*(p[j+1]??p[j]);
+}
+function model(nf,nb,key){
+ const a=(1-nf)/(1+nf),b=(nf-nb)/(nf+nb),q=4*Math.PI*nf;
+ let yWhite=0;
+ const data=wave.map((l,i)=>{const L=lamp(key,i),[x,y,z]=CMF[i];yWhite+=L*y;return [q/l,L*x,L*y,L*z]});
+ return {nf,nb,key,a,b,q,data,yWhite,id:[nf,nb,key].join('/')};
+}
+function signal(m,d){
+ let X=0,Y=0,Z=0;
+ for(let i=0;i<n;i++){
+  const [q,sx,sy,sz]=m.data[i],r=reflectance(Math.cos(q*d),m.a,m.b);
+  X+=r*sx;Y+=r*sy;Z+=r*sz;
+ }
+ const t=X+Y+Z;if(Y/m.yWhite<1e-12||!(t>0))return null;
+ return {x:X/t,y:Y/t,brightness:Y/m.yWhite};
+}
+function hexOf(x,y){
+ const z=1-x-y;
+ const v=[3.2409699419*x-1.5373831776*y-.4986107603*z,-.9692436363*x+1.8759675015*y+.0415550574*z,.0556300797*x-.2039769589*y+1.0569715142*z], max=Math.max(...v);
+ return '#'+v.map(c=>{c=clamp(c/max,0,1);return Math.round(255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)).toString(16).padStart(2,'0')}).join('').toUpperCase();
+}
+function fromHex(s){
+ if(!/^#[\da-f]{6}$/i.test(s))return null;
+ const [r,g,b]=[1,3,5].map(i=>{const a=parseInt(s.slice(i,i+2),16)/255;return a<=.04045?a/12.92:((a+.055)/1.055)**2.4});
+ const X=.4123907993*r+.3575843394*g+.1804807884*b,Y=.2126390059*r+.7151686788*g+.0721923154*b,Z=.0193308187*r+.1191947798*g+.9505321522*b,t=X+Y+Z;
+ return t?{x:X/t,y:Y/t}:null;
+}
+function sweep(m,targ,lo,hi,tol){
+ const target=uv(targ.x,targ.y),scores=[];
+ let best=null,band=null;const bands=[];
+ for(let d=lo;d<=hi;d++){
+  const s=signal(m,d);
+  const dist=s?Math.hypot(...uv(s.x,s.y).map((v,i)=>v-target[i])):null;
+  scores.push([d,dist]);
+  if(dist!==null&&(!best||dist<best.dist))best={d,dist,s};
+  if(dist!==null&&dist<=tol){
+    if(!band){band={lo:d,hi:d,best:{d,dist,s}};bands.push(band)}
+    band.hi=d;if(dist<band.best.dist - 1e-12)band.best={d,dist,s};
+  }else band=null;
+ }
+ return {scores,best,bands};
+}
+const el=(into,name,attrs,value)=>{const e=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(value!==undefined)e.textContent=value;into.append(e);return e};
+const t=(p,x,y,text,anchor='middle')=>el(p,'text',{x,y,fill:'#bdc9db','font-size':12,'text-anchor':anchor},text);
+const line=(p,x1,y1,x2,y2,extra={})=>el(p,'line',{x1,y1,x2,y2,stroke:'#30435a',...extra});
+function axes(svg,l,h,top,fn,labelY,labelX){
+ svg.replaceChildren();
+ const x=v=>57+465*(v-l)/(h-l),y=v=>163-144*v/top;
+ el(svg,'rect',{x:57,y:19,width:465,height:144,fill:'#0a1421',rx:4});
+ for(let j=0;j<=4;j++){
+  const a=l+(h-l)*j/4,b=top*j/4;
+  line(svg,x(a),19,x(a),163);line(svg,57,y(b),522,y(b));
+  t(svg,x(a),181,Math.round(a));t(svg,50,y(b)+4,fn(b),'end');
+ }
+ t(svg,64,13,labelY,'start');
+ t(svg,290,201,labelX);
+ return {x,y};
+}
+function trace(svg,points,x,y,color){
+ let connected=false,d='';
+ for(const [a,b] of points){
+  if(b===null){connected=false;continue}
+  d+=(connected?'L':'M')+x(a).toFixed(1)+','+y(b).toFixed(1)+' ';connected=true;
+ }
+ if(d)el(svg,'path',{d,fill:'none',stroke:color,'stroke-width':2.2,'stroke-linejoin':'round'});
+}
+let current, sample, currentD=300, scanned=null, mark=null;
+const swatch=(id,c)=>{const v=$(id);v.style.backgroundColor=c??'#101010';v.setAttribute('aria-label',c?'Color '+c:'No color available')};
+function params(){
+ const f=$('nf').valueAsNumber,s=$('ns').valueAsNumber;
+ if(!Number.isFinite(f)||!Number.isFinite(s)||f<1||s<1||f>3||s>3)return null;
+ return model(f,s,$('lamp').value);
+}
+function drawForward(){
+ const m=params();current=m;if(!m){$('forward-meta').textContent='Enter valid indices from 1 to 3.';swatch('swatch',null);$('spectrum').replaceChildren();return}
+ const s=signal(m,currentD);
+ const spec=wave.map(l=>[l,100*reflectance(Math.cos(m.q*currentD/l),m.a,m.b)]),mx=Math.max(...spec.map(p=>p[1]));
+ const tm=mx<=5?5:mx<=10?10:mx<=25?25:mx<=50?50:100;
+ const {x,y}=axes($('spectrum'),360,830,tm,v=>v.toFixed(v===Math.round(v)?0:1),'Reflectance (%)','Wavelength (nm)');
+ trace($('spectrum'),spec,x,y,'#76eadb');
+ swatch('swatch',s?hexOf(s.x,s.y):null);
+ $('forward-meta').textContent=s?'x '+s.x.toFixed(4)+' · y '+s.y.toFixed(4)+' · '+(100*s.brightness).toFixed(2)+'% relative photopic reflectance':'No reflected signal: chromaticity is undefined.';
+}
+function setThickness(d){currentD=clamp(Math.round(d),0,2500);$('d').value=currentD;$('dn').value=currentD;drawForward();if(scanned)drawError(scanned)}
+function readTarget(){
+ const kind=$('kind').value;
+ if(kind==='sample')return sample;
+ if(kind==='rgb')return fromHex($('target-rgb').value);
+ const x=$('tx').valueAsNumber,y=$('ty').valueAsNumber;
+ return Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>0&&x+y<=1?{x,y}:null;
+}
+function showTarget(){
+ const k=$('kind').value,s=readTarget();
+ $('xy-entry').hidden=k!=='xy';$('rgb-entry').hidden=k!=='rgb';$('reveal').hidden=k!=='sample'||!sample?.mystery;
+ swatch('target-swatch',s?(k==='rgb'?$('target-rgb').value:hexOf(s.x,s.y)):null);
+ const caption=s?'x '+s.x.toFixed(4)+' · y '+s.y.toFixed(4)+(k==='rgb'?' · sRGB input converted assuming the sRGB standard.':''):(k==='sample'?'Capture a reflected color or load the mystery sample.':'Enter a valid chromaticity or nonblack color.');
+ $('target-meta').textContent=caption+(k==='sample'&&s&&s.modelId!==current?.id?' Target was captured using a different stack or light source.':'');
+}
+function invalidate(){scanned=null;mark=null;$('error-plot').replaceChildren();$('matches').replaceChildren();$('result').textContent='Select Find thicknesses to update the search.'}
+function drawError(o){
+ const max=Math.max(o.tol*1.4,...o.scores.map(v=>v[1]??0)),cap=Math.min(max,Math.max(.018,5*o.tol,o.best.dist*1.25));
+ const svg=$('error-plot'),{x,y}=axes(svg,o.lo,o.hi,cap,v=>v.toFixed(3),'Δu′v′ mismatch','Trial thickness (nm)');
+ for(const a of o.bands){
+  const xx=x(a.lo), width=Math.max(1.6,x(a.hi)-xx);
+  el(svg,'rect',{x:Math.min(xx,522-width),y:19,width,height:144,fill:'#76eadb',opacity:.16});
+ }
+ line(svg,57,y(o.tol),522,y(o.tol),{stroke:'#ffda95','stroke-dasharray':'5 4'});
+ trace(svg,o.scores.map(([a,b])=>[a,b===null?null:Math.min(cap,b)]),x,y,'#76eadb');
+ if(currentD>=o.lo&&currentD<=o.hi)line(svg,x(currentD),19,x(currentD),163,{stroke:'#c0c8f9','stroke-dasharray':'2 5'});
+ if(mark)el(svg,'circle',{cx:x(mark.d),cy:y(Math.min(cap,mark.dist)),r:4.5,fill:'#ffda95'});
+}
+function run(){
+ invalidate();showTarget();
+ const lo=$('lo').valueAsNumber,hi=$('hi').valueAsNumber,tol=Number($('tol').value),target=readTarget();
+ if(!current||!target||!Number.isInteger(lo)||!Number.isInteger(hi)||lo<0||hi>2500||lo>=hi){$('result').textContent='Set a valid target and a search range with two different bounds between 0 and 2500 nm.';return}
+ const o={...sweep(current,target,lo,hi,tol),lo,hi,tol};
+ if(!o.best){$('result').textContent='This stack produces no usable reflected color in the search range.';return}
+ scanned=o;mark=o.best;drawError(o);
+ const dists=o.scores.filter(v=>v[1]!==null).map(v=>v[1]),flat=Math.max(...dists)-Math.min(...dists)<1e-9;
+ $('result').textContent=flat?(o.bands.length?'Color is insensitive to thickness here: the whole tested range matches.':'Color is insensitive to thickness here, and it does not match the target.'):(o.bands.length?o.bands.length+' matching thickness '+(o.bands.length===1?'band':'bands')+' at this tolerance. Grid spacing: 1 nm.':'No candidate meets this tolerance. The closest result is shown as a reference.');
+ if(flat)return;
+ const nearby=o.bands.length?o.bands.map(b=>({...b,matching:true})).sort((a,b)=>a.best.dist-b.best.dist||a.lo-b.lo):[{lo:o.best.d,hi:o.best.d,best:o.best,matching:false}];
+ for(const item of nearby){
+   const li=document.createElement('li'),name=document.createElement('div'),title=document.createElement('strong'),note=document.createElement('small'),but=document.createElement('button');
+   title.textContent=item.matching?(item.lo===item.hi?item.lo+' nm':item.lo+'–'+item.hi+' nm'):item.best.d+' nm · outside tolerance';
+   note.textContent='Best grid match: '+item.best.d+' nm · Δu′v′ '+item.best.dist.toFixed(5);
+   name.append(title,note);but.textContent='Test '+item.best.d+' nm';but.type='button';but.onclick=()=>{mark=item.best;setThickness(item.best.d)};
+   li.append(name,but);$('matches').append(li);
+ }
+}
+function capture(useMystery){
+ if(!current)return;
+ if(useMystery){
+  $('film').value='soap';$('lamp').value='D65';[$('nf').value,$('ns').value]=stack.soap;drawForward();
+  $('lo').value=0;$('hi').value=2500;$('tol').value='.004';
+ }
+ const d=useMystery?540:currentD,s=signal(current,d);
+ if(!s){$('result').textContent='No color to capture: there is no reflected signal.';return}
+ sample={...s,mystery:useMystery,d,modelId:current.id};$('kind').value='sample';
+ $('reveal').textContent='Reveal mystery thickness';run();
+}
+function updateModel(){drawForward();showTarget();invalidate()}
+$('film').addEventListener('change',()=>{
+ const p=stack[$('film').value];if(p){$('nf').value=p[0].toFixed(4);$('ns').value=p[1].toFixed(4)}updateModel()
+});
+for(const id of ['nf','ns'])$(id).addEventListener('input',()=>{$('film').value='custom';updateModel()});
+$('lamp').addEventListener('change',updateModel);
+$('d').addEventListener('input',e=>setThickness(e.target.valueAsNumber));
+$('dn').addEventListener('change',e=>setThickness(Number.isFinite(e.target.valueAsNumber)?e.target.valueAsNumber:currentD));
+for(const id of ['kind','tx','ty','target-rgb','lo','hi','tol'])$(id).addEventListener('change',()=>{showTarget();invalidate()});
+$('capture').addEventListener('click',()=>capture(false));
+$('mystery').addEventListener('click',()=>capture(true));
+$('find').addEventListener('click',run);
+$('reveal').addEventListener('click',()=>{$('reveal').textContent='Mystery thickness: '+sample.d+' nm'});
+drawForward();showTarget();
+
+})();
+</script></body></html>
