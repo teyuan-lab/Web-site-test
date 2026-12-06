@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thin-Film Color Lab · Optics Lab</title>
 <style>
-:root{color-scheme:dark;--bg:#0a111c;--panel:#111c2b;--line:#2b3d53;--text:#f2f7ff;--muted:#bdc9db;--gold:#ffda95;--cyan:#73eadf;font:16px/1.52 system-ui,sans-serif;background:var(--bg);color:var(--text)}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:1.2rem clamp(.9rem,4vw,2.4rem) 3rem}a{color:var(--gold);text-underline-offset:.2em}header{margin:1.5rem 0}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2rem,5.5vw,3.8rem);letter-spacing:-.05em;line-height:1.06;margin:.3rem 0 .65rem}h2{font-size:1.3rem}h3{font-size:1rem}header p,.hint,figcaption,footer{color:var(--muted)}header p{max-width:65ch}.kicker{font-weight:750;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,2vw,1.2rem)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.65rem 0}.row strong{margin-right:.25rem}.row input[type=range]{flex:1 1 135px;min-width:100px}.field{display:grid;gap:.16rem;flex:1 1 125px;min-width:0}.field span{color:var(--muted);font-size:.85rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.two label{min-width:0}input,select,button{font:inherit;color:var(--text);background:#1a2b42;border:1px solid var(--line);border-radius:.52rem;min-height:44px;padding:.45rem .55rem;max-width:100%}input[type=number]{width:100%}input[type=range]{min-height:32px;padding:0;accent-color:var(--gold)}button,select,input[type=color]{cursor:pointer}button:hover{border-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.bar-panel{margin:.9rem 0 .7rem;padding:.65rem;border:1px solid var(--line);border-radius:.7rem;background:#0d1725}.bar-panel .row{margin:.35rem 0}.bar-panel input[type=checkbox]{min-height:auto;accent-color:var(--gold)}.bar-panel svg{cursor:crosshair}.bar-key{display:flex;flex-wrap:wrap;gap:.35rem .75rem}.bar-key span{white-space:nowrap}.bar-key b{color:var(--gold)}.pin-list{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}.pin-list button{border-left:4px solid var(--pin);font-size:.8rem;min-height:36px}.bar-match-note{color:#ffda95}.bar-controls button{font-size:.85rem} .cie-panel{margin-top:.65rem;padding-top:.55rem;border-top:1px solid var(--line)}.cie-plot{max-width:25rem;margin:auto}.cie-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.2rem 0 .45rem}.cie-current,.cie-target{display:inline-block;width:.72rem;height:.72rem;margin-right:.35rem;vertical-align:baseline}.cie-current{background:#76eadb;border-radius:50%}.cie-target{border:2px solid #ffda95;transform:rotate(45deg);width:.65rem;height:.65rem}.pic-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.pic-box{min-width:0;padding:.55rem;border:1px solid var(--line);border-radius:.6rem}.pic-box canvas{display:block;width:100%;height:auto;background:#0b1421;margin:.35rem 0}.pic-mini{height:.65rem;border-radius:.2rem;background:linear-gradient(90deg,#2b3ea5,#00a7b7,#61d28a,#ffd169,#f56555)}.pic-ranges{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin:.45rem 0}.pic-csv{margin:.4rem 0;display:inline-block}.img-legend span{display:inline-block;margin-right:.8rem}@media(max-width:660px){.pic-ranges{grid-template-columns:repeat(2,1fr)}}@media(max-width:490px){.pic-grid{grid-template-columns:1fr}}.slice-canvas{position:relative;margin:.35rem 0}.slice-canvas canvas{margin:0;cursor:crosshair}.slice-canvas svg{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}.slice-panel{margin-top:.85rem;padding:.65rem;border:1px solid var(--line);border-radius:.7rem}.slice-panel .row{margin:.4rem 0}.slice-panel input[type=range]{flex:1 1 110px}.slice-key{display:flex;flex-wrap:wrap;gap:0 .9rem}.slice-key b{margin-right:.25rem}.slice-valid{color:var(--cyan)}.slice-prior{color:#efabe8}.slice-true{color:#f2f7ff}button.primary{color:#171108;background:var(--gold);border-color:var(--gold);font-weight:700}.hint,figcaption{font-size:.84rem}.badge{font: .78rem ui-monospace,monospace;color:var(--gold);min-width:5rem;text-align:right}.swatch{height:4.85rem;border:.35rem solid #24354a;border-radius:.7rem;background:#111}.small-swatch{width:2.35rem;height:2.05rem;border:1px solid #8793a5;border-radius:.3rem;display:inline-block;vertical-align:middle}.target{border:1px solid var(--line);border-radius:.65rem;background:#0d1725;padding:.6rem}.target .row{margin:.25rem 0}.target input[type=number]{width:6rem}.target input[type=color]{width:3.1rem;padding:.25rem}.plot{width:100%;height:auto;display:block}.figure{margin:.55rem 0}.status{min-height:1.3em;color:var(--gold);margin:.55rem 0;font-size:.91rem}.matches{max-height:16rem;overflow:auto;list-style:none;padding:0;margin:.4rem 0}.matches li{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem;padding:.38rem 0}.matches li small{display:block;color:var(--muted)}.matches li button{font-size:.85rem}.limit{margin-top:1rem}.limit p+ p{margin-top:.65rem}.eq{display:block;background:#0b1523;border-radius:.45rem;margin:.7rem 0;padding:.65rem;overflow:auto;white-space:nowrap;font-family:ui-monospace,monospace}.meta{font-variant-numeric:tabular-nums}.warn{color:var(--gold)}[hidden]{display:none!important}footer{margin-top:.95rem;font-size:.8rem}@media(max-width:820px){.grid{grid-template-columns:1fr}}@media(max-width:420px){.target input[type=number]{width:5.2rem}}
+:root{color-scheme:dark;--bg:#0a111c;--panel:#111c2b;--line:#2b3d53;--text:#f2f7ff;--muted:#bdc9db;--gold:#ffda95;--cyan:#73eadf;font:16px/1.52 system-ui,sans-serif;background:var(--bg);color:var(--text)}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:1.2rem clamp(.9rem,4vw,2.4rem) 3rem}a{color:var(--gold);text-underline-offset:.2em}header{margin:1.5rem 0}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2rem,5.5vw,3.8rem);letter-spacing:-.05em;line-height:1.06;margin:.3rem 0 .65rem}h2{font-size:1.3rem}h3{font-size:1rem}header p,.hint,figcaption,footer{color:var(--muted)}header p{max-width:65ch}.kicker{font-weight:750;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,2vw,1.2rem)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.65rem 0}.row strong{margin-right:.25rem}.row input[type=range]{flex:1 1 135px;min-width:100px}.field{display:grid;grid-template-columns:minmax(0,1fr);gap:.16rem;flex:1 1 125px;min-width:0}.field span{color:var(--muted);font-size:.85rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.two label{min-width:0}input,select,button{font:inherit;color:var(--text);background:#1a2b42;border:1px solid var(--line);border-radius:.52rem;min-height:44px;padding:.45rem .55rem;max-width:100%}input[type=number]{width:100%}input[type=range]{min-height:32px;padding:0;accent-color:var(--gold)}button,select,input[type=color]{cursor:pointer}button:hover{border-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.bar-panel{margin:.9rem 0 .7rem;padding:.65rem;border:1px solid var(--line);border-radius:.7rem;background:#0d1725}.bar-panel .row{margin:.35rem 0}.bar-panel input[type=checkbox]{min-height:auto;accent-color:var(--gold)}.bar-panel svg{cursor:crosshair}.bar-key{display:flex;flex-wrap:wrap;gap:.35rem .75rem}.bar-key span{white-space:nowrap}.bar-key b{color:var(--gold)}.pin-list{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}.pin-list button{border-left:4px solid var(--pin);font-size:.8rem;min-height:36px}.bar-match-note{color:#ffda95}.bar-controls button{font-size:.85rem} .cie-panel{margin-top:.65rem;padding-top:.55rem;border-top:1px solid var(--line)}.cie-plot{max-width:25rem;margin:auto}.cie-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.2rem 0 .45rem}.cie-current,.cie-target{display:inline-block;width:.72rem;height:.72rem;margin-right:.35rem;vertical-align:baseline}.cie-current{background:#76eadb;border-radius:50%}.cie-target{border:2px solid #ffda95;transform:rotate(45deg);width:.65rem;height:.65rem}.pic-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.pic-box{min-width:0;padding:.55rem;border:1px solid var(--line);border-radius:.6rem}.pic-box canvas{display:block;width:100%;height:auto;background:#0b1421;margin:.35rem 0}.pic-mini{height:.65rem;border-radius:.2rem;background:linear-gradient(90deg,#2b3ea5,#00a7b7,#61d28a,#ffd169,#f56555)}.pic-ranges{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin:.45rem 0}.pic-csv{margin:.4rem 0;display:inline-block}.img-legend span{display:inline-block;margin-right:.8rem}@media(max-width:660px){.pic-ranges{grid-template-columns:repeat(2,1fr)}}@media(max-width:490px){.pic-grid{grid-template-columns:1fr}}.slice-canvas{position:relative;margin:.35rem 0}.slice-canvas canvas{margin:0;cursor:crosshair}.slice-canvas svg{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}.slice-panel{margin-top:.85rem;padding:.65rem;border:1px solid var(--line);border-radius:.7rem}.slice-panel .row{margin:.4rem 0}.slice-panel input[type=range]{flex:1 1 110px}.slice-key{display:flex;flex-wrap:wrap;gap:0 .9rem}.slice-key b{margin-right:.25rem}.slice-valid{color:var(--cyan)}.slice-prior{color:#efabe8}.slice-true{color:#f2f7ff}button.primary{color:#171108;background:var(--gold);border-color:var(--gold);font-weight:700}.hint,figcaption{font-size:.84rem}.badge{font: .78rem ui-monospace,monospace;color:var(--gold);min-width:5rem;text-align:right}.swatch{height:4.85rem;border:.35rem solid #24354a;border-radius:.7rem;background:#111}.small-swatch{width:2.35rem;height:2.05rem;border:1px solid #8793a5;border-radius:.3rem;display:inline-block;vertical-align:middle}.target{border:1px solid var(--line);border-radius:.65rem;background:#0d1725;padding:.6rem}.target .row{margin:.25rem 0}.target input[type=number]{width:6rem}.target input[type=color]{width:3.1rem;padding:.25rem}.plot{width:100%;height:auto;display:block}.figure{margin:.55rem 0}.status{min-height:1.3em;color:var(--gold);margin:.55rem 0;font-size:.91rem}.matches{max-height:16rem;overflow:auto;list-style:none;padding:0;margin:.4rem 0}.matches li{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem;padding:.38rem 0}.matches li small{display:block;color:var(--muted)}.matches li button{font-size:.85rem}.limit{margin-top:1rem}.limit p+ p{margin-top:.65rem}.eq{display:block;background:#0b1523;border-radius:.45rem;margin:.7rem 0;padding:.65rem;overflow:auto;white-space:nowrap;font-family:ui-monospace,monospace}.meta{font-variant-numeric:tabular-nums}.warn{color:var(--gold)}[hidden]{display:none!important}footer{margin-top:.95rem;font-size:.8rem}@media(max-width:820px){.grid{grid-template-columns:1fr}}@media(max-width:420px){.target input[type=number]{width:5.2rem}}
+.cloud-check{display:inline-flex;align-items:center;gap:.38rem;white-space:normal}.cloud-check input{margin:0;min-height:0;width:1rem;height:1rem;flex:none}#cloud-plot{display:block;width:100%;height:clamp(310px,44vw,460px);border:1px solid var(--line);border-radius:.55rem;touch-action:none;cursor:grab;background:#0b1421}#cloud-plot:active{cursor:grabbing}#cloud-plot:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 </style></head><body><main>
 <a href="../#wave">← Optics Lab</a>
 <header><div class="kicker">Wave optics · Thin-film interference</div><h1>Thin-Film Color Lab</h1><p>Change the film thickness to see its reflected color. Then work backwards: can one color tell you how thick the film is?</p><p><a href="#picture-lab">Jump to picture → thickness map ↓</a></p></header>
@@ -63,6 +64,14 @@
 <svg class="plot" id="slice-graph" viewBox="0 0 540 207" role="img" aria-label="Estimated thickness along the selected cut"></svg>
 <p class="hint slice-key"><span><b class="slice-valid">●</b>Single matching band</span><span><b class="slice-prior">◆</b>Branch selected by prior</span><span id="slice-true-key" hidden><b class="slice-true">┄</b>Simulated truth</span></p>
 <p class="hint" id="slice-report" aria-live="polite"></p>
+</section>
+<section id="cloud-panel" class="slice-panel" aria-labelledby="cloud-title" hidden>
+<h3 id="cloud-title">3D thickness point cloud</h3>
+<p class="hint" id="cloud-help">Drag with a mouse or one finger to rotate. Use the arrow keys when the plot has focus. X/Y are image positions; height is film thickness in nm. Height is visually exaggerated.</p>
+<div class="row"><button id="cloud-reset" type="button">Reset view</button><button id="cloud-top" type="button">Top view</button><label for="cloud-zoom">Zoom</label><input id="cloud-zoom" type="range" min="0.7" max="1.8" step="0.05" value="1"><label class="cloud-check"><input id="cloud-prior" type="checkbox" checked> Show prior-selected points</label></div>
+<canvas id="cloud-plot" role="img" tabindex="0" aria-label="Rotatable 3D thickness point cloud" aria-describedby="cloud-help cloud-report"></canvas>
+<p class="hint slice-key"><span>● Color = thickness (same scale as 2D)</span><span><b class="slice-prior">◆</b>Prior-selected</span><span><b class="slice-true">┄</b>Selected cut</span></p>
+<p class="hint" id="cloud-report" aria-live="polite"></p>
 </section>
 <p class="hint">Color fitting uses a 1 nm grid for the simulated picture and a 5 nm grid for photos. Grid spacing is not measurement accuracy. Vertical drainage is a prior, not a measurement; it favors an upward-to-downward increasing thickness profile and marks ambiguous solutions. Real absolute thickness needs a known illumination spectrum, camera color calibration, known indices and view angle, and independent evidence to select interference order.</p>
 </section>
@@ -866,6 +875,104 @@ $('reveal').addEventListener('click',()=>{$('reveal').textContent='Mystery thick
 
 const ph=$('pic-in'),mh=$('pic-map'),W=240,H=150,dx=5;
 let picture=null,simulatedTruth=null,mapURL=null,showTruth=false,loadSeq=0,profileFit=null;
+const cloud=$('cloud-plot');
+const cloudDefault={az:-.52,el:.94};
+let cloudAz=cloudDefault.az,cloudEl=cloudDefault.el,cloudFrame=0,cloudDrag=null,cloudCache=null;
+function queueCloud(){if(!cloudFrame)cloudFrame=requestAnimationFrame(()=>{cloudFrame=0;renderCloud()})}
+function getCloudData(fit,truth){
+ if(cloudCache?.fit===fit&&cloudCache.truth===truth)return cloudCache;
+ const {o,max}=fit;
+ const pts=[];
+ let unique=0,prior=0,missing=0;
+ for(const p of o.results){
+  const d=truth?simulatedTruth[p.i]:p.d, mode=!truth&&p.flag==='prior_selected';
+  if(!Number.isFinite(d)){missing++;continue}
+  if(mode)prior++;else unique++;
+  pts.push({x:p.x,y:p.y,z:d,mode,color:'rgb('+heat(d,max).join(',')+')'});
+ }
+ return cloudCache={fit,truth,pts,unique,prior,missing};
+}
+function renderCloud(){
+ if(!profileFit||$('cloud-panel').hidden)return;
+ const {roi,max}=profileFit, [left,right,top,bottom]=roi;
+ const truth=Boolean(showTruth&&simulatedTruth), includePrior=$('cloud-prior').checked&&!truth;
+ const data=getCloudData(profileFit,truth), vertical=$('slice-dir').value==='vertical', pos=+$('slice-pos').value;
+ const width=cloud.clientWidth,height=cloud.clientHeight;if(!width||!height)return;
+ const ratio=Math.min(2,window.devicePixelRatio||1), w=Math.round(width*ratio),h=Math.round(height*ratio);
+ if(cloud.width!==w||cloud.height!==h){cloud.width=w;cloud.height=h}
+ const c=cloud.getContext('2d');c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,width,height);
+ const scale=Math.min((width-28)/Math.hypot(1,H/W),(height-40)/1.32)*.94*Number($('cloud-zoom').value);
+ const ax=Math.cos(cloudAz),ay=Math.sin(cloudAz),up=Math.sin(cloudEl),forward=Math.cos(cloudEl);
+ const project=(x,y,z)=>{
+   const X=x/W-.5,Y=(y-H/2)/W,Z=.64*z/max-.32,t=ay*X+ax*Y;
+   return [width/2+scale*(ax*X-ay*Y),height/2+scale*(up*t-forward*Z),forward*t+up*Z];
+ };
+ const edge=(a,b,color='#526781',dash=[])=>{
+   const q=project(...a),r=project(...b);
+   c.strokeStyle=color;c.setLineDash(dash);c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(r[0],r[1]);c.stroke();c.setLineDash([]);
+ };
+ for(let j=0;j<=4;j++){
+   edge([W*j/4,0,0],[W*j/4,H,0],'#293c52');
+   edge([0,H*j/4,0],[W,H*j/4,0],'#293c52');
+ }
+ edge([0,0,0],[W,0,0]);edge([0,0,0],[0,H,0]);
+ edge([0,0,0],[0,0,max],'#8facc5');
+ c.font='11px system-ui';c.fillStyle='#c1d4e7';
+ const label=(s,p,dx,dy)=>{const q=project(...p);c.fillText(s,q[0]+dx,q[1]+dy)};
+ label('X',[W,0,0],3,1);label('Y',[0,H,0],3,1);
+ if(cloudEl<1.42){
+   for(const k of [.25,.5,.75,1])edge([0,0,max*k],[W*.017,0,max*k],'#8facc5');
+   label(max+' nm',[0,0,max],4,-4);label(String(max/2),[0,0,max/2],6,3);label('0',[0,0,0],4,13);
+ }
+ const p1=vertical?[pos+.5,top,0]:[left,pos+.5,0],p2=vertical?[pos+.5,bottom,0]:[right,pos+.5,0];
+ edge(p1,p2,'#e4edf7',[5,4]);
+ const eligible=data.pts.filter(p=>!p.mode||includePrior),points=[];
+ const onCut=p=>vertical?p.x===pos:p.y===pos;
+ // Keep every cut sample; downsample only the displayed cloud on very dense plots.
+ // The 2D map, cross-section and CSV retain all fitted samples.
+ const rest=eligible.filter(p=>!onCut(p)), cap=14000;
+ const skip=rest.length>cap?rest.length/cap:1;
+ for(let i=0;i<Math.min(rest.length,cap);i++){const p=rest[Math.floor(i*skip)];points.push({p,q:project(p.x+.5,p.y+.5,p.z),cut:false})}
+ for(const p of eligible)if(onCut(p))points.push({p,q:project(p.x+.5,p.y+.5,p.z),cut:true});
+ points.sort((a,b)=>a.q[2]-b.q[2]);
+ const size=points.length>9000?1.65:points.length>2500?2.05:3;
+ for(const {p,q:[x,y],cut} of points){
+   if(cut){c.fillStyle='#f3f8ff';c.fillRect(x-size/2-.8,y-size/2-.8,size+1.6,size+1.6)}
+   if(p.mode){c.fillStyle='#efabe8';const r=size*.78;c.beginPath();c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath();c.fill()}
+   else {c.fillStyle=p.color;c.fillRect(x-size/2,y-size/2,size,size)}
+ }
+ const count=n=>n.toLocaleString('en-US');
+ const s=truth?count(data.unique)+' simulated truth points.':count(data.unique)+' single-band · '+count(data.prior)+' prior-selected'+(includePrior?'': ' (hidden)')+' · '+count(data.missing)+' without estimate (not plotted).';
+ const status=s+(eligible.length>points.length?' Displaying '+count(points.length)+' of '+count(eligible.length)+' points; all estimates are in the map and CSV.':'');
+ if($('cloud-report').textContent!==status)$('cloud-report').textContent=status;
+ if(!eligible.length){c.fillStyle='#d4dfec';c.font='14px system-ui';c.textAlign='center';c.fillText('No thickness estimates to display',width/2,height/2);c.textAlign='start'}
+}
+function resetCloudView(){cloudAz=cloudDefault.az;cloudEl=cloudDefault.el;$('cloud-zoom').value=1;queueCloud()}
+$('cloud-reset').addEventListener('click',resetCloudView);
+$('cloud-top').addEventListener('click',()=>{cloudAz=0;cloudEl=Math.PI/2;queueCloud()});
+$('cloud-zoom').addEventListener('input',queueCloud);
+$('cloud-prior').addEventListener('change',queueCloud);
+cloud.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ cloud.setPointerCapture(e.pointerId);cloudDrag={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+cloud.addEventListener('pointermove',e=>{
+ if(cloudDrag?.id!==e.pointerId)return;
+ cloudAz-=(e.clientX-cloudDrag.x)*.012;
+ cloudEl=clamp(cloudEl-(e.clientY-cloudDrag.y)*.012,-1.15,Math.PI/2);
+ cloudDrag={id:e.pointerId,x:e.clientX,y:e.clientY};queueCloud();
+});
+cloud.addEventListener('lostpointercapture',()=>{cloudDrag=null});
+cloud.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;
+ e.preventDefault();
+ if(e.key==='Home'){resetCloudView();return}
+ if(e.key==='ArrowLeft')cloudAz+=.14;if(e.key==='ArrowRight')cloudAz-=.14;
+ if(e.key==='ArrowUp')cloudEl=clamp(cloudEl+.14,-1.15,Math.PI/2);
+ if(e.key==='ArrowDown')cloudEl=clamp(cloudEl-.14,-1.15,Math.PI/2);
+ queueCloud();
+});
+new ResizeObserver(queueCloud).observe(cloud);
 function centerSlice(){
  if(!profileFit)return;
  const r=profileFit.roi,vertical=$('slice-dir').value==='vertical',s=$('slice-pos');
@@ -901,9 +1008,10 @@ function renderSlice(){
  $('slice-true-key').hidden=!(showTruth&&simulatedTruth);
  const summary=unmasked.length+' single-band · '+withPrior.length+' prior-selected · '+unresolved+' without estimate.';
  $('slice-report').textContent=summary+' Unresolved points are not joined.';
+ queueCloud();
  graph.setAttribute('aria-label',(vertical?'Top-to-bottom':'Left-to-right')+' thickness cross-section at '+pc.toFixed(1)+' percent. '+summary);
 }
-function resetSlice(){profileFit=null;$('slice-panel').hidden=true;$('slice-graph').replaceChildren();$('slice-overlay').replaceChildren()}
+function resetSlice(){profileFit=null;cloudCache=null;$('cloud-panel').hidden=true;$('cloud-report').textContent='';$('slice-panel').hidden=true;$('slice-graph').replaceChildren();$('slice-overlay').replaceChildren()}
 $('slice-dir').addEventListener('change',centerSlice);
 $('slice-pos').addEventListener('input',renderSlice);
 mh.addEventListener('click',e=>{
@@ -1017,6 +1125,16 @@ function resetMap(){
  $('pic-map-title').textContent='Estimated thickness';$('pic-scale').textContent='Set search bounds and calculate. The color scale is physical thickness.';
  if(picture)$('picture-result').textContent='Ready to calculate.';
 }
+function paintFitMap(o,max){
+ const ctx=mh.getContext('2d'),im=ctx.createImageData(W,H);
+ for(const p of o.results){
+  let rgb=p.d!==undefined?heat(p.d,max):[35,42,51];
+  if((p.flag==='ambiguous'||p.flag==='prior_selected')&&(p.x+p.y)%6<2)rgb=[208,142,243];
+  im.data.set([...rgb,255],4*p.i);
+ }
+ ctx.putImageData(im,0,0);$('pic-map-title').textContent='Estimated thickness';showTruth=false;$('reveal-picture').textContent='Reveal simulated thickness';
+ $('pic-scale').textContent='0 to '+max+' nm. Purple hatch marks ambiguity, even if a thickness is suggested.';
+}
 function calculateImage(){
  if(!picture)return;
  const m=picture.synthetic?model(1.33,1,'D65'):params();
@@ -1025,20 +1143,13 @@ function calculateImage(){
  if(!m||c.some(v=>!Number.isFinite(v))||l<0||r>1||t<0||b>1||r-l<.03||b-t<.03){$('picture-result').textContent='Enter valid refractive indices and a crop at least 3% wide and tall.';return}
  const roi=[Math.round(l*W),Math.round(r*W),Math.round(t*H),Math.round(b*H)];
  const lut=lookup(m,max,picture.synthetic),o=fitPicture(picture.B,lut,tol,roi,$('p-mode').value==='drain',picture.synthetic);
- const ctx=mh.getContext('2d'),im=ctx.createImageData(W,H);
- for(const p of o.results){
-  let rgb=p.d!==undefined?heat(p.d,max):[35,42,51];
-  if((p.flag==='ambiguous'||p.flag==='prior_selected')&&(p.x+p.y)%6<2)rgb=[208,142,243];
-  im.data.set([...rgb,255],4*p.i);
- }
- ctx.putImageData(im,0,0);showTruth=false;$('reveal-picture').textContent='Reveal simulated thickness';
- $('pic-scale').textContent='0 to '+max+' nm. Purple hatch marks ambiguity, even if a thickness is suggested.';
+ paintFitMap(o,max);
  const percent=n=>(100*n/o.inside).toFixed(1)+'%';
  let report=(picture.synthetic?'Simulated image. ':'Exploratory photo fit, not a calibrated thickness measurement. ')+percent(o.unique)+' single-band · '+percent(o.amb)+' ambiguous · '+percent(o.noFit)+' no fit · '+percent(o.mask)+' masked.'+(o.inferred?' A vertical prior selected provisional values for '+percent(o.inferred)+'.':'');
  if(o.shown.length){const sorted=o.shown.sort((a,b)=>a-b),q=f=>sorted[Math.round(f*(sorted.length-1))];report+=' Accepted values, 5th–95th percentile: '+q(.05)+'–'+q(.95)+' nm.'}
  if(picture.synthetic&&o.shown.length){const errors=o.results.filter(p=>p.d!==undefined).map(p=>Math.abs(p.d-simulatedTruth[p.i])).sort((a,b)=>a-b);report+=' Demo median error among assigned pixels: '+Math.round(errors[Math.floor(errors.length/2)])+' nm.'}
  $('picture-result').textContent=report;
- profileFit={o,roi,max};$('slice-panel').hidden=false;centerSlice();
+ profileFit={o,roi,max};$('slice-panel').hidden=false;$('cloud-panel').hidden=false;$('cloud-prior').disabled=false;centerSlice();
  const csv='x_grid,y_grid,estimated_nm,nearest_nm,matching_bands,delta_uv,fit_flag\n'+o.results.map(p=>[p.x,p.y,p.d??'',p.nearest??'',p.bands??'',p.error?.toFixed(6)??'',p.flag].join(',')).join('\n')+'\n';
  mapURL=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));$('download-map').href=mapURL;$('download-map').hidden=false;
  return o;
@@ -1069,11 +1180,11 @@ for(const id of ['p-mode','p-range','p-tol','film','lamp','nf','ns'])$(id).addEv
 $('calculate-map').addEventListener('click',calculateImage);
 $('reveal-picture').addEventListener('click',()=>{
  if(!simulatedTruth)return;
- if(showTruth){calculateImage();return}
+ if(showTruth){if(profileFit){paintFitMap(profileFit.o,profileFit.max);$('cloud-prior').disabled=false;renderSlice()}return}
  const ctx=mh.getContext('2d'),im=ctx.createImageData(W,H),max=Number($('p-range').value);
  simulatedTruth.forEach((d,i)=>im.data.set([...heat(d,max),255],4*i));ctx.putImageData(im,0,0);
  $('pic-map-title').textContent='True simulated thickness (70–720 nm)';$('pic-scale').textContent='True thickness on the same 0 to '+max+' nm scale.';
- $('reveal-picture').textContent='Show estimated thickness';showTruth=true;renderSlice();
+ $('reveal-picture').textContent='Show estimated thickness';showTruth=true;$('cloud-prior').disabled=true;renderSlice();
 });
 
 drawForward();showTarget();
