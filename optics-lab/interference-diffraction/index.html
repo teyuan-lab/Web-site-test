@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Interference &amp; Diffraction Bench · Optics Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0b121d;--panel:#121e2e;--line:#2c4058;--text:#f3f7ff;--muted:#afc0d5;--gold:#ffdb97;--ice:#8beade;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}main{max-width:1160px;margin:auto;padding:1.2rem clamp(.9rem,4vw,2.6rem) 3rem}a{color:var(--ice);text-underline-offset:.2em}.mast{margin:1.5rem 0}.eyebrow{color:var(--gold);letter-spacing:.14em;font-size:.74rem;font-weight:750;text-transform:uppercase}h1{font-size:clamp(2rem,5.7vw,3.6rem);line-height:1.08;letter-spacing:-.044em;margin:.25rem 0 .5rem}h2{font-size:1.14rem}h3{font-size:1rem}.lede{max-width:68ch;color:var(--muted)}.bench{display:grid;grid-template-columns:minmax(17rem,.85fr) minmax(0,1.9fr);gap:1rem;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:1rem;min-width:0;padding:clamp(.85rem,2.2vw,1.2rem)}.control{margin:.85rem 0}.control label{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}.control output{color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}.control input[type=range],.probe input{display:block;width:100%;margin:.3rem 0;min-height:36px;accent-color:var(--ice)}.control select,button{font:inherit;color:var(--text);border:1px solid var(--line);background:#1c2c40;border-radius:.5rem;padding:.52rem .65rem;min-height:42px;cursor:pointer}.control select{width:100%;margin-top:.25rem}button:hover{border-color:var(--ice)}:focus-visible{outline:2px solid var(--ice);outline-offset:3px}.hint,figcaption{font-size:.83rem;color:var(--muted)}figure{margin:.6rem 0}.aperture,.track{width:100%;height:auto;display:block}.track{cursor:crosshair}.screen-wrap{margin:.7rem 0 0;border:1px solid var(--line);border-radius:.65rem;background:#05080d;overflow:hidden}.screen{width:100%;height:clamp(74px,14vw,110px);display:block}.plot-wrap{margin:.5rem 0}.checkline{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.8rem;margin:.6rem 0}.checkline label{display:flex;align-items:center;gap:.35rem}.checkline input{accent-color:var(--gold)}.line-sample{display:inline-block;width:1.15rem;height:0;border-top:2px solid var(--ice);margin-right:.24rem;vertical-align:middle}.dashed{border-top:2px dashed var(--gold)}.chipgrid{display:flex;flex-wrap:wrap;gap:.42rem}.chip{border:1px solid var(--line);border-radius:.55rem;padding:.34rem .55rem;font-size:.81rem;color:var(--muted)}.chip output{color:var(--text);white-space:nowrap}.warning{margin-top:.55rem;font-size:.82rem;color:var(--muted)}.warning[data-warn]{color:var(--gold)}.probe{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.7rem;align-items:center;margin-top:.3rem}.probe output{grid-column:2;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}.extra{margin-top:1rem}.extra ol{padding-left:1.25rem;margin:.4rem 0 .6rem}.extra li+li{margin-top:.28rem}details{margin-top:.8rem}summary{cursor:pointer}.equation{display:block;overflow:auto;white-space:nowrap;padding:.6rem;background:#0c1522;color:var(--ice);border-radius:.5rem;margin:.5rem 0}footer{font-size:.8rem;color:var(--muted);margin-top:1rem}[hidden]{display:none!important}
+@media(max-width:760px){.bench{grid-template-columns:1fr}.control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.8rem}.control{margin:.5rem 0}.control label{font-size:.88rem}.control-grid .control:first-child{grid-column:1/-1}.mast{margin:1.2rem 0}}@media(max-width:400px){.control label{flex-wrap:wrap;gap:0 .4rem}}
+</style></head>
+<body><main><a href="../#wave">← Optics Lab</a>
+<header class="mast"><p class="eyebrow">Wave optics · Interactive bench</p><h1>Interference &amp; Diffraction Bench</h1><p class="lede">Change the slit geometry and see where the light lands. Which setting controls the fine fringes, and which controls their broad envelope?</p></header>
+<div class="bench"><section class="panel" aria-labelledby="setup"><p class="eyebrow">01 · Setup</p><h2 id="setup">Aperture &amp; illumination</h2>
+<div class="control-grid">
+<div class="control"><label for="slits">Number of slits</label><select id="slits"><option value="1">1 · Single slit</option><option value="2" selected>2 · Double slit</option><option value="3">3 · Three slits</option><option value="4">4 · Four slits</option><option value="5">5 · Five slits</option><option value="6">6 · Six slits</option></select></div>
+<div class="control"><label for="width">Slit width <output id="width-val" for="width"></output></label><input id="width" type="range" min="25" max="250" step="1" value="75"></div>
+<div class="control" id="spacing-row"><label for="spacing">Center spacing <output id="spacing-val" for="spacing"></output></label><input id="spacing" type="range" min="260" max="900" step="5" value="300"></div>
+<div class="control"><label for="lambda">Wavelength <output id="lambda-val" for="lambda"></output></label><input id="lambda" type="range" min="400" max="700" step="1" value="550"></div>
+<div class="control"><label for="distance">Screen distance <output id="distance-val" for="distance"></output></label><input id="distance" type="range" min=".5" max="8" step=".1" value="2"></div>
+<div class="control"><label for="span">Screen half-width <output id="span-val" for="span"></output></label><input id="span" type="range" min="5" max="100" step="1" value="35"></div>
+</div>
+<figure><svg class="aperture" id="aperture" viewBox="0 0 320 72" role="img" aria-label="Aperture schematic"></svg><figcaption>Aperture viewed face-on. Slits are tall; only the horizontal pattern is modeled.</figcaption></figure>
+<button type="button" id="reset">Reset setup</button></section>
+<section class="panel" aria-labelledby="view"><p class="eyebrow">02 · Observation</p><h2 id="view">Screen &amp; intensity</h2>
+<figure><div class="screen-wrap"><canvas id="screen" class="screen" role="img" aria-label="Simulated monochromatic fringe pattern on a screen"></canvas></div><figcaption>Screen image: brightness boosted for visibility; use the linear intensity plot for comparisons.</figcaption></figure>
+<div class="checkline"><span><span class="line-sample"></span>Intensity</span><label><input id="envelope" type="checkbox" checked><span><span class="line-sample dashed"></span>Single-slit envelope</span></label></div>
+<figure class="plot-wrap"><svg class="track" id="plot" viewBox="0 0 620 282" role="img" aria-label="Relative intensity and envelope versus horizontal screen position"></svg></figure>
+<div class="probe"><label for="probe">Probe</label><input id="probe" type="range" min="-35" max="35" step=".01" value="0"><output id="probe-val" for="probe"></output></div>
+<div class="chipgrid"><div class="chip">Fringe pitch near center: <output id="fringe"></output></div><div class="chip">First envelope minima: <output id="zero"></output></div></div>
+<p class="warning" id="validity"></p></section></div>
+<section class="panel extra"><h2>Try this</h2><ol><li>In double-slit mode, double the slit width without changing center spacing. Which changes: fringe pitch or envelope width?</li><li>Now increase center spacing but hold width fixed. Check your prediction against the intensity curve.</li><li>Compare two and four slits at the same width and spacing. Do the principal peaks move, or do they mainly become sharper?</li></ol>
+<details><summary>Model, equations &amp; limitations</summary><p class="hint">A normally incident, coherent plane wave illuminates N identical slits with width a and center-to-center spacing d. The far-field model multiplies the single-slit envelope by the normalized array factor. The plot reports I/I(0), so it does not compare absolute brightness across different apertures.</p>
+<span class="equation">I/I(0) = sinc²(πa sin θ / λ) × [sin(Nβ)/(N sin β)]², where β = πd sin θ / λ and sinc(u) = sin(u)/u.</span>
+<p class="hint">At sin β = 0 the array factor is 1 by continuity. For one slit the array factor is 1 everywhere. The geometry uses θ = arctan(x/L). At small angles, the array-order spacing is approximately λL/d and the first envelope zeros are near ±λL/a. The principal array orders may be weakened or missing under the diffraction envelope. The far-field approximation is most reliable when F = (W/2)²/(λL) ≪ 1, using the full illuminated aperture width W; the lab still draws the Fraunhofer prediction when F is larger, rather than modeling the near field. The screen image uses a schematic wavelength hue, not calibrated color.</p></details></section>
+<footer>Optics Lab · Wave optics</footer></main>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
+const inputs=['slits','width','spacing','lambda','distance','span','envelope','probe'];
+const f0={slits:2,width:75,spacing:300,lambda:550,distance:2,span:35,probe:0};
+const px0=58,px1=604,py0=14,py1=224,W=620,H=282;
+const add=(parent,name,attrs={},txt)=>{const e=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;parent.append(e);return e};
+const line=(p,x1,y1,x2,y2,attrs={})=>add(p,'line',{x1,y1,x2,y2,stroke:'#293d54',...attrs});
+const label=(p,x,y,t,attrs={})=>add(p,'text',{x,y,fill:'#b7c5d9','font-size':13,...attrs},t);
+const sinc=z=>Math.abs(z)<1e-8?1:Math.sin(z)/z;
+function intensity(x,p){
+ const s=x/Math.hypot(p.L,x),u=Math.PI*p.a*s/p.lam,b=Math.PI*p.d*s/p.lam;
+ const env=sinc(u)**2,den=Math.sin(b),array=p.n===1||Math.abs(den)<1e-8?1:(Math.sin(p.n*b)/(p.n*den))**2;
+ return [Math.min(1,env*array),env];
+}
+function get(){
+ return {n:+$('slits').value,a:+$('width').value*1e-6,d:+$('spacing').value*1e-6,lam:+$('lambda').value*1e-9,L:+$('distance').value,span:+$('span').value};
+}
+const sx=(x,p)=>px0+(x/p.span+1)*(px1-px0)/2,sy=v=>py1-v*(py1-py0);
+function aperture(p){
+ const s=$('aperture');s.replaceChildren();
+ add(s,'rect',{x:8,y:10,width:304,height:48,rx:7,fill:'#0a1321',stroke:'#2b4057'});
+ const width=p.n===1?p.a:p.a+(p.n-1)*p.d;
+ const scale=Math.min(190/width,56/p.a);
+ for(let i=0;i<p.n;i++){const c=160+(i-(p.n-1)/2)*p.d*scale;add(s,'rect',{x:c-p.a*scale/2,y:12,width:p.a*scale,height:44,fill:'#89eee1'})}
+ s.setAttribute('aria-label',p.n+' evenly spaced slits; width '+$('width').value+' micrometers');
+}
+function screen(p){
+ const c=$('screen'),ctx=c.getContext('2d'),w=950,h=120;
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ const image=ctx.createImageData(w,h);
+ const anchors=[[400,275],[450,229],[490,183],[510,140],[545,115],[575,57],[590,40],[625,14],[700,0]],wave=Math.round(p.lam*1e9);
+ const i=anchors.findIndex(([nm])=>nm>=wave),[lo,h0]=anchors[Math.max(0,i-1)],[hi,h1]=anchors[i];
+ const hue=hi===lo?h0:h0+(h1-h0)*(wave-lo)/(hi-lo);
+ const k=hue/60,j=Math.floor(k)%6,f=k-Math.floor(k),rgb=[[1,f,0],[1-f,1,0],[0,1,f],[0,1-f,1],[f,0,1],[1,0,1-f]][j].map(v=>.22+.78*v);
+ for(let x=0;x<w;x++){
+  const mm=(2*x/(w-1)-1)*p.span,v=intensity(mm*.001,p)[0]**.48;
+  for(let y=0;y<h;y++){const q=4*(y*w+x),g=.80+.20*Math.cos((y/(h-1)-.5)*Math.PI);for(let i=0;i<3;i++)image.data[q+i]=4+251*rgb[i]*v*g;image.data[q+3]=255}
+ }
+ ctx.putImageData(image,0,0);
+}
+let marker,markerDot;
+function chart(p){
+ const s=$('plot');s.replaceChildren();
+ add(s,'rect',{x:px0,y:py0,width:px1-px0,height:py1-py0,fill:'#0c1624',rx:4});
+ for(let i=0;i<=4;i++){const y=i/4;line(s,px0,sy(y),px1,sy(y));label(s,px0-9,sy(y)+4,y.toFixed(2),{'text-anchor':'end'})}
+ for(let i=-3;i<=3;i++){const x=i*p.span/3;line(s,sx(x,p),py0,sx(x,p),py1);label(s,sx(x,p),py1+21,String(+x.toFixed(1)),{'text-anchor':'middle'})}
+ label(s,331,271,'Screen position (mm)',{'text-anchor':'middle'});
+ label(s,14,119,'Relative intensity',{'text-anchor':'middle',transform:'rotate(-90 14 119)'});
+ let pattern='',env='';
+ for(let i=0;i<=1200;i++){
+   const x=(i/600-1)*p.span,[v,e]=intensity(x*.001,p),q=(i?'L':'M')+sx(x,p).toFixed(2)+',';
+   pattern+=q+sy(v).toFixed(2);env+=q+sy(e).toFixed(2);
+ }
+ if($('envelope').checked)add(s,'path',{d:env,fill:'none',stroke:'#ffdb97','stroke-width':2,'stroke-dasharray':'5 4'});
+ add(s,'path',{d:pattern,fill:'none',stroke:'#8beade','stroke-width':2,'stroke-linejoin':'round'});
+ marker=line(s,0,py0,0,py1,{stroke:'#f4f7ff','stroke-opacity':.66});
+ markerDot=add(s,'circle',{r:4,fill:'#f4f7ff',stroke:'#0b121d','stroke-width':1.2});
+}
+function probe(p){
+ const v=+$('probe').value,i=intensity(v*.001,p)[0],x=sx(v,p),y=sy(i);
+ $('probe-val').textContent='x = '+v.toFixed(2)+' mm · I/I(0) = '+i.toFixed(3);
+ $('probe').setAttribute('aria-valuetext',v.toFixed(2)+' millimeters; relative intensity '+i.toFixed(3));
+ for(const k of ['x1','x2'])marker.setAttribute(k,x);markerDot.setAttribute('cx',x);markerDot.setAttribute('cy',y);
+}
+function render(){
+ const p=get(),F=((p.a+(p.n-1)*p.d)/2)**2/(p.lam*p.L);
+ const units={width:' μm',spacing:' μm',lambda:' nm',distance:' m',span:' mm'};
+ for(const id of Object.keys(units)){$(id+'-val').textContent=$(id).value+units[id];$(id).setAttribute('aria-valuetext',$(id+'-val').textContent)}
+ $('spacing-row').hidden=p.n===1;
+ $('fringe').textContent=p.n===1?'—':(1e3*p.lam*p.L/p.d).toFixed(2)+' mm';
+ const theta=Math.asin(p.lam/p.a);$('zero').textContent='±'+(1e3*p.L*Math.tan(theta)).toFixed(2)+' mm';
+ $('validity').textContent='Fresnel number (half aperture): '+F.toPrecision(2)+(F>.1?' · Far-field fit may be poor here; increase screen distance or reduce the total aperture.':' · Small Fresnel number; far-field approximation is appropriate.');
+ $('validity').toggleAttribute('data-warn',F>.1);
+ const pos=Math.max(-p.span,Math.min(p.span,+$('probe').value));
+ $('probe').min=-p.span;$('probe').max=p.span;$('probe').value=pos;
+ aperture(p);screen(p);chart(p);probe(p);
+}
+let next=0;
+function schedule(){if(!next)next=requestAnimationFrame(()=>{next=0;render()})}
+for(const id of inputs)$(id).addEventListener(id==='slits'||id==='envelope'?'change':'input',()=>id==='probe'?probe(get()):schedule());
+$('plot').addEventListener('click',event=>{
+ const s=$('plot'),point=s.createSVGPoint();point.x=event.clientX;point.y=event.clientY;
+ const matrix=s.getScreenCTM();if(!matrix)return;const q=point.matrixTransform(matrix.inverse()),p=get();
+ if(q.x<px0||q.x>px1||q.y<py0||q.y>py1)return;
+ $('probe').value=((2*(q.x-px0)/(px1-px0)-1)*p.span).toFixed(2);
+ probe(p);
+});
+$('reset').addEventListener('click',()=>{for(const [id,v] of Object.entries(f0))$(id).value=v;$('envelope').checked=true;render()});
+render();
+})();
+</script></body></html>
