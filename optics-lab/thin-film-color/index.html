@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thin-Film Color Lab · Optics Lab</title>
 <style>
-:root{color-scheme:dark;--bg:#0a111c;--panel:#111c2b;--line:#2b3d53;--text:#f2f7ff;--muted:#bdc9db;--gold:#ffda95;--cyan:#73eadf;font:16px/1.52 system-ui,sans-serif;background:var(--bg);color:var(--text)}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:1.2rem clamp(.9rem,4vw,2.4rem) 3rem}a{color:var(--gold);text-underline-offset:.2em}header{margin:1.5rem 0}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2rem,5.5vw,3.8rem);letter-spacing:-.05em;line-height:1.06;margin:.3rem 0 .65rem}h2{font-size:1.3rem}h3{font-size:1rem}header p,.hint,figcaption,footer{color:var(--muted)}header p{max-width:65ch}.kicker{font-weight:750;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,2vw,1.2rem)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.65rem 0}.row strong{margin-right:.25rem}.row input[type=range]{flex:1 1 135px;min-width:100px}.field{display:grid;gap:.16rem;flex:1 1 125px;min-width:0}.field span{color:var(--muted);font-size:.85rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.two label{min-width:0}input,select,button{font:inherit;color:var(--text);background:#1a2b42;border:1px solid var(--line);border-radius:.52rem;min-height:44px;padding:.45rem .55rem;max-width:100%}input[type=number]{width:100%}input[type=range]{min-height:32px;padding:0;accent-color:var(--gold)}button,select,input[type=color]{cursor:pointer}button:hover{border-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px} .cie-panel{margin-top:.65rem;padding-top:.55rem;border-top:1px solid var(--line)}.cie-plot{max-width:25rem;margin:auto}.cie-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.2rem 0 .45rem}.cie-current,.cie-target{display:inline-block;width:.72rem;height:.72rem;margin-right:.35rem;vertical-align:baseline}.cie-current{background:#76eadb;border-radius:50%}.cie-target{border:2px solid #ffda95;transform:rotate(45deg);width:.65rem;height:.65rem}button.primary{color:#171108;background:var(--gold);border-color:var(--gold);font-weight:700}.hint,figcaption{font-size:.84rem}.badge{font: .78rem ui-monospace,monospace;color:var(--gold);min-width:5rem;text-align:right}.swatch{height:4.85rem;border:.35rem solid #24354a;border-radius:.7rem;background:#111}.small-swatch{width:2.35rem;height:2.05rem;border:1px solid #8793a5;border-radius:.3rem;display:inline-block;vertical-align:middle}.target{border:1px solid var(--line);border-radius:.65rem;background:#0d1725;padding:.6rem}.target .row{margin:.25rem 0}.target input[type=number]{width:6rem}.target input[type=color]{width:3.1rem;padding:.25rem}.plot{width:100%;height:auto;display:block}.figure{margin:.55rem 0}.status{min-height:1.3em;color:var(--gold);margin:.55rem 0;font-size:.91rem}.matches{max-height:16rem;overflow:auto;list-style:none;padding:0;margin:.4rem 0}.matches li{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem;padding:.38rem 0}.matches li small{display:block;color:var(--muted)}.matches li button{font-size:.85rem}.limit{margin-top:1rem}.limit p+ p{margin-top:.65rem}.eq{display:block;background:#0b1523;border-radius:.45rem;margin:.7rem 0;padding:.65rem;overflow:auto;white-space:nowrap;font-family:ui-monospace,monospace}.meta{font-variant-numeric:tabular-nums}.warn{color:var(--gold)}[hidden]{display:none!important}footer{margin-top:.95rem;font-size:.8rem}@media(max-width:820px){.grid{grid-template-columns:1fr}}@media(max-width:420px){.target input[type=number]{width:5.2rem}}
+:root{color-scheme:dark;--bg:#0a111c;--panel:#111c2b;--line:#2b3d53;--text:#f2f7ff;--muted:#bdc9db;--gold:#ffda95;--cyan:#73eadf;font:16px/1.52 system-ui,sans-serif;background:var(--bg);color:var(--text)}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:1.2rem clamp(.9rem,4vw,2.4rem) 3rem}a{color:var(--gold);text-underline-offset:.2em}header{margin:1.5rem 0}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2rem,5.5vw,3.8rem);letter-spacing:-.05em;line-height:1.06;margin:.3rem 0 .65rem}h2{font-size:1.3rem}h3{font-size:1rem}header p,.hint,figcaption,footer{color:var(--muted)}header p{max-width:65ch}.kicker{font-weight:750;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,2vw,1.2rem)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.65rem 0}.row strong{margin-right:.25rem}.row input[type=range]{flex:1 1 135px;min-width:100px}.field{display:grid;gap:.16rem;flex:1 1 125px;min-width:0}.field span{color:var(--muted);font-size:.85rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.two label{min-width:0}input,select,button{font:inherit;color:var(--text);background:#1a2b42;border:1px solid var(--line);border-radius:.52rem;min-height:44px;padding:.45rem .55rem;max-width:100%}input[type=number]{width:100%}input[type=range]{min-height:32px;padding:0;accent-color:var(--gold)}button,select,input[type=color]{cursor:pointer}button:hover{border-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.bar-panel{margin:.9rem 0 .7rem;padding:.65rem;border:1px solid var(--line);border-radius:.7rem;background:#0d1725}.bar-panel .row{margin:.35rem 0}.bar-panel input[type=checkbox]{min-height:auto;accent-color:var(--gold)}.bar-panel svg{cursor:crosshair}.bar-key{display:flex;flex-wrap:wrap;gap:.35rem .75rem}.bar-key span{white-space:nowrap}.bar-key b{color:var(--gold)}.pin-list{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}.pin-list button{border-left:4px solid var(--pin);font-size:.8rem;min-height:36px}.bar-match-note{color:#ffda95}.bar-controls button{font-size:.85rem} .cie-panel{margin-top:.65rem;padding-top:.55rem;border-top:1px solid var(--line)}.cie-plot{max-width:25rem;margin:auto}.cie-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.2rem 0 .45rem}.cie-current,.cie-target{display:inline-block;width:.72rem;height:.72rem;margin-right:.35rem;vertical-align:baseline}.cie-current{background:#76eadb;border-radius:50%}.cie-target{border:2px solid #ffda95;transform:rotate(45deg);width:.65rem;height:.65rem}button.primary{color:#171108;background:var(--gold);border-color:var(--gold);font-weight:700}.hint,figcaption{font-size:.84rem}.badge{font: .78rem ui-monospace,monospace;color:var(--gold);min-width:5rem;text-align:right}.swatch{height:4.85rem;border:.35rem solid #24354a;border-radius:.7rem;background:#111}.small-swatch{width:2.35rem;height:2.05rem;border:1px solid #8793a5;border-radius:.3rem;display:inline-block;vertical-align:middle}.target{border:1px solid var(--line);border-radius:.65rem;background:#0d1725;padding:.6rem}.target .row{margin:.25rem 0}.target input[type=number]{width:6rem}.target input[type=color]{width:3.1rem;padding:.25rem}.plot{width:100%;height:auto;display:block}.figure{margin:.55rem 0}.status{min-height:1.3em;color:var(--gold);margin:.55rem 0;font-size:.91rem}.matches{max-height:16rem;overflow:auto;list-style:none;padding:0;margin:.4rem 0}.matches li{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem;padding:.38rem 0}.matches li small{display:block;color:var(--muted)}.matches li button{font-size:.85rem}.limit{margin-top:1rem}.limit p+ p{margin-top:.65rem}.eq{display:block;background:#0b1523;border-radius:.45rem;margin:.7rem 0;padding:.65rem;overflow:auto;white-space:nowrap;font-family:ui-monospace,monospace}.meta{font-variant-numeric:tabular-nums}.warn{color:var(--gold)}[hidden]{display:none!important}footer{margin-top:.95rem;font-size:.8rem}@media(max-width:820px){.grid{grid-template-columns:1fr}}@media(max-width:420px){.target input[type=number]{width:5.2rem}}
 </style></head><body><main>
 <a href="../#wave">← Optics Lab</a>
 <header><div class="kicker">Wave optics · Thin-film interference</div><h1>Thin-Film Color Lab</h1><p>Change the film thickness to see its reflected color. Then work backwards: can one color tell you how thick the film is?</p></header>
@@ -10,7 +10,18 @@
 <div class="row"><label class="field"><span>Film preset</span><select id="film"><option value="soap">Free-standing soap film</option><option value="glass">Silica-like film on glass</option><option value="ar">Ideal anti-reflection film on glass</option><option value="high">High-index film on glass</option><option value="custom">Custom indices</option></select></label><label class="field"><span>Light source</span><select id="lamp"><option value="D65">CIE D65 daylight</option><option value="A">CIE A incandescent</option><option value="LED-B3">CIE LED-B3 white LED</option></select></label></div>
 <div class="two"><label class="field"><span>Film index n₁</span><input id="nf" type="number" inputmode="decimal" min="1" max="3" step="any" value="1.33"></label><label class="field"><span>Substrate index n₂</span><input id="ns" type="number" inputmode="decimal" min="1" max="3" step="any" value="1.00"></label></div>
 <div class="row"><label for="d">Film thickness</label><input id="d" type="range" min="0" max="2500" value="300" step="1"><label class="field" style="flex:0 0 6.2rem"><span>Thickness (nm)</span><input id="dn" type="number" inputmode="numeric" min="0" max="2500" step="1" value="300"></label></div>
-<figure class="figure"><svg id="spectrum" class="plot" viewBox="0 0 540 210" role="img" aria-label="Spectral reflectance versus wavelength"></svg><figcaption>Reflectance R(λ). The spectrum that determines color is the illumination E(λ) multiplied by R(λ).</figcaption></figure>
+<section class="bar-panel" aria-labelledby="bar-title">
+<h3 id="bar-title">Interference color bar</h3>
+<div class="row"><label for="bar-max">Show thickness to</label><select id="bar-max"><option value="500">500 nm</option><option value="1000" selected>1000 nm</option><option value="2500">2500 nm</option></select></div>
+<svg id="film-bar" class="plot" viewBox="0 0 540 130" role="img" aria-label="Interference colors by film thickness and round-trip optical path difference"></svg>
+<p class="hint bar-key"><span><b>▼</b> Current spectrum</span><span><b>▴</b> Inverse-search matches</span></p>
+<p class="hint" id="bar-info">Tap the strip to change thickness, or use the thickness slider. Colors use the same normalized display preview as the swatch.</p><p class="hint bar-match-note" id="bar-matches"></p>
+<div class="row bar-controls"><button id="pin" type="button">Pin current spectrum</button><button id="unpin" type="button" disabled>Clear pins</button><select id="bar-brightness" aria-label="Color bar brightness"><option value="hue">Normalized color</option><option value="physical">Include reflected brightness</option></select></div>
+<div id="pin-list" class="pin-list" aria-label="Pinned spectra"></div>
+<p class="hint">The horizontal axes are equivalent for this model: Δ = 2n₁d at normal incidence. This is reflected thin-film color, not a birefringence retardation chart.</p>
+</section>
+<div class="row"><label for="spectrum-mode">Spectrum plot</label><select id="spectrum-mode"><option value="R">Reflectance R(λ)</option><option value="ER">Reflected spectrum E(λ) × R(λ)</option></select></div>
+<figure class="figure"><svg id="spectrum" class="plot" viewBox="0 0 540 210" role="img" aria-label="Spectral reflectance versus wavelength"></svg><figcaption>Teal is the current spectrum; pinned traces match the colors of their P1–P4 labels. Reflected spectra share the same incident-light scale, so the plot keeps relative intensity differences.</figcaption></figure>
 <div class="swatch" id="swatch" role="img" aria-label="Simulated reflected color"></div>
 <p class="hint meta" id="forward-meta"></p>
 <div class="row"><button type="button" id="capture">Use this color as target</button><button type="button" id="mystery">Load mystery color</button></div>
@@ -557,10 +568,10 @@ function signal(m,d){
  const t=X+Y+Z;if(Y/m.yWhite<1e-12||!(t>0))return null;
  return {x:X/t,y:Y/t,brightness:Y/m.yWhite};
 }
-function hexOf(x,y){
+function hexOf(x,y,exposure=null){
  const z=1-x-y;
  const v=[3.2409699419*x-1.5373831776*y-.4986107603*z,-.9692436363*x+1.8759675015*y+.0415550574*z,.0556300797*x-.2039769589*y+1.0569715142*z], max=Math.max(...v);
- return '#'+v.map(c=>{c=clamp(c/max,0,1);return Math.round(255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)).toString(16).padStart(2,'0')}).join('').toUpperCase();
+ return '#'+v.map(c=>{c=clamp(exposure===null?c/max:c*exposure,0,1);return Math.round(255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055)).toString(16).padStart(2,'0')}).join('').toUpperCase();
 }
 function fromHex(s){
  if(!/^#[\da-f]{6}$/i.test(s))return null;
@@ -653,6 +664,90 @@ function updateXY(){
 }
 
 let current, sample, currentD=300, scanned=null, mark=null;
+const colorStrip=$('film-bar'),barL=44,barR=507,barY=24,barH=46,barPixels=500;
+const pinColors=['#fa84c6','#8ba9ff','#f5ae6d','#b6ee8a'];
+const pinned=[];let cachedBar={key:'',raster:''};
+function spectralLine(m,d,scale){return wave.map((l,i)=>[l,100*scale[i]*reflectance(Math.cos(m.q*d/l),m.a,m.b)])}
+function barLimit(){return Number($('bar-max').value)||1000}
+function drawBar(){
+ const m=current,hi=barLimit(),toX=d=>barL+(barR-barL)*d/hi;
+ colorStrip.replaceChildren();
+ $('pin').disabled=!m||pinned.length>=4||pinned.some(p=>p.d===currentD);
+ $('unpin').disabled=pinned.length===0;
+ $('bar-matches').textContent='';
+ if(!m){$('bar-info').textContent='Enter valid refractive indices to draw the strip.';return}
+ const brightness=$('bar-brightness').value==='physical', key=m.id+'/'+hi+'/'+brightness;
+ if(key!==cachedBar.key){
+  const cv=document.createElement('canvas');cv.width=barPixels;cv.height=1;const cx=cv.getContext('2d');
+  if(cx){
+   const colors=Array.from({length:barPixels},(_,i)=>signal(m,hi*i/(barPixels-1)));
+   const peak=Math.max(1e-12,...colors.map(s=>s?.brightness??0));
+   for(let i=0;i<barPixels;i++){
+    const s=colors[i];
+    cx.fillStyle=s?hexOf(s.x,s.y,brightness?s.brightness/(peak*s.y):null):'#080d14';
+    cx.fillRect(i,0,1,1);
+   }
+   cachedBar={key,raster:cv.toDataURL()};
+  }
+ }
+ t(colorStrip,barL,12,'Interference color','start');
+ t(colorStrip,barR,12,'Normal incidence','end');
+ el(colorStrip,'rect',{x:barL,y:barY,width:barR-barL,height:barH,fill:'#080d14'});
+ if(cachedBar.raster)el(colorStrip,'image',{x:barL,y:barY,width:barR-barL,height:barH,href:cachedBar.raster,preserveAspectRatio:'none'});
+ el(colorStrip,'rect',{x:barL,y:barY,width:barR-barL,height:barH,fill:'none',stroke:'#aab9c8','stroke-width':1});
+ for(let i=0;i<=4;i++){
+  const d=hi*i/4,x=toX(d);
+  line(colorStrip,x,70,x,77,{stroke:'#aab9c8'});
+  t(colorStrip,x,90,Math.round(d));
+  t(colorStrip,x,110,Math.round(2*m.nf*d));
+ }
+ t(colorStrip,3,90,'d (nm)','start');t(colorStrip,3,110,'Δ (nm)','start');
+ function triangle(x,y,sign,c){
+  el(colorStrip,'path',{d:'M '+(x-5)+' '+y+' L '+(x+5)+' '+y+' L '+x+' '+(y+sign*8)+' Z',fill:c,stroke:'#0a111c','stroke-width':.85})
+ }
+ const groups=scanned?.bands??[],visible=groups.filter(b=>b.lo<=hi);
+ for(const b of visible){
+  const low=toX(b.lo),high=toX(Math.min(hi,b.hi));
+  el(colorStrip,'rect',{x:low,y:barY,width:Math.max(1.4,high-low),height:barH,fill:'none',stroke:'#fff0aa','stroke-width':1.25});
+  if(b.best.d<=hi)triangle(toX(b.best.d),79,-1,'#fff0aa');
+ }
+ for(const p of pinned)if(p.d<=hi){
+  const x=toX(p.d);line(colorStrip,x,barY+3,x,barY+barH-2,{stroke:'#101725','stroke-width':4});
+  line(colorStrip,x,barY+3,x,barY+barH-2,{stroke:p.c,'stroke-dasharray':'4 2','stroke-width':2});
+  el(colorStrip,'circle',{cx:x,cy:barY+6,r:3,fill:p.c,stroke:'#101725','stroke-width':1});
+ }
+ if(currentD<=hi){
+  const x=toX(currentD);
+  line(colorStrip,x,barY,x,barY+barH,{stroke:'#101725','stroke-width':4});
+  line(colorStrip,x,barY,x,barY+barH,{stroke:'#ffffff','stroke-width':2});
+  triangle(x,barY-7,1,'#ffffff');
+ }
+ $('bar-info').textContent='Current: d = '+currentD+' nm · Δ = '+(2*m.nf*currentD).toFixed(1)+' nm'+(currentD>hi?' (outside shown range)':'')+'. Tap the strip or use the thickness slider. '+(brightness?'Brightness is scaled to the brightest reflection on this strip.':'The strip and swatch normalize brightness separately at each thickness.');
+ if(groups.length)$('bar-matches').textContent='Matching bands: '+visible.slice(0,6).map(b=>b.lo===b.hi?b.lo+' nm':b.lo+'–'+b.hi+' nm').join(', ')+(visible.length>6?' + '+(visible.length-6)+' more':'')+(groups.length>visible.length?(visible.length?' · ':'')+(groups.length-visible.length)+' outside the shown range':'')+'.';
+ colorStrip.setAttribute('aria-label','Interference color strip. Current thickness '+currentD+' nanometers.'+(groups.length?' '+groups.length+' matching thickness bands.':''));
+}
+function showPins(){
+ const port=$('pin-list');port.replaceChildren();
+ for(const [i,p] of pinned.entries()){
+  const b=document.createElement('button');b.type='button';b.style.setProperty('--pin',p.c);b.textContent='P'+(i+1)+' · '+p.d+' nm';b.title='Select pinned spectrum '+p.d+' nm';b.onclick=()=>setThickness(p.d);port.append(b);
+ }
+}
+colorStrip.addEventListener('click',e=>{
+ if(!current)return;
+ const ctm=colorStrip.getScreenCTM();if(!ctm)return;
+ const p=colorStrip.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+ const q=p.matrixTransform(ctm.inverse());
+ if(q.x<barL||q.x>barR||q.y<barY-2||q.y>barY+barH+5)return;
+ setThickness((q.x-barL)*barLimit()/(barR-barL));
+});
+$('bar-max').addEventListener('change',drawBar);
+$('bar-brightness').addEventListener('change',drawBar);
+$('pin').addEventListener('click',()=>{
+ if(!current||pinned.length>=4||pinned.some(p=>p.d===currentD))return;
+ pinned.push({d:currentD,c:pinColors[pinned.length]});showPins();drawForward();
+});
+$('unpin').addEventListener('click',()=>{pinned.length=0;showPins();drawForward()});
+
 const swatch=(id,c)=>{const v=$(id);v.style.backgroundColor=c??'#101010';v.setAttribute('aria-label',c?'Color '+c:'No color available')};
 function params(){
  const f=$('nf').valueAsNumber,s=$('ns').valueAsNumber;
@@ -660,12 +755,16 @@ function params(){
  return model(f,s,$('lamp').value);
 }
 function drawForward(){
- const m=params();current=m;if(!m){plottedCurrent=null;updateXY();$('forward-meta').textContent='Enter valid indices from 1 to 3.';swatch('swatch',null);$('spectrum').replaceChildren();return}
+ const m=params();current=m;if(!m){plottedCurrent=null;updateXY();$('forward-meta').textContent='Enter valid indices from 1 to 3.';swatch('swatch',null);$('spectrum').replaceChildren();drawBar();return}
  const s=signal(m,currentD);plottedCurrent=s;updateXY();
- const spec=wave.map(l=>[l,100*reflectance(Math.cos(m.q*currentD/l),m.a,m.b)]),mx=Math.max(...spec.map(p=>p[1]));
+ const energy=$('spectrum-mode').value==='ER', incident=wave.map((l,i)=>lamp(m.key,i)),imax=Math.max(...incident);
+ const gain=energy?incident.map(v=>v/imax):wave.map(()=>1);
+ const spec=spectralLine(m,currentD,gain),pinSpecs=pinned.map(p=>spectralLine(m,p.d,gain)),mx=Math.max(...[spec,...pinSpecs].flatMap(series=>series.map(p=>p[1])));
+ $('spectrum').setAttribute('aria-label',energy?'Reflected spectral power relative to peak incident power versus wavelength':'Spectral reflectance versus wavelength');
  const tm=mx<=5?5:mx<=10?10:mx<=25?25:mx<=50?50:100;
- const {x,y}=axes($('spectrum'),360,830,tm,v=>v.toFixed(v===Math.round(v)?0:1),'Reflectance (%)','Wavelength (nm)');
- trace($('spectrum'),spec,x,y,'#76eadb');
+ const {x,y}=axes($('spectrum'),360,830,tm,v=>v.toFixed(v===Math.round(v)?0:1),energy?'Reflected power (% of incident peak)':'Reflectance (%)','Wavelength (nm)');
+ pinSpecs.forEach((series,i)=>trace($('spectrum'),series,x,y,pinned[i].c));
+ trace($('spectrum'),spec,x,y,'#76eadb');drawBar();
  swatch('swatch',s?hexOf(s.x,s.y):null);
  $('forward-meta').textContent=s?'x '+s.x.toFixed(4)+' · y '+s.y.toFixed(4)+' · '+(100*s.brightness).toFixed(2)+'% relative photopic reflectance':'No reflected signal: chromaticity is undefined.';
 }
@@ -684,7 +783,7 @@ function showTarget(){
  const caption=s?'x '+s.x.toFixed(4)+' · y '+s.y.toFixed(4)+(k==='rgb'?' · sRGB input converted assuming the sRGB standard.':''):(k==='sample'?'Capture a reflected color or load the mystery sample.':'Enter a valid chromaticity or nonblack color.');
  $('target-meta').textContent=caption+(k==='sample'&&s&&s.modelId!==current?.id?' Target was captured using a different stack or light source.':'');
 }
-function invalidate(){scanned=null;mark=null;$('error-plot').replaceChildren();$('matches').replaceChildren();$('result').textContent='Select Find thicknesses to update the search.'}
+function invalidate(){scanned=null;mark=null;$('error-plot').replaceChildren();$('matches').replaceChildren();$('result').textContent='Select Find thicknesses to update the search.';drawBar()}
 function drawError(o){
  const max=Math.max(o.tol*1.4,...o.scores.map(v=>v[1]??0)),cap=Math.min(max,Math.max(.018,5*o.tol,o.best.dist*1.25));
  const svg=$('error-plot'),{x,y}=axes(svg,o.lo,o.hi,cap,v=>v.toFixed(3),'Δu′v′ mismatch','Trial thickness (nm)');
@@ -703,7 +802,7 @@ function run(){
  if(!current||!target||!Number.isInteger(lo)||!Number.isInteger(hi)||lo<0||hi>2500||lo>=hi){$('result').textContent='Set a valid target and a search range with two different bounds between 0 and 2500 nm.';return}
  const o={...sweep(current,target,lo,hi,tol),lo,hi,tol};
  if(!o.best){$('result').textContent='This stack produces no usable reflected color in the search range.';return}
- scanned=o;mark=o.best;drawError(o);
+ scanned=o;mark=o.best;drawError(o);drawBar();
  const dists=o.scores.filter(v=>v[1]!==null).map(v=>v[1]),flat=Math.max(...dists)-Math.min(...dists)<1e-9;
  $('result').textContent=flat?(o.bands.length?'Color is insensitive to thickness here: the whole tested range matches.':'Color is insensitive to thickness here, and it does not match the target.'):(o.bands.length?o.bands.length+' matching thickness '+(o.bands.length===1?'band':'bands')+' at this tolerance. Grid spacing: 1 nm.':'No candidate meets this tolerance. The closest result is shown as a reference.');
  if(flat)return;
@@ -733,6 +832,7 @@ $('film').addEventListener('change',()=>{
 });
 for(const id of ['nf','ns'])$(id).addEventListener('input',()=>{$('film').value='custom';updateModel()});
 $('lamp').addEventListener('change',updateModel);
+$('spectrum-mode').addEventListener('change',drawForward);
 $('d').addEventListener('input',e=>setThickness(e.target.valueAsNumber));
 $('dn').addEventListener('change',e=>setThickness(Number.isFinite(e.target.valueAsNumber)?e.target.valueAsNumber:currentD));
 for(const id of ['kind','tx','ty','target-rgb','lo','hi','tol'])$(id).addEventListener('change',()=>{showTarget();invalidate()});
