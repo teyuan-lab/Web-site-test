@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michelson Interferometer · Optics Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0a111c;--panel:#111d2c;--line:#2c4056;--muted:#bacbdc;--text:#f1f7ff;--mint:#7bead8;--warm:#ffd78c;font:16px/1.55 system-ui,sans-serif;color:var(--text);background:var(--bg)}*{box-sizing:border-box}body{margin:0}main{max-width:1200px;margin:auto;padding:1.25rem clamp(1rem,4vw,2.6rem) 3rem}a{color:var(--mint);text-underline-offset:.22em}a:hover,button:hover{color:#d0fff7}button,input,select{font:inherit}button,select{border:1px solid var(--line);border-radius:.5rem;min-height:44px;background:#1a3042;color:var(--text);padding:.45rem .65rem;cursor:pointer}button:disabled{opacity:.44;cursor:default}input[type=range]{width:100%;height:30px;accent-color:var(--mint);margin:0}:focus-visible{outline:2px solid var(--mint);outline-offset:4px}.intro{margin:1.42rem 0 1.4rem}.kicker{color:var(--mint);font-weight:700;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.15rem,6.2vw,3.85rem);letter-spacing:-.055em;line-height:1.04;margin:.2rem 0 .7rem}h2{font-size:1.2rem}h3{font-size:1rem}.lede,.note,figcaption,.prompts,.detail p{color:var(--muted)}.lede{max-width:70ch}.layout{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.27fr);gap:1rem;align-items:start}.panel{min-width:0;padding:clamp(.85rem,2vw,1.28rem);border-radius:1rem;border:1px solid var(--line);background:var(--panel)}.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin:.85rem 0 0}.chip{min-width:0;padding:.45rem .55rem;border:1px solid var(--line);border-radius:.55rem;font-size:.76rem;color:var(--muted);overflow-wrap:anywhere}.chip strong{font-size:1.03rem;display:block;color:var(--text)}.note,figcaption{font-size:.83rem}.note{margin:.1rem 0 .45rem}.control{margin:.5rem 0}.labelrow{display:flex;justify-content:space-between;align-items:baseline;gap:.45rem;flex-wrap:wrap;font-size:.91rem}.labelrow output,.chip strong,.metrics output{font-variant-numeric:tabular-nums}.labelrow output{color:var(--mint);font-weight:700}.selectline{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin:.7rem 0}.selectline select{min-width:0;max-width:100%;flex:1}.actions{display:flex;gap:.45rem;flex-wrap:wrap;margin:.75rem 0 .45rem}.actions button{font-size:.87rem}.rig{display:block;width:100%;max-height:224px;margin-top:.5rem}figure{margin:.7rem 0 .1rem}.screen{width:100%;height:clamp(92px,15vw,158px);display:block;border-radius:.45rem;border:1px solid var(--line);background:#102021}.plot{width:100%;height:auto;display:block}.plotstack{margin-top:.95rem}.detail{margin-top:1rem}.detail ol{padding-left:1.3rem;margin:.5rem 0}.detail li+li{margin-top:.35rem}.detail details{margin-top:.6rem}.detail p{margin:.35rem 0}.formula{padding:.55rem;background:#0b1420;border-radius:.45rem;overflow:auto;white-space:nowrap;color:var(--text)!important}.metrics{padding:.55rem .65rem;margin:.6rem 0 0;background:#0b1420;border-radius:.55rem;font-size:.85rem;color:var(--muted)}.metrics output{color:var(--text);font-weight:700}.mono{font-variant-numeric:tabular-nums}.control .note{margin-bottom:0}.tip{color:var(--warm)}@media(max-width:780px){.layout{grid-template-columns:1fr}.rig{max-height:204px}}@media(max-width:355px){.chips{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body><main>
+<a href="../#wave">← Optics Lab</a>
+<header class="intro"><p class="kicker">Wave optics · Interference and coherence</p><h1>Michelson Interferometer</h1><p class="lede">Move one mirror and watch the fringes pass the detector. Then switch sources to see why broadband fringes survive only where the two optical paths almost match.</p></header>
+<div class="layout">
+<section class="panel" aria-labelledby="setup-heading"><p class="kicker">01 · Set up</p><h2 id="setup-heading">Interferometer controls</h2>
+<svg class="rig" viewBox="0 0 480 215" role="img" aria-label="Light reaches a beam splitter. One arm goes to the movable right mirror, the other goes to the fixed top mirror. Their returns combine at the detector below.">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7bead8"/></marker><marker id="arrow-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd78c"/></marker></defs>
+<rect x="4" y="4" width="472" height="207" rx="12" fill="#0b1523" stroke="#2c4056"/>
+<line x1="65" x2="241" y1="103" y2="103" stroke="#7bead8" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M242 99V44 M242 108H382" id="beams-out" fill="none" stroke="#7bead8" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M249 46V99 M382 102H249" id="beams-in" fill="none" stroke="#ffd78c" stroke-width="2" marker-end="url(#arrow-r)"/>
+<path d="M244 112V171 M251 112V171" fill="none" stroke="#a8adee" stroke-width="2.2"/>
+<path d="M225 118L263 80" stroke="#c9e6f9" stroke-width="4"/>
+<path d="M218 42H272" stroke="#eaf2fb" stroke-width="5"/>
+<g id="moving-mirror"><path d="M383 80V126" stroke="#eaf2fb" stroke-width="5"/><path d="M390 84l8 6m-8 3 8 6m-8 3 8 6m-8 3 8 6" stroke="#69859b" stroke-width="2"/></g>
+<rect x="219" y="171" width="56" height="10" rx="2" fill="#293c55" stroke="#adb4e9"/>
+<g fill="#bacee0" font-size="15" font-family="system-ui"><text x="38" y="92">Source</text><text x="245" y="30" text-anchor="middle">Fixed mirror</text><text x="381" y="150" text-anchor="middle">Moving mirror</text><text x="204" y="139" text-anchor="end">Beam splitter</text><text x="247" y="199" text-anchor="middle">Detector</text></g>
+</svg>
+<div class="selectline"><label for="source">Light source</label><select id="source">
+<option value="narrow">Narrowband · laser-like</option><option value="broad">Broadband · white-light model</option>
+</select></div>
+<div class="control"><div class="labelrow"><label for="move">Moving mirror Δd</label><output id="move-val" for="move">0.000 µm</output></div><input id="move" type="range" min="-5" max="5" value="0" step=".0005" aria-describedby="move-note"><p class="note" id="move-note">Physical displacement relative to equal arms. Light makes a round trip.</p></div>
+<div class="control"><div class="labelrow"><label for="wave">Central wavelength λ₀</label><output id="wave-val" for="wave">550 nm</output></div><input id="wave" type="range" min="450" max="650" value="550" step="1"></div>
+<div class="control"><div class="labelrow"><label for="tilt">Moving mirror tilt θ</label><output id="tilt-val" for="tilt">0.7 mrad</output></div><input id="tilt" type="range" min="0" max="2.5" value=".7" step=".05" aria-describedby="tilt-note"><p class="note" id="tilt-note">Set tilt to zero to watch the whole screen brighten and dim together.</p></div>
+<div class="actions"><button id="match" type="button">Match arms</button><button id="step" type="button">Move +λ₀/2</button><button id="zero-count" type="button">Set count origin</button></div>
+<p class="note">Set a count origin, move the mirror, and compare the phase-cycle change with the periods you observe. Use narrowband light for a reliable count.</p>
+</section>
+<section class="panel" aria-labelledby="output-heading"><p class="kicker">02 · Observe</p><h2 id="output-heading">Detector and fringe scan</h2>
+<div class="chips"><div class="chip">Center path difference<strong id="opd">0.000 µm</strong></div><div class="chip">Phase cycles from origin<strong id="count">0.00</strong></div><div class="chip">Center visibility<strong id="vis">100%</strong></div></div>
+<figure><canvas class="screen" id="screen" width="750" height="96" role="img" aria-label="Simulated grayscale interference fringes across the detector"></canvas><figcaption>Detector screen, 6 mm across. A small marker points to the center sample. Both sources are shown in grayscale.</figcaption></figure>
+<figure class="plotstack"><svg class="plot" id="scan" viewBox="0 0 530 245" role="img" aria-label="Normalized fringe intensity at detector center versus mirror displacement; dashed lines show the visibility envelope."></svg><figcaption>Intensity at detector center as the mirror moves. Dashed curves mark the upper and lower envelope. The dot is your current reading.</figcaption></figure>
+<p class="metrics">Center intensity <output id="intensity">100.0%</output> · One phase cycle per <output id="period">275.0 nm</output> of mirror travel</p>
+<p class="note tip" id="coherence-note"></p>
+</section>
+</div>
+<section class="panel detail" aria-labelledby="try-heading"><h2 id="try-heading">Try this</h2>
+<ol class="prompts"><li>With narrowband light, match the arms and set the count origin. Click <strong>Move +λ₀/2</strong> three times. The detector center returns to nearly the same intensity after each step. How far did the mirror move after three periods?</li><li>Switch to broadband light. Move the mirror 2 µm away from matched arms. What happens to the center fringes? With a tilted mirror, can some fringes still survive off-center?</li><li>Predict how many periods a 1.10 µm mirror move produces at 550 nm. Then use the phase-cycle readout to check.</li></ol>
+<details><summary>Model and assumptions</summary>
+<p class="formula">Δ(x) = 2Δd + 2θx &nbsp; · &nbsp; I(x) = ½[1 + V(Δ) cos(2πΔ/λ₀)] &nbsp; · &nbsp; V(Δ) = exp[−2π²σ² Δ²]</p>
+<p>One output of an ideal balanced interferometer in air. The central phase is set to zero at equal arms. For small mirror tilt θ, returning wavefronts cross at angle ≈ 2θ. We add the resulting linear path difference across the screen. This model ignores diffraction at the beam edges, dispersion, loss and imperfect alignment.</p>
+<p>We use a Gaussian spectrum in spectroscopic wavenumber (1/λ), with standard deviation σ = 0.002 µm⁻¹ for narrowband light or 0.24 µm⁻¹ for broadband light. Wider spectral bandwidth makes visibility fall faster with path difference. Broadband is an illustrative white-light intensity model, not a measured spectrum or color rendering. The cycle count is a geometric phase change at λ₀, not a guarantee that cycles remain visible.</p>
+<p><a href="https://zenodo.org/records/7094927">University of Sydney Michelson interferometer teaching material</a></p>
+</details>
+</section></main>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), tau=2*Math.PI, w=$('wave'), d=$('move'), t=$('tilt'), s=$('source'), svg=$('scan'), canvas=$('screen');
+let countOrigin=0;
+const c=canvas.getContext('2d',{alpha:false}), sw=canvas.width, sh=canvas.height;
+const px=c?.createImageData(sw,1);
+const value=el=>Number(el.value);
+const visibility=(opd,sigma)=>Math.exp(-2*Math.PI*Math.PI*sigma*sigma*opd*opd);
+const intensity=(opd,lambda,sigma)=>0.5*(1+visibility(opd,sigma)*Math.cos(tau*opd/lambda));
+const fmt=(x,p)=>Math.abs(x)<0.5*10**(-p)?(0).toFixed(p):x.toFixed(p);
+const S=(tag,attr={},content)=>{
+ const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attr))e.setAttribute(k,v);
+ if(content!==undefined)e.textContent=content;
+ svg.append(e);return e;
+};
+const ox=57,ww=455,oy=190,hh=170;
+const x=d=>ox+(d+5)/10*ww,y=p=>oy-p*hh;
+S('rect',{x:ox,y:y(1),width:ww,height:hh,rx:4,fill:'#0b1523'});
+for(const z of [-5,-4,-2,0,2,4,5]){
+ S('line',{x1:x(z),x2:x(z),y1:y(0),y2:y(1),stroke:z===0?'#527182':'#2c4056'});
+ S('text',{x:x(z),y:211,'text-anchor':'middle',fill:'#bacbdc','font-size':13},z);
+}
+for(const z of [0,.25,.5,.75,1]){
+ S('line',{x1:x(-5),x2:x(5),y1:y(z),y2:y(z),stroke:'#2c4056'});
+ S('text',{x:50,y:y(z)+4,'text-anchor':'end',fill:'#bacbdc','font-size':12},z.toFixed(2));
+}
+S('text',{x:(x(-5)+x(5))/2,y:233,'text-anchor':'middle',fill:'#bacbdc','font-size':13},'Mirror displacement Δd (µm)');
+S('text',{x:15,y:105,transform:'rotate(-90 15 105)','text-anchor':'middle',fill:'#bacbdc','font-size':12},'Center intensity');
+const up=S('path',{fill:'none',stroke:'#ffd78c','stroke-width':1.4,'stroke-dasharray':'4 4'}),down=S('path',{fill:'none',stroke:'#ffd78c','stroke-width':1.4,'stroke-dasharray':'4 4'}),trace=S('path',{fill:'none',stroke:'#7bead8','stroke-width':1.9}),pos=S('line',{y1:y(0),y2:y(1),stroke:'#f5f9fd','stroke-width':1.1,'stroke-dasharray':'3 4'}),peak=S('circle',{r:4.7,fill:'#fff',stroke:'#0b1523','stroke-width':1.5});
+const path=fn=>Array.from({length:621},(_,k)=>{
+ const h=-5+10*k/620;return (k?'L':'M')+x(h).toFixed(2)+','+y(fn(h)).toFixed(2);
+}).join(' ');
+let scanKey='';
+function drawScreen(opd,tilt,lambda,sigma) {
+ if(!px||!c)return;
+ for(let i=0;i<sw;i++){
+   const um=6000*(i/(sw-1)-.5);
+   const I=intensity(opd+2*tilt*um,lambda,sigma);
+   const display=Math.round(255*(I<=.0031308?12.92*I:1.055*I**(1/2.4)-.055));
+   for(let ch=0;ch<3;ch++)px.data[i*4+ch]=display;
+   px.data[i*4+3]=255;
+ }
+ c.putImageData(px,0,0);
+ c.drawImage(canvas,0,0,sw,1,0,1,sw,sh-1);
+ c.fillStyle='#0a111c';
+ c.fillRect(sw/2-4,sh-13,8,13);
+ c.fillStyle='#7bead8';
+ c.fillRect(sw/2-1,sh-11,2,11);
+}
+function update() {
+ const mic=value(d), nm=value(w), lambda=nm/1000, tilt=value(t), opd=2*mic;
+ const broad=s.value==='broad', sigma=broad ? .24 : .002;
+ const vid=visibility(opd,sigma), p=intensity(opd,lambda,sigma), period=lambda/2;
+ $('move-val').textContent=fmt(mic,4)+' µm';
+ $('wave-val').textContent=nm+' nm';
+ $('tilt-val').textContent=fmt(tilt,2)+' mrad';
+ d.setAttribute('aria-valuetext',fmt(mic,4)+' micrometers');
+ w.setAttribute('aria-valuetext',nm+' nanometers');
+ t.setAttribute('aria-valuetext',fmt(tilt,2)+' milliradians');
+ $('opd').textContent=fmt(opd,3)+' µm';
+ $('count').textContent=fmt((mic-countOrigin)/period,2);
+ $('vis').textContent=fmt(100*vid,1)+'%';
+ $('intensity').textContent=fmt(100*p,1)+'%';
+ $('period').textContent=fmt(nm/2,1)+' nm';
+ $('step').disabled=mic+period>5+1e-10;
+ $('coherence-note').textContent=broad?'Broadband contrast peaks where the path difference is zero. The path difference varies across the screen when the mirror is tilted.':'The narrow spectrum keeps high visibility across this scan.';
+ drawScreen(opd,tilt/1000,lambda,sigma);
+ const sx=383+mic*3;
+ $('moving-mirror').setAttribute('transform','translate('+fmt(mic*3,2)+' 0)');
+ $('beams-out').setAttribute('d','M242 99V44 M242 108H'+(sx-2));
+ $('beams-in').setAttribute('d','M249 46V99 M'+(sx-2)+' 102H249');
+ const key=nm+' '+s.value;
+ if(scanKey!==key){
+   scanKey=key;
+   up.setAttribute('d',path(h=>(1+visibility(2*h,sigma))/2));
+   down.setAttribute('d',path(h=>(1-visibility(2*h,sigma))/2));
+   trace.setAttribute('d',path(h=>intensity(2*h,lambda,sigma)));
+ }
+ peak.setAttribute('cx',x(mic));peak.setAttribute('cy',y(p));
+ pos.setAttribute('x1',x(mic));pos.setAttribute('x2',x(mic));
+}
+for(const i of [d,w,t])i.addEventListener('input',update);
+s.addEventListener('change',update);
+$('match').addEventListener('click',()=>{d.value=0;update()});
+$('step').addEventListener('click',()=>{const next=value(d)+value(w)/2000;if(next<=5+1e-10){d.value=next.toFixed(4);update()}});
+$('zero-count').addEventListener('click',()=>{countOrigin=value(d);update()});
+update();
+})();
+</script>
+</body></html>
